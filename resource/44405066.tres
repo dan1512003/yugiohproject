@@ -1,0 +1,18 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://dpijtbiwbdkvd"]
+
+[ext_resource type="Texture2D" uid="uid://c8dpnk65r5rbo" path="res://cardyugioh/44405066.jpg" id="1_pdng5"]
+[ext_resource type="Summon" uid="uid://r7470tve5dce" path="res://resource/summon/44405066_summon_xyz.tres" id="2_cd6fl"]
+
+[resource]
+race = 1
+attribute = 6
+monstersummontype = 4
+attack = 2800
+defense = 2400
+level = 7
+summons = [ExtResource("2_cd6fl")]
+id = 44405066
+card_name = "Red-Eyes Flare Metal Dragon"
+description = "2 Level 7 monstersCannot be destroyed by card effects while it has Xyz Material. While this card has Xyz Material, each time your opponent activates a card or effect, inflict 500 damage to your opponent immediately after it resolves. Once per turn, during either player's turn: You can detach 1 Xyz Material from this card, then target 1 \"Red-Eyes\" Normal Monster in your Graveyard; Special Summon it"
+img = ExtResource("1_pdng5")
+archetypes = PackedStringArray("Red-Eyes")

@@ -1,0 +1,598 @@
+
+Mystical Space Typhoon
+
+Loại: Spell Card (Quick-Play
+Chọn 1 Spell/Trap trên sân; phá hủy mục tiêu đó.
+
+
+
+
+Red-Eyes Fusion
+
+Loại: Normal Spell
+
+Hiệu ứng:
+
+Triệu hồi Fusion 1 quái thú Fusion liệt kê một "Red-Eyes" làm nguyên liệu từ Extra Deck của bạn,
+ sử dụng các quái thú từ tay, Deck hoặc sân của bạn làm Nguyên liệu Fusion, và nếu bạn làm điều đó,
+ tên của nó sẽ trở thành "Red-Eyes B. Dragon". Bạn không thể Triệu hồi Thường hoặc Đặc biệt các quái thú khác trong lượt bạn kích hoạt lá bài này. 
+Bạn chỉ có thể kích hoạt 1 "Red-Eyes Fusion" mỗi lượt.
+Fusion Summon 1 Fusion Monster that lists a "Red-Eyes" monster as material from your Extra Deck, using monsters from your hand, Deck, or 
+field as Fusion Materials, and if you do, its name becomes "Red-Eyes B. Dragon". You cannot Normal or Special Summon other monsters the turn you
+ activate this card. You can only activate 1 "Red-Eyes Fusion" per turn.
+
+Red-Eyes Slash Dragon
+Red-Eyes B. Dragon" + 1 quái thú Chiến binh
+Khi "Red-Eyes" tuyên bố tấn công: Bạn có thể chọn mục tiêu 1 quái thú Chiến binh trong Mộ của mình; trang bị nó cho lá bài này như một bài Phép Trang bị 
+với hiệu ứng này. ● Quái thú được trang bị tăng 200 ATK.
+Khi một lá bài hoặc hiệu ứng được kích hoạt chọn vào lá bài mà bạn điều khiển (Hiệu ứng Nhanh): Bạn có thể gửi 1 Lá bài Trang 
+bị mà bạn điều khiển đến Mộ; vô hiệu hoá việc kích hoạt, và nếu bạn làm điều đó, hãy phá hủy lá bài đó. Nếu lá bài này bị phá hủy bởi chiến đấu hoặc 
+hiệu ứng của lá bài: Bạn có thể Triệu hồi Đặc biệt càng nhiều quái thú từ Mộ của bạn nhất có thể, được trang bị cho lá bài này.
+
+
+Hiệu ứng gốc (EN):
+"Red-Eyes B. Dragon" + 1 Warrior monster
+When a "Red-Eyes" monster declares an attack: You can target 1 Warrior monster in your GY; equip it to this card as an Equip Spell 
+with this effect. ● The equipped monster gains 200 ATK.
+When a card or effect is activated that targets a card you control (Quick Effect): You can send 1 Equip Card you control to the GY; 
+negate the activation, and if you do, destroy that card. If this card is destroyed by battle or card effect: 
+You can Special Summon as many monsters from your GY as possible, that were equipped to this card.
+
+
+polymerization normal
+Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.
+
+
+
+Red-Eyes Black Meteor Dragon
+
+
+Hiệu ứng (VN):
+Bạn có thể gửi 1 quái thú Thường Cấp 5 hoặc lớn hơn từ tay hoặc Deck của bạn đến Mộ; Triệu hồi Đặc biệt lá bài này từ tay của bạn, sau đó tăng Cấp độ 
+của nó lên 1. Trong Main Phase của bạn, ngoại trừ lượt mà lá bài này được gửi đến Mộ: Bạn có thể loại bỏ lá bài này khỏi Mộ của mình; 
+thêm 1 "Red-Eyes Fusion" từ Deck hoặc Mộ của bạn lên tay của bạn. Bạn chỉ có thể sử dụng mỗi hiệu ứng của "Red-Eyes Black Meteor Dragon" một lần mỗi lượt.
+
+
+Hiệu ứng gốc (EN):
+You can send 1 Level 5 or higher Normal Monster from your hand or Deck to the GY; Special Summon this card from your hand, then increase its Level by 1. 
+During your Main Phase, except the turn this card was sent to the GY: You can banish this card from your GY; add 1 "Red-Eyes Fusion" from your Deck or GY 
+to your hand. You can only use each effect of "Red-Eyes Black Meteor Dragon" once per turn.
+
+Meteor Black Comet Dragon
+Hiệu ứng (VN):
+"Red-Eyes" Cấp 7 + 1 quái thú Cấp 6 loại rồng
+Nếu lá bài này được Triệu hồi Fusion: Bạn có thể gửi 1 "Red-Eyes" từ tay hoặc Deck của bạn đến Mộ và nếu bạn làm điều đó, 
+gây sát thương cho đối thủ bằng một nửa ATK ban đầu của quái thú đó. Nếu lá bài này được gửi từ Vùng quái thú đến Mộ: Bạn có thể chọn mục tiêu 1 
+quái thú Thường trong Mộ của mình; Triệu hồi Đặc biệt nó.
+
+
+Hiệu ứng gốc (EN):
+1 Level 7 "Red-Eyes" monster + 1 Level 6 Dragon-Type monster
+If this card is Fusion Summoned: You can send 1 "Red-Eyes" monster from your hand or Deck to the Graveyard, and if you do, 
+inflict damage to your opponent equal to half the original ATK of that monster. If this card is sent from the Monster Zone to the Graveyard:
+ You can target 1 Normal Monster in your Graveyard; Special Summon it.
+
+
+
+
+Spell Normal
+Cards of the Red Stone
+Bài quý của đá đỏ
+Archetype:
+ 
+Red-Eyes
+
+
+
+Hiệu ứng (VN):
+Gửi 1 quái thú "Red-Eyes" Cấp 7 từ tay bạn đến Mộ; rút 2 lá bài, sau đó bạn có thể gửi 1 "Red-Eyes" Cấp 7 từ Deck của bạn đến Mộ. Bạn chỉ 
+có thể kích hoạt 1 "Cards of the Red Stone" mỗi lượt.
+
+
+Hiệu ứng gốc (EN):
+Send 1 Level 7 "Red-Eyes" monster from your hand to the Graveyard; draw 2 cards, then you can send 1 Level 7 "Red-Eyes" monster from your Deck 
+to the Graveyard. You can only activate 1 "Cards of the Red Stone" per turn.
+
+
+
+
+DARK 6
+Red-Eyes Archfiend of Lightning
+Quỉ sét mắt đỏ xấu xa
+Archetype:
+ 
+Archfiend
+
+ATK:
+ 
+2500
+
+DEF:
+ 
+1200
+
+
+
+Hiệu ứng (VN):
+Lá bài này được coi như một quái thú Thường khi úp trên sân hoặc trong Mộ. Trong khi lá bài này là quái thú Thường trên sân, bạn có 
+thể Triệu hồi Thường để nó trở thành quái thú Hiệu ứng với hiệu ứng này.
+● Một lần mỗi lượt: Bạn có thể phá huỷ tất cả quái thú ngửa mà đối thủ điều khiển với DEF thấp hơn ATK của lá bài này.
+
+
+Hiệu ứng gốc (EN):
+This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field,
+ you can Normal Summon it to have it become an Effect Monster with this effect.
+● Once per turn: You can destroy all face-up monsters your opponent controls with DEF lower than this card's ATK.
+
+
+ 
+
+
+
+
+
+Return of the Red-Eyes
+Sự trở lại của mắt đỏ
+Archetype:
+ 
+Red-Eyes
+
+
+
+Hiệu ứng (VN):
+Nếu bạn điều khiển một "Red-Eyes" , ngoại trừ "Red-Eyes B. Chick": Bạn có thể chọn mục tiêu 1 quái thú Thường trong Mộ của mình; 
+Triệu hồi Đặc biệt nó. Nếu lá bài mà bạn sở hữu bị phá hủy bởi hiệu ứng của lá bài của đối thủ và bị đưa đến Mộ của bạn: 
+Bạn có thể chọn mục tiêu 1 "Red-Eyes" trong Mộ của mình, ngoại trừ "Red-Eyes B. Chick"; Triệu hồi Đặc biệt nó. Bạn chỉ có thể sử dụng mỗi hiệu ứng của "Return of the Red-Eyes" một lần mỗi lượt.
+
+
+Hiệu ứng gốc (EN):
+If you control a "Red-Eyes" monster, except "Red-Eyes B. Chick": You can target 1 Normal Monster in your Graveyard; 
+Special Summon it. If this card in your possession is destroyed by an opponent's card effect and sent to your Graveyard: 
+You can target 1 "Red-Eyes" monster in your Graveyard, except "Red-Eyes B. Chick"; Special Summon it. You can only use each effect of "Return of the Red-Eyes" once per turn.
+
+
+
+ Trap Normal
+Red-Eyes Spirit
+Tinh thần mắt đỏ
+Archetype:
+ 
+Red-Eyes
+
+
+
+Hiệu ứng (VN):
+Chọn mục tiêu 1 "Red-Eyes" trong Mộ của bạn; Triệu hồi Đặc biệt nó.
+
+
+Hiệu ứng gốc (EN):
+Target 1 "Red-Eyes" monster in your GY; Special Summon it.
+
+////
+
+DARK
+Red-Eyes Flare Metal Dragon
+Rồng kim loại cháy mắt đỏ
+Archetype:
+ 
+Red-Eyes
+
+ATK:
+ 
+2800
+
+DEF:
+ 
+2400
+
+
+
+Hiệu ứng (VN):
+2 quái thú Cấp 7
+Không thể bị phá hủy bởi các hiệu ứng của lá bài khi nó có Nguyên liệu Xyz. Trong khi lá bài này có Nguyên liệu Xyz, mỗi khi đối thủ của bạn
+ kích hoạt một lá bài hoặc hiệu ứng, gây 500 sát thương cho đối thủ của bạn ngay sau khi nó được thực thi. Một lần mỗi lượt, trong lượt của một 
+trong hai người chơi: Bạn có thể tách 1 Nguyên liệu Xyz từ lá bài này, sau đó chọn mục tiêu 1 "Red-Eyes" trong Mộ của bạn; Triệu hồi Đặc biệt nó.
+
+
+Hiệu ứng gốc (EN):
+2 Level 7 monsters
+Cannot be destroyed by card effects while it has Xyz Material. While this card has Xyz Material, each time your opponent activates a card or effect, 
+inflict 500 damage to your opponent immediately after it resolves. Once per turn, during either player's turn: You can detach 1 Xyz Material 
+from this card, then target 1 "Red-Eyes" Normal Monster in your Graveyard; Special Summon it.
+
+
+
+
+Archfiend Black Skull Dragon
+Rồng quỉ đen ác ma
+Archetype:
+ 
+Archfiend
+
+ATK:
+ 
+3200
+
+DEF:
+ 
+2500
+
+
+
+Hiệu ứng (VN):
+1 quái thú thường "Archfiend" Cấp 6 + 1 quái thú thường "Red-Eyes"
+Bạn chỉ có thể Triệu hồi Đặc biệt "Archfiend Black Skull Dragon(s)" một lần mỗi lượt. Nếu lá bài này chiến đấu, các lá bài và
+ hiệu ứng của đối thủ sẽ không thể được kích hoạt cho đến khi kết thúc Damage Step. Nếu Damage Calculation được thực hiện liên quan đến lá bài được
+ Triệu hồi Fusion này, vào cuối Battle Phase: Bạn có thể chọn mục tiêu 1 "Red-Eyes" trong Mộ của mình; gây sát thương cho đối thủ bằng ATK của nó trong Mộ,
+ sau đó di chuyển nó vào Deck.
+
+
+Hiệu ứng gốc (EN):
+1 Level 6 "Archfiend" Normal Monster + 1 "Red-Eyes" Normal Monster
+You can only Special Summon "Archfiend Black Skull Dragon(s)" once per turn. If this card battles, your opponent's cards and effects cannot be
+ activated until the end of the Damage Step. If damage calculation is performed involving this Fusion Summoned card, at the end of the Battle Phase: 
+You can target 1 "Red-Eyes" Normal Monster in your Graveyard; inflict damage to your opponent equal to its ATK in the Graveyard, then shuffle it into 
+the Deck.
+
+
+
+
+Inferno Fire Blast
+Đạn lửa đen
+Archetype:
+ 
+Red-Eyes
+
+
+
+Hiệu ứng (VN):
+Chọn mục tiêu 1 "Red-Eyes B. Dragon" trong Vùng quái thú của bạn; gây sát thương cho đối thủ bằng ATK ban đầu của nó. "Red-Eyes B. Dragon" không thể
+ tấn công lượt bạn kích hoạt lá bài này.
+
+
+Hiệu ứng gốc (EN):
+Target 1 "Red-Eyes B. Dragon" in your Monster Zone; inflict damage to your opponent equal to its original ATK. "Red-Eyes B. Dragon" cannot attack 
+the turn you activate this card.
+
+
+
+
+
+DARK 4
+Red-Eyes Retro Dragon
+Rồng cũ mắt đỏ
+Archetype:
+ 
+Red-Eyes
+
+ATK:
+ 
+1700
+
+DEF:
+ 
+1600
+
+
+
+Hiệu ứng (VN):
+"Red-Eyes" Cấp 7 hoặc thấp hơn mà bạn điều khiển bị phá huỷ bởi đòn tấn công hoặc hiệu ứng của lá bài đối thủ và được gửi đến Mộ của bạn, khi
+ lá bài này đang ở trong tay bạn: Bạn có thể Triệu hồi Đặc biệt lá bài này ở Tư thế Phòng thủ, và nếu bạn làm điều đó, Triệu hồi Đặc biệt càng 
+nhiều quái thú bị phá huỷ nhất có thể ở cùng vị trí mà chúng đã ở khi bị phá huỷ. Bạn có thể Hiến tế lá bài này; bạn có thể Triệu hồi Thường 1 "Red-Eyes" 
+trong Main Phase của bạn ở lượt này ngoài việc Triệu hồi Thường / Úp của bạn. (Bạn chỉ có thể được sử dụng hiệu ứng này một lần mỗi lượt.)
+
+
+Hiệu ứng gốc (EN):
+If a Level 7 or lower "Red-Eyes" monster(s) you control is destroyed by your opponent's attack or card effect and sent to your GY, while this card 
+is in your hand: You can Special Summon this card in Defense Position, and if you do, Special Summon as many of those destroyed monsters as possible
+ in the same position they were in when destroyed. You can Tribute this card; you can Normal Summon 1 "Red-Eyes" monster during your Main Phase this 
+turn in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)
+
+
+
+
+
+Trap Normal
+Red-Eyes Fang with Chain
+Nanh mắt đỏ gắn xích
+Archetype:
+ 
+Red-Eyes
+
+
+
+Hiệu ứng (VN):
+Chọn mục tiêu 1 "Red-Eyes" mà bạn điều khiển; trang bị lá bài này cho nó. Nó có thể thực hiện tối đa 2 lần tấn công vào quái thú trong mỗi Battle Phase. 
+Bạn có thể gửi Lá bài Trang bị này xuống Mộ, sau đó chọn vào 1 quái thú Hiệu ứng trên sân; trang bị mục tiêu đó cho quái thú mà lá bài này được trang bị, 
+và nếu bạn làm điều đó, trong khi quái thú được trang bị bởi hiệu ứng này, ATK / DEF của nó sẽ bằng với ATK / DEF ban đầu của quái thú được trang bị đó.
+
+
+Hiệu ứng gốc (EN):
+Target 1 "Red-Eyes" monster you control; equip this card to it. It can make up to 2 attacks on monsters during each Battle Phase.
+ You can send this Equip Card to the GY, then target 1 Effect Monster on the field; equip that target to the monster this card was equipped to, and
+ if you do, while a monster is equipped to it by this effect, its ATK/DEF become equal to the original ATK/DEF of that equipped monster.
+
+
+DARK 3
+Red-Eyes Baby Dragon
+Rồng con mắt đỏ
+ATK:
+ 
+1200
+
+DEF:
+ 
+700
+
+
+
+Hiệu ứng (VN):
+Khi lá bài này bị phá hủy bởi chiến đấu và được gửi đến Mộ: Bạn có thể Triệu hồi Đặc biệt 1 "Red-Eyes" từ Deck của bạn,
+ và nếu bạn làm điều đó, hãy trang bị lá bài này từ Mộ cho nó. Nó nhận được 300 ATK. Nếu lá bài này được gửi đến Mộ khi được trang bị cho quái thú: 
+Bạn có thể thêm 1 quái thú Rồng Cấp 1 từ Deck hoặc Mộ lên tay của bạn.
+
+
+Hiệu ứng gốc (EN):
+When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Level 7 or lower "Red-Eyes" monster from your Deck, and if you do,
+ equip this card from the GY to it. It gains 300 ATK. If this card is sent to the GY while equipped to a monster: You can add 1 Level 1 Dragon monster 
+from your Deck or GY to your hand.
+
+
+
+DARK 1
+The Black Stone of Legend
+Hòn đá đen huyền thoại
+Archetype:
+ 
+Red-Eyes
+
+ATK:
+ 
+0
+
+DEF:
+ 
+0
+
+
+
+Hiệu ứng (VN):
+Bạn có thể Hiến tế lá bài này; Triệu hồi Đặc biệt 1 "Red-Eyes" Cấp 7 hoặc thấp hơn từ Deck của bạn, ngoại trừ "Red-Eyes B. Chick". Nếu lá 
+bài này nằm trong Mộ của bạn: Bạn có thể chọn mục tiêu 1 "Red-Eyes" Cấp 7 hoặc thấp hơn trong Mộ của mình, ngoại trừ "Red-Eyes B. Chick"; xáo trộn nó 
+vào Deck, và nếu bạn làm điều đó, hãy thêm lá bài này lên tay của bạn. Bạn chỉ có thể sử dụng 1 hiệu ứng "The Black Stone of Legend" mỗi lượt và chỉ
+ một lần trong lượt đó.
+
+
+Hiệu ứng gốc (EN):
+You can Tribute this card; Special Summon 1 Level 7 or lower "Red-Eyes" monster from your Deck, except "Red-Eyes B. Chick". If this card is in your 
+Graveyard: You can target 1 Level 7 or lower "Red-Eyes" monster in your Graveyard, except "Red-Eyes B. Chick"; shuffle it into the Deck, and if you do,
+ add this card to your hand. You can only use 1 "The Black Stone of Legend" effect per turn, and only once that turn.
+
+
+
+DARK 4
+Keeper of the Shrine
+Người trấn giữ miếu thờ
+ATK:
+ 
+0
+
+DEF:
+ 
+2100
+
+
+
+Hiệu ứng (VN):
+Lá bài này có thể được coi là 2 Hiến tế cho việc Triệu hồi Hiến tế của quái thú Rồng. Trong khi lá bài này nằm trong tay bạn hoặc Mộ, nếu một quái thú
+Rồng ngửa trên sân, ngoại trừ "Keeper of the Shrine", được gửi đến Mộ bởi hiệu ứng của lá bài hoặc vì nó đã bị phá hủy trong chiến đấu: Bạn có thể Triệu 
+hồi Đặc biệt lá bài này, sau đó, nếu quái thú đó được gửi đến Mộ là quái thú Thường, bạn có thể thêm 1 quái thú Thường Rồng từ Mộ lên tay của bạn. Bạn chỉ 
+có thể sử dụng hiệu ứng này của "Keeper of the Shrine" một lần mỗi lượt.
+
+
+Hiệu ứng gốc (EN):
+This card can be treated as 2 Tributes for the Tribute Summon of a Dragon monster. While this card is in your hand or GY, if a face-up Dragon monster 
+on the field, except "Keeper of the Shrine", is sent to the GY by a card effect or because it was destroyed by battle: You can Special Summon this card, 
+then, if that monster sent to the GY is a Normal Monster, you can add 1 Dragon Normal Monster from your GY to your hand. You can only use this effect of 
+"Keeper of the Shrine" once per turn.
+
+
+
+WIND 4
+Red-Eyes Wyvern
+Rồng mắt đỏ
+Archetype:
+ 
+Red-Eyes
+
+ATK:
+ 
+1800
+
+DEF:
+ 
+1600
+
+
+
+Hiệu ứng (VN):
+Trong End Phase, nếu bạn không Triệu hồi Thường / Úp quái thú trong lượt này: Bạn có thể loại bỏ lá bài này khỏi Mộ của mình; Triệu hồi Đặc biệt 1 
+"Red-Eyes" từ Mộ của bạn, ngoại trừ "Red-Eyes B. Chick".
+
+
+Hiệu ứng gốc (EN):
+During your End Phase, if you did not Normal Summon/Set a monster this turn: You can banish this card from your Graveyard; Special Summon 1 "Red-Eyes"
+ monster from your Graveyard, except "Red-Eyes B. Chick".
+
+
+
+
+LIGHT 2
+Time Wizard
+Ma thuật sư giờ
+Archetype:
+ 
+Magician
+
+ATK:
+ 
+500
+
+DEF:
+ 
+400
+
+
+
+Hiệu ứng (VN):
+Một lần mỗi lượt: Bạn có thể tung một đồng xu và gọi mặt ngửa hoặc úp. Nếu bạn gọi nó đúng mặt, hãy phá huỷ tất cả quái thú mà đối thủ của bạn điều khiển.
+ Nếu bạn gọi sai, hãy phá huỷ càng nhiều quái thú bạn điều khiển nhất có thể, và nếu bạn làm điều đó, hãy nhận sát thương bằng một nửa tổng số tấn công mà 
+những quái thú bị phá huỷ đó có khi ngửa trên sân.
+
+
+Hiệu ứng gốc (EN):
+Once per turn: You can toss a coin and call it. If you call it right, destroy all monsters your opponent controls. If you call it wrong, destroy as many
+ monsters you control as possible, and if you do, take damage equal to half the total ATK those destroyed monsters had while face-up on the field.
+
+
+
+
+Gearfried the Red-Eyes Iron Knight
+Hiệp sĩ kim loại mắt đỏ Gearfried
+Archetype:
+ 
+Red-Eyes
+
+ATK:
+ 
+1800
+
+DEF:
+ 
+1600
+
+
+
+Hiệu ứng (VN):
+Một lần mỗi lượt, nếu một trong hai người chơi trang bị (các) Lá bài Trang bị cho lá bài này: Bạn có thể phá hủy các Lá bài Trang bị đó, sau đó bạn có 
+thể phá hủy 1 Bẫy / Bẫy mà đối thủ điều khiển. Một lần mỗi lượt: Bạn có thể gửi 1 Lá bài trang bị mà bạn điều khiển được trang bị trên lá bài này xuống Mộ,
+ sau đó chọn mục tiêu 1 "Red-Eyes" Cấp 7 hoặc thấp hơn trong Mộ của bạn; Triệu hồi Đặc biệt nó.
+
+
+Hiệu ứng gốc (EN):
+Once per turn, if either player equips an Equip Card(s) to this card: You can destroy those Equip Cards, then you can destroy 1 Spell/Trap your opponent
+ controls. Once per turn: You can send 1 Equip Card you control that is equipped to this card to the GY, then target 1 Level 7 or lower "Red-Eyes" monster 
+in your GY; Special Summon it. 
+
+
+
+Spell Normal
+Foolish Burial
+Mai táng rất ngu
+
+
+Hiệu ứng (VN):
+Gửi 1 quái thú từ Deck của bạn đến Mộ.
+
+
+Hiệu ứng gốc (EN):
+Send 1 monster from your Deck to the GY.
+
+DARK 10
+Red-Eyes Darkness Metal Dragon
+Rồng kim loại bóng tối mắt đỏ
+Archetype:
+ 
+Red-Eyes
+
+ATK:
+ 
+2800
+
+DEF:
+ 
+2400
+
+
+
+Hiệu ứng (VN):
+Bạn có thể Triệu hồi Đặc biệt lá bài này (từ tay của bạn) bằng cách loại bỏ 1 quái thú Rồng ngửa mà bạn điều khiển. Bạn chỉ có thể Triệu hồi Đặc biệt
+ "Red-Eyes Darkness Metal Dragon" một lần mỗi lượt theo cách này. Trong Main Phase của bạn: Bạn có thể Triệu hồi Đặc biệt 1 quái thú Rồng từ tay hoặc Mộ 
+của bạn, ngoại trừ "Red-Eyes Darkness Metal Dragon". Bạn chỉ có thể sử dụng hiệu ứng này của "Red-Eyes Darkness Metal Dragon" một lần mỗi lượt.
+
+
+Hiệu ứng gốc (EN):
+You can Special Summon this card (from your hand) by banishing 1 face-up Dragon monster you control. You can only Special Summon 
+"Red-Eyes Darkness Metal Dragon" once per turn this way. During your Main Phase: You can Special Summon 1 Dragon monster from your hand or GY,
+ except "Red-Eyes Darkness Metal Dragon". You can only use this effect of "Red-Eyes Darkness Metal Dragon" once per turn.
+
+
+
+
+Spell Normal
+Red-Eyes Insight
+Mắt đỏ sáng suốt
+Archetype:
+ 
+Red-Eyes
+
+
+
+Hiệu ứng (VN):
+Gửi 1 quái thú "Red-Eyes" từ tay hoặc Deck của bạn đến Mộ; thêm 1 Lá bài Phép/Bẫy "Red-Eyes" từ Deck của bạn lên tay của bạn, 
+ngoại trừ "Red-Eyes Insight". Bạn chỉ có thể kích hoạt 1 "Red-Eyes Insight" mỗi lượt.
+
+
+Hiệu ứng gốc (EN):
+Send 1 "Red-Eyes" monster from your hand or Deck to the Graveyard; add 1 "Red-Eyes" Spell/Trap Card from your Deck to your hand,
+ except "Red-Eyes Insight". You can only activate 1 "Red-Eyes Insight" per turn.
+
+
+
+
+DARK 1
+Black Metal Dragon
+Rồng kim loại đen
+Archetype:
+ 
+Red-Eyes
+
+ATK:
+ 
+600
+
+DEF:
+ 
+600
+
+
+
+Hiệu ứng (VN):
+Bạn có thể chọn mục tiêu 1 "Red-Eyes" mà bạn điều khiển; trang bị cho quái thú này từ tay hoặc sân của bạn cho mục tiêu đó. Nó nhận được 600 ATK.
+ Nếu lá bài này được gửi từ sân đến Mộ: Bạn có thể thêm 1 lá bài "Red-Eyes" từ Deck của bạn lên tay của bạn.
+
+
+Hiệu ứng gốc (EN):
+You can target 1 "Red-Eyes" monster you control; equip this monster from your hand or field to that target. It gains 600 ATK. 
+If this card is sent from the field to the GY: You can add 1 "Red-Eyes" card from your Deck to your hand.
+
+
+
+
+Trap Continuous
+Call of the Haunted
+Tiếng gọi của người đã khuất
+Archetype:
+ 
+Call of the Haunted
+
+
+
+Hiệu ứng (VN):
+Kích hoạt lá bài này bằng cách chọn mục tiêu 1 quái thú trong Mộ của bạn; Triệu hồi Đặc biệt mục tiêu đó ở Tư thế Tấn công. 
+Khi lá bài này rời khỏi sân, hãy phá huỷ quái thú đó. Khi quái thú đó bị phá huỷ, hãy phá huỷ lá bài này.
+
+
+Hiệu ứng gốc (EN):
+Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, 
+destroy that monster. When that monster is destroyed, destroy this card.

@@ -1,0 +1,17 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://bn4415m8e3h30"]
+
+[ext_resource type="Texture2D" uid="uid://b54yl8rma0abn" path="res://cardyugioh/27657173.jpg" id="1_rcg66"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_rq0gw"]
+
+[resource]
+race = 1
+attribute = 6
+attack = 2000
+defense = 2000
+level = 6
+summons = [ExtResource("2_rq0gw")]
+id = 27657173
+card_name = "Red-Eyes Black Meteor Dragon"
+description = "You can send 1 Level 5 or higher Normal Monster from your hand or Deck to the GY; Special Summon this card from your hand, then increase its Level by 1. During your Main Phase, except the turn this card was sent to the GY: You can banish this card from your GY; add 1 \"Red-Eyes Fusion\" from your Deck or GY to your hand. You can only use each effect of \"Red-Eyes Black Meteor Dragon\" once per turn."
+img = ExtResource("1_rcg66")
+archetypes = PackedStringArray("Red-Eyes")

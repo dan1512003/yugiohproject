@@ -1,0 +1,7 @@
+[gd_resource type="DeckEntry" load_steps=2 format=3 uid="uid://bda6v3e7elbgc"]
+
+[ext_resource type="TrapCard" uid="uid://d4nhtghmykwkt" path="res://resource/44397496.tres" id="1_px54w"]
+
+[resource]
+card = ExtResource("1_px54w")
+count = 3

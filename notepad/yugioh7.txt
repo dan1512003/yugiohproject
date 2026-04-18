@@ -1,0 +1,2133 @@
+tạo một ham ui chung 
+Có hàm tạo callback
+Sau đó tạo một ui controller để quản lý danh sách ui cuhng kia
+Thêm set,action và flip nếu là continust 
+Triệu  hồi cho quái xyz nếu ko phải fusion và  ritual
+dice:
+1:(90,0,0)
+2:(0,0,279)
+3:(180,0,0)
+4((0,0,90)
+5:(0,0,0)
+6:(270,0)
+
+Từ vì trí
+(1.5,2(độ cao là y),0) vị trí đích trừ đi 0.3 
+(1,2,2,0) đích
+
+
+
+
+mặt ngửa :(-3,-3,10)
+mặt sấp: (3,3,170)
+
+
+tạo dk triệu hồi cho(Red-EyesFlareMetalDragonsummonxyz)
+
+
+
+tạo danh sách material cho xyz đay
+ if (!card || !controller)
+        return false;
+
+    //--------------------------------
+    // check owner player
+    //--------------------------------
+
+    Player* owner = card->get_player();
+    if (!owner)
+        return false;
+
+    if (!owner->get_is_turn_player())
+        return false;
+
+    //--------------------------------
+    // phase check
+    //--------------------------------
+
+    Phase phase = controller->get_phase();
+
+    if (phase != Phase::MAIN1 && phase != Phase::MAIN2)
+        return false;
+
+
+
+
+    Field* field = owner->get_player_field();
+    if (!field) return;
+
+    Array zones = field->get_main_monster_zones();
+    UtilityFunctions::print("ZONE COUNT: ", zones.size());
+
+     for (int i = 0; i < zones.size(); i++)
+        {
+            Node* node = field->get_node_or_null(NodePath(zones[i]));
+            if (!node) continue;
+
+            Zone* zone = Object::cast_to<Zone>(node);
+            if (!zone) return fasle;
+         Vector card  zone->get_cards();
+ sau đó dùng ỏ vector card
+  sau đó kiểm tra lần lượt có phải monster car
+
+    Ref<CardData> data = card->get_card_data();
+    if (data.is_null()) {
+        UtilityFunctions::print("CARD DATA NULL");
+        return;
+    }
+
+    MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+ ko rồi kiêm tra level hiện tạcuar nó 
+
+         
+
+   
+        }
+Red-EyesFlareMetalDragon
+
+register_condition("summon_xyz_red_eyes_flare_metal_dragon",
+[](GameEvent* event, Card* card, GameController* controller)
+{
+    if (!card || !controller)
+        return false;
+
+    //--------------------------------
+    // OWNER
+    //--------------------------------
+    Player* owner = card->get_player();
+    if (!owner) return false;
+
+    if (!owner->get_is_turn_player())
+        return false;
+
+    //--------------------------------
+    // PHASE
+    //--------------------------------
+    Phase phase = controller->get_phase();
+    if (phase != Phase::MAIN1 && phase != Phase::MAIN2)
+        return false;
+
+    //--------------------------------
+    // CARD DATA
+    //--------------------------------
+    Ref<CardData> data = card->get_card_data();
+    if (data.is_null()) return false;
+
+    //--------------------------------
+    // FIELD
+    //--------------------------------
+    Field* field = owner->get_player_field();
+    if (!field) return false;
+
+    //--------------------------------
+    // MATERIALS
+    //--------------------------------
+    std::vector<Card*> materials;
+
+    Array zones = field->get_main_monster_zones();
+
+    for (int i = 0; i < zones.size(); i++)
+    {
+        Node* node = field->get_node_or_null(NodePath(zones[i]));
+        if (!node) continue;
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone) continue;
+
+        const std::vector<Card*>& cards = zone->get_cards();
+
+        for (Card* c : cards)
+        {
+            if (!c) continue;
+
+            //--------------------------------
+            // ❗ PHẢI NGỬA
+            //--------------------------------
+            if (c->get_stats().current.face_state != CardFace::FACE_UP)
+                continue;
+
+            //--------------------------------
+            // ❗ PHẢI CHO PHÉP SPECIAL
+            //--------------------------------
+            if (!c->get_stats().current.special)
+                continue;
+
+            //--------------------------------
+            // MONSTER CHECK
+            //--------------------------------
+            Ref<CardData> d = c->get_card_data();
+            if (d.is_null()) continue;
+
+            MonsterCard* m = Object::cast_to<MonsterCard>(d.ptr());
+            if (!m) continue;
+
+            //--------------------------------
+            // LEVEL 7
+            //--------------------------------
+            if (m->get_level() == 7)
+            {
+                materials.push_back(c);
+            }
+        }
+    }
+
+    //--------------------------------
+    // CHECK COUNT (2 MATERIAL)
+    //--------------------------------
+    if (materials.size() < 2)
+        return false;
+
+    return true;
+});
+
+//tạo opertaion triệu hôi
+
+if (!card || !controller || !gamelogic) {
+        UtilityFunctions::print("CARD OR CONTROLLER NULL");
+        return;
+    }
+
+    Ref<CardData> data = card->get_card_data();
+    if (data.is_null()) {
+        UtilityFunctions::print("CARD DATA NULL");
+        return;
+    }
+
+    MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+    if (!monster) {
+        UtilityFunctions::print("NOT MONSTER CARD");
+        return;
+    }
+
+    int level = monster->get_level();
+    UtilityFunctions::print("MONSTER LEVEL: ", level);
+
+    Player* player = card->get_player();
+    if (!player) return;
+
+    Field* field = player->get_player_field();
+    if (!field) return;
+
+    Array zones = field->get_main_monster_zones();
+    UtilityFunctions::print("ZONE COUNT: ", zones.size());
+
+ for (int i = 0; i < zones.size(); i++)
+    {
+        Node* node = field->get_node_or_null(NodePath(zones[i]));
+        if (!node) continue;
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone) continue;
+
+        const std::vector<Card*>& cards = zone->get_cards();
+
+        for (Card* c : cards)
+        {
+            if (!c) continue;
+
+            //--------------------------------
+            // ❗ PHẢI NGỬA
+            //--------------------------------
+            if (c->get_stats().current.face_state != CardFace::FACE_UP)
+                continue;
+
+            //--------------------------------
+            // ❗ PHẢI CHO PHÉP SPECIAL
+            //--------------------------------
+            if (!c->get_stats().current.special)
+                continue;
+
+            //--------------------------------
+            // MONSTER CHECK
+            //--------------------------------
+            Ref<CardData> d = c->get_card_data();
+            if (d.is_null()) continue;
+
+            MonsterCard* m = Object::cast_to<MonsterCard>(d.ptr());
+            if (!m) continue;
+
+            c->set_selected(true);
+
+                c->set_select_callback(
+                [this, card, controller, field, zones, player, gamelogic](Card* tribute)
+                {
+                        if (materials.size() > 2)
+       
+                        return;
+
+                 
+            if (m->get_level() == 7)
+            {
+                materials.push_back(c);
+            }
+  if (materials.size() < 2)
+       
+                        return;
+UISelectPosition* uiselect = nullptr;
+
+    TypedArray<NodePath> paths = ui_controller->get_ui_paths();
+
+    for (int i = 0; i < paths.size(); i++)
+    {
+        Node* node = ui_controller->get_node_or_null(paths[i]);
+        if (!node) continue;
+
+        uiselect = Object::cast_to<UISelectPosition>(node);
+        if (uiselect) break;
+    }
+uislect->get_areaatk() const;
+uislect-> get_areadef();
+Sau đó 
+uislect->get_areaatk() const;
+uislect-> get_areadef(); 
+set child sprite của ca2  hai cía này bằng card->  Ref<Texture2D> img;
+Sau đó    uiselect->visibal(true)
+Gọi    std::function<void(UISelectPosition*)> select_callback;
+trong đó thực hiện     for (int j = 0; j < zones.size(); j++)
+                    {
+                        Node* node = field->get_node_or_null(NodePath(zones[j]));
+                        if (!node) continue;
+
+                        Zone* summon_zone = Object::cast_to<Zone>(node);
+                        if (!summon_zone) continue;
+   // Kiểm tra xem zone có card khác material chọn ko
+    if ()
+        continue; 
+                        summon_zone->set_selected(true);
+
+                        summon_zone->set_select_callback(
+                        [this, card, controller, field, zones, player, gamelogic](Zone* z)
+                        {
+                            controller->set_selecting(false);
+
+
+
+        }
+
+
+
+
+
+
+void GameLogic::setspelltrap(Card* card)
+{
+     UtilityFunctions::print("=== SUMMON START ===");
+
+    if (!card || !controller) {
+        UtilityFunctions::print("CARD OR CONTROLLER NULL");
+        return;
+    }
+
+    Ref<CardData> data = card->get_card_data();
+    if (data.is_null()) {
+        UtilityFunctions::print("CARD DATA NULL");
+        return;
+    }
+
+   
+
+  
+  
+    auto& stats = card->get_stats();
+    stats.current.face_state = CardFace::FACE_DOWN;
+    tween_rotation_smart(card, Vector3(0, 0, 0), 0.45f);
+
+  Player* player = card->get_player();
+    if (!player) return;
+
+ Field* field = player->get_player_field();
+    if (!field) return;
+
+    Array zones = field->get_spell_trap_zones();
+    UtilityFunctions::print("ZONE COUNT: ", zones.size());
+controller->set_selecting(true);
+        list_select->clear();
+
+        for (int i = 0; i < zones.size(); i++)
+        {
+            Node* node = field->get_node_or_null(NodePath(zones[i]));
+            if (!node) continue;
+
+            Zone* zone = Object::cast_to<Zone>(node);
+            if (!zone) continue;
+   // Kiểm tra xem zone có card chưa
+    if (zone->get_card_count() != 0)
+        continue; //
+            zone->set_selected(true);
+
+            zone->set_select_callback(
+            [this, card,field, zones, player,list_select](Zone* z)
+            {
+                if (list_select->size() >= 1)
+                    return;
+
+                list_select->push_back(z);
+                controller->set_selecting(false);
+
+                reset_zone_selection(zones, field);
+                move_card_to_zone(card, z);
+   
+
+ play_set_spell_trap_animation(card,z);
+                Zone* hand_zone = field->get_hand_zone();
+                if (hand_zone)
+                {
+                    float width = get_zone_width(hand_zone);
+                    arrange_hand_cards(hand_zone, width);
+                }
+
+                UtilityFunctions::print("SET COMPLETE");
+            });
+        }
+
+
+}
+
+void GameLogic::move_card_to_zone(Card* card, Zone* target_zone)
+{
+    if (!card || !target_zone) return;
+
+    Zone* old_zone = card->get_zone();
+
+    if (old_zone)
+        old_zone->remove_card(card);
+
+    if (card->get_parent())
+        card->get_parent()->remove_child(card);
+
+    target_zone->add_child(card);
+    target_zone->add_card(card);
+
+    card->set_zone(target_zone);
+}
+
+
+void GameLogic::play_set_spell_trap_animation(Card* card, Zone* zone)
+{
+    if (!card || !zone) return;
+
+   Transform3D end = zone->get_global_transform();
+UtilityFunctions::print("ZONE GLOBAL TRANSFORM: ", end);
+
+//--------------------------------
+// LẤY HEIGHT ZONE
+//--------------------------------
+float zone_height = 0.0f;
+Area3D* zone_area = zone->get_area();
+
+if (zone_area) {
+    UtilityFunctions::print("ZONE AREA EXISTED");
+
+    // In ra vị trí toàn cục của zone_area
+    Transform3D zone_area_transform = zone_area->get_global_transform();
+    Vector3 zone_area_position = zone_area_transform.origin;
+    UtilityFunctions::print("ZONE AREA GLOBAL POSITION: ", zone_area_position);
+
+    // In ra số lượng children
+    int child_count = zone_area->get_child_count();
+    UtilityFunctions::print("ZONE AREA CHILD COUNT: ", child_count);
+
+    // Nếu có child là CollisionShape3D thì in size luôn
+    if (child_count > 0) {
+        if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(zone_area->get_child(0))) {
+            Ref<BoxShape3D> shape = col->get_shape();
+            if (shape.is_valid()) {
+                zone_height = shape->get_size().y;
+                UtilityFunctions::print("ZONE HEIGHT: ", zone_height);
+            } else {
+                UtilityFunctions::print("ZONE AREA CHILD SHAPE INVALID");
+            }
+        } else {
+            UtilityFunctions::print("ZONE AREA CHILD 0 NOT CollisionShape3D");
+        }
+    }
+} else {
+    UtilityFunctions::print("ZONE AREA IS NULL");
+}
+//--------------------------------
+// LẤY HEIGHT CARD
+//--------------------------------
+float card_height = 0.0f;
+Area3D* card_area = card->get_area();
+if (card_area && card_area->get_child_count() > 0)
+{
+    UtilityFunctions::print("CARD AREA CHILD COUNT: ", card_area->get_child_count());
+    if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(card_area->get_child(0)))
+    {
+        Ref<BoxShape3D> shape = col->get_shape();
+        if (shape.is_valid())
+        {
+            card_height = shape->get_size().y;
+            UtilityFunctions::print("CARD HEIGHT: ", card_height);
+        }
+        else
+        {
+            UtilityFunctions::print("CARD SHAPE INVALID");
+        }
+    }
+    else
+    {
+        UtilityFunctions::print("CARD CHILD 0 NOT CollisionShape3D");
+    }
+}
+else
+{
+    UtilityFunctions::print("CARD AREA NULL OR NO CHILDREN");
+}
+
+    //--------------------------------
+    // OFFSET Y (ĐẶT TRÊN MẶT ZONE)
+    //--------------------------------
+    Vector3 target_pos = end.origin;
+    target_pos.y += zone_height + card_height;
+
+    UtilityFunctions::print("=== PLAY SUMMON ANIMATION ===");
+    UtilityFunctions::print("Current Position: " +
+        String::num(card->get_global_transform().origin.x) + ", " +
+        String::num(card->get_global_transform().origin.y) + ", " +
+        String::num(card->get_global_transform().origin.z));
+    UtilityFunctions::print("Target Position: " +
+        String::num(target_pos.x) + ", " +
+        String::num(target_pos.y) + ", " +
+        String::num(target_pos.z));
+
+    //--------------------------------
+    // SMART ROTATION: normalize & shortest delta
+    //--------------------------------
+    Vector3 current_rot = card->get_rotation_degrees();
+    Vector3 target_rot(0, 0, 0); // lật bài xuống
+
+    auto normalize_deg = [](float deg) -> float {
+        float d = fmod(deg + 180.0f, 360.0f);
+        if (d < 0) d += 360.0f;
+        return d - 180.0f;
+    };
+
+    auto shortest_delta = [&](float curr, float tgt) -> float {
+        float curr_n = normalize_deg(curr);
+        float tgt_n = normalize_deg(tgt);
+        float delta = fmod(tgt_n - curr_n + 180.0f, 360.0f);
+        if (delta < 0) delta += 360.0f;
+        delta -= 180.0f;
+        return delta;
+    };
+
+    float delta_x = shortest_delta(current_rot.x, target_rot.x);
+    float delta_y = shortest_delta(current_rot.y, target_rot.y);
+    float delta_z = shortest_delta(current_rot.z, target_rot.z);
+
+    bool diff_x = Math::abs(delta_x) > 0.01f;
+    bool diff_y = Math::abs(delta_y) > 0.01f;
+    bool diff_z = Math::abs(delta_z) > 0.01f;
+
+    int diff_count = (int)diff_x + (int)diff_y + (int)diff_z;
+
+    UtilityFunctions::print("Different axes count: " + String::num_int64(diff_count));
+
+    //--------------------------------
+    // TWEEN (MOVE + ROTATE THÔNG MINH)
+    //--------------------------------
+    Ref<Tween> tween = card->create_tween();
+
+    // Tween position
+    tween->tween_property(card, "global_transform:origin", target_pos, 0.5);
+
+    // Tween rotation thông minh
+    if (diff_count == 1)
+    {
+        if (diff_x) tween->parallel()->tween_property(card, "rotation_degrees:x", target_rot.x, 0.5);
+        if (diff_y) tween->parallel()->tween_property(card, "rotation_degrees:y", target_rot.y, 0.5);
+        if (diff_z) tween->parallel()->tween_property(card, "rotation_degrees:z", target_rot.z, 0.5);
+    }
+    else if (diff_count > 1)
+    {
+        tween->parallel()->tween_property(card, "rotation_degrees", target_rot, 0.5);
+    }
+    else
+    {
+        UtilityFunctions::print("Rotation already correct, no tween needed");
+    }
+
+    tween->set_trans(Tween::TRANS_SINE);
+    tween->set_ease(Tween::EASE_OUT);
+
+    UtilityFunctions::print("Tween started.");
+}
+
+
+
+  for (Card* c : cards)
+    {
+        if (!c)
+        {
+            print_line("Card NULL");
+            continue;
+        }
+
+        print_line("Check card...");
+
+        if (cm->check("set", event, c, gamecontroller))
+        {
+            print_line(" -> SET OK");
+            action_cards[ActionType::SET].push_back(c);
+        }
+
+        if (cm->check("to_attack", event, c, gamecontroller))
+        {
+            print_line(" -> TO ATK OK");
+            action_cards[ActionType::TOATK].push_back(c);
+        }
+
+        if (cm->check("to_defense", event, c, gamecontroller))
+        {
+            print_line(" -> TO DEF OK");
+            action_cards[ActionType::TODEF].push_back(c);
+        }
+
+        if (cm->check("attack", event, c, gamecontroller))
+        {
+            print_line(" -> ATK OK");
+            action_cards[ActionType::ATK].push_back(c);
+        }
+
+        if (cm->check("flip", event, c, gamecontroller))
+        {
+            print_line(" -> FLIP OK");
+            action_cards[ActionType::FLIP].push_back(c);
+        }
+
+        if (cm->check("summon_normal", event, c, gamecontroller))
+        {
+            print_line(" -> SUMMON NORMAL OK");
+            action_cards[ActionType::SUMMONNORMAL].push_back(c);
+        }
+TẠO THÊM  action_cards[ActionType:: SUMMONSPECIAL,].push_back(c);
+lấy    kiẻm tra c 
+    Ref<CardData> data = c->get_card_data();
+    if (data.is_null()) {
+        UtilityFunctions::print("CARD DATA NULL");
+        return;
+    }
+
+    MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+
+Sau đó lấy 
+
+ void set_summons(const Array& p_summons);
+    Array get_summons() const;
+      for kiểm tra class Summon :  public IEventListener {
+    GDCLASS(Summon, IEventListener );
+
+private:
+
+
+    StringName condition_type;
+    StringName operation_type;
+    int summon_type;
+
+protected:
+    static void _bind_methods();
+
+public:
+
+   
+    void set_summon_type(int p_type) ;
+
+    int  get_summon_type() const ;
+     
+    void set_condition_type(StringName p_mask) ;
+
+    StringName get_condition_type() const ;
+
+   // 👇 operation type (mới)
+    void set_operation_type(StringName p_op);
+    StringName get_operation_type() const;
+   
+};
+
+
+    }
+kiểm ta loại có phải là    SPECIAL  =2,
+    XYZ      = 3,
+    SYNCHRO  = 4,
+ enum class TypeSummon {
+    NONE     = 0,
+    NORMAL   =1,
+    SPECIAL  =2,
+    XYZ      = 3,
+    SYNCHRO  = 4,
+    };
+
+
+
+// ===== SUMMON SPECIAL / XYZ / SYNCHRO =====
+{
+    Ref<CardData> data = c->get_card_data();
+    if (data.is_null()) {
+        UtilityFunctions::print("CARD DATA NULL");
+    } else {
+
+        MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+
+        if (!monster) {
+            UtilityFunctions::print("NOT MONSTER");
+        } else {
+
+            Array summons = monster->get_summons();
+
+            bool can_special = false;
+
+            for (int i = 0; i < summons.size(); i++)
+            {
+                Ref<Summon> summon = summons[i];
+                if (summon.is_null()) continue;
+
+                int type = summon->get_summon_type();
+
+                // ✅ CHECK TYPE
+                if (type == (int)TypeSummon::SPECIAL ||
+                    type == (int)TypeSummon::XYZ ||
+                    type == (int)TypeSummon::SYNCHRO)
+                {
+                    UtilityFunctions::print(" -> HAS SPECIAL/XYZ/SYNCHRO");
+
+                    // ✅ CHECK CONDITION MANAGER
+                    ConditionManager* cm = ConditionManager::get_singleton();
+                    if (!cm) continue;
+
+                    StringName cond = summon->get_condition_type();
+
+                    if (cm->check(cond, event, c, gamecontroller))
+                    {
+                        UtilityFunctions::print(" -> CONDITION OK");
+
+                        can_special = true;
+                        break;
+                    }
+                }
+            }
+
+            if (can_special)
+            {
+                UtilityFunctions::print(" -> SUMMON SPECIAL OK");
+                action_cards[ActionType::SUMMONSPECIAL].push_back(c);
+            }
+        }
+    }
+}
+
+for (Card* c : cards)
+{
+    if (!c)
+    {
+        print_line("Card NULL");
+        continue;
+    }
+
+    print_line("Check card...");
+
+    //--------------------------------
+    // BASIC ACTION
+    //--------------------------------
+    if (cm->check("set", event, c, gamecontroller))
+        action_cards[ActionType::SET].push_back(c);
+
+    if (cm->check("to_attack", event, c, gamecontroller))
+        action_cards[ActionType::TOATK].push_back(c);
+
+    if (cm->check("to_defense", event, c, gamecontroller))
+        action_cards[ActionType::TODEF].push_back(c);
+
+    if (cm->check("attack", event, c, gamecontroller))
+        action_cards[ActionType::ATK].push_back(c);
+
+    if (cm->check("flip", event, c, gamecontroller))
+        action_cards[ActionType::FLIP].push_back(c);
+
+    if (cm->check("summon_normal", event, c, gamecontroller))
+        action_cards[ActionType::SUMMONNORMAL].push_back(c);
+
+    //--------------------------------
+    // 🔥 SUMMON SPECIAL / XYZ / SYNCHRO
+    //--------------------------------
+    Ref<CardData> data = c->get_card_data();
+    if (data.is_null())
+    {
+        print_line("CARD DATA NULL");
+        continue;
+    }
+
+    MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+    if (!monster)
+    {
+        print_line("NOT MONSTER");
+        continue;
+    }
+
+    Array summons = monster->get_summons();
+    bool can_special = false;
+
+    for (int i = 0; i < summons.size(); i++)
+    {
+        Ref<Summon> summon = summons[i];
+        if (summon.is_null()) continue;
+
+        int type = summon->get_summon_type();
+
+        // ✅ CHECK TYPE
+        if (type == (int)TypeSummon::SPECIAL ||
+            type == (int)TypeSummon::XYZ ||
+            type == (int)TypeSummon::SYNCHRO)
+        {
+            print_line(" -> HAS SPECIAL/XYZ/SYNCHRO");
+
+            StringName cond = summon->get_condition_type();
+
+            if (cm->check(cond, event, c, gamecontroller))
+            {
+                print_line(" -> CONDITION OK");
+
+                can_special = true;
+                break;
+            }
+        }
+    }
+
+    if (can_special)
+    {
+        print_line(" -> SUMMON SPECIAL OK");
+        action_cards[ActionType::SUMMONSPECIAL].push_back(c);
+    }
+}
+
+
+
+
+
+bool GameLogic::can_special_summon(
+    Card* c,
+    GameEvent* event,
+    GameController* controller
+) {
+    if (!c || !controller) return false;
+
+    Ref<CardData> data = c->get_card_data();
+    if (data.is_null()) {
+        print_line("CARD DATA NULL");
+        return false;
+    }
+
+    MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+    if (!monster) {
+        print_line("NOT MONSTER");
+        return false;
+    }
+
+    ConditionManager* cm = ConditionManager::get_singleton();
+    if (!cm) {
+        print_line("ConditionManager NULL");
+        return false;
+    }
+
+    Array summons = monster->get_summons();
+
+    for (int i = 0; i < summons.size(); i++)
+    {
+        Ref<Summon> summon = summons[i];
+        if (summon.is_null()) continue;
+
+        int type = summon->get_summon_type();
+
+        // ✅ CHECK TYPE
+        if (type == (int)TypeSummon::SPECIAL ||
+            type == (int)TypeSummon::XYZ ||
+            type == (int)TypeSummon::SYNCHRO)
+        {
+            StringName cond = summon->get_condition_type();
+
+            if (cm->check(cond, event, c, controller))
+            {
+                print_line(" -> CAN SPECIAL SUMMON");
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+register_operation("summon_xyz",
+[this](const GameEvent& e, Card* card, GameController* controller, GameLogic* gamelogic)
+{
+    //--------------------------------
+    // VALIDATE
+    //--------------------------------
+    if (!card || !controller || !gamelogic) {
+        UtilityFunctions::print("CARD OR CONTROLLER NULL");
+        return;
+    }
+
+    Ref<CardData> data = card->get_card_data();
+    if (data.is_null()) {
+        UtilityFunctions::print("CARD DATA NULL");
+        return;
+    }
+
+    MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+    if (!monster) {
+        UtilityFunctions::print("NOT MONSTER CARD");
+        return;
+    }
+
+
+    Player* player = card->get_player();
+    if (!player) return;
+
+    Field* field = player->get_player_field();
+    if (!field) return;
+
+    Array zones = field->get_main_monster_zones();
+    UtilityFunctions::print("ZONE COUNT: ", zones.size());
+
+    //--------------------------------
+    // MATERIAL LIST
+    //--------------------------------
+    static std::vector<Card*> materials;
+    materials.clear();
+
+    //--------------------------------
+    // LOOP ZONE
+    //--------------------------------
+    for (int i = 0; i < zones.size(); i++)
+    {
+        Node* node = field->get_node_or_null(NodePath(zones[i]));
+        if (!node) continue;
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone) continue;
+
+        const std::vector<Card*>& zone_cards = zone->get_cards();
+
+        for (Card* c : zone_cards)
+        {
+            if (!c) continue;
+
+            //--------------------------------
+            // FACE UP
+            //--------------------------------
+            if (c->get_stats().current.face_state != CardFace::FACE_UP)
+                continue;
+
+        
+
+            //--------------------------------
+            // MONSTER CHECK
+            //--------------------------------
+            Ref<CardData> d = c->get_card_data();
+            if (d.is_null()) continue;
+
+            MonsterCard* m = Object::cast_to<MonsterCard>(d.ptr());
+            if (!m) continue;
+
+            //--------------------------------
+            // SELECT MATERIAL
+            //--------------------------------
+            c->set_selected(true);
+
+            c->set_select_callback(
+            [this, card, controller, field, zones, player, gamelogic](Card* tribute)
+            {
+                if (!tribute) return;
+
+                //--------------------------------
+                // LIMIT
+                //--------------------------------
+                if (materials.size() >= 2)
+                    return;
+
+                //--------------------------------
+                // LẤY LEVEL TỪ tribute
+                //--------------------------------
+                Ref<CardData> d = tribute->get_card_data();
+                if (d.is_null()) return;
+
+                MonsterCard* m = Object::cast_to<MonsterCard>(d.ptr());
+                if (!m) return;
+
+                //--------------------------------
+                // XYZ REQUIRE (GIỮ NGUYÊN LOGIC)
+                //--------------------------------
+                if (m->get_level() == 7)
+                {
+                    materials.push_back(tribute);
+                }
+
+                UtilityFunctions::print("MATERIAL COUNT: ", materials.size());
+
+                //--------------------------------
+                // CHƯA ĐỦ
+                //--------------------------------
+                if (materials.size() < 2)
+                    return;
+
+                //--------------------------------
+                // TÌM UI SELECT POSITION
+                //--------------------------------
+                UISelectPosition* uiselect = nullptr;
+
+                TypedArray<NodePath> paths = ui_controller->get_ui_paths();
+
+                for (int i = 0; i < paths.size(); i++)
+                {
+                    Node* node = ui_controller->get_node_or_null(paths[i]);
+                    if (!node) continue;
+
+                    uiselect = Object::cast_to<UISelectPosition>(node);
+                    if (uiselect) break;
+                }
+
+                if (!uiselect) {
+                    UtilityFunctions::print("UISELECT NULL");
+                    return;
+                }
+
+                //--------------------------------
+                // SET IMAGE
+                //--------------------------------
+                Ref<Texture2D> img = card->get_card_data()->get_img();
+
+                Area2D* atk_area = uiselect->get_areaatk();
+                Area2D* def_area = uiselect->get_areadef();
+
+                if (atk_area)
+                {
+                    Node* n = atk_area->get_node_or_null("Sprite2D");
+                    Sprite2D* sp = Object::cast_to<Sprite2D>(n);
+                    if (sp) sp->set_texture(img);
+                }
+
+                if (def_area)
+                {
+                    Node* n = def_area->get_node_or_null("Sprite2D");
+                    Sprite2D* sp = Object::cast_to<Sprite2D>(n);
+                    if (sp) sp->set_texture(img);
+                }
+
+                //--------------------------------
+                // SHOW UI
+                //--------------------------------
+                uiselect->set_visible(true);
+
+                //--------------------------------
+                // UI CALLBACK
+                //--------------------------------
+                uiselect->set_select_callback(
+                [this, card, controller, field, zones, player, gamelogic, uiselect](UISelectPosition* ui)
+                {
+                    uiselect->set_visible(false);
+
+                    //--------------------------------
+                    // CHỌN ZONE SUMMON
+                    //--------------------------------
+                    for (int j = 0; j < zones.size(); j++)
+                    {
+                        Node* node = field->get_node_or_null(NodePath(zones[j]));
+                        if (!node) continue;
+
+                        Zone* summon_zone = Object::cast_to<Zone>(node);
+                        if (!summon_zone) continue;
+
+                        //--------------------------------
+                        // ❗ BỎ QUA ZONE CHỨA MATERIAL
+                        //--------------------------------
+                        bool has_material = false;
+
+                        for (Card* mat : materials)
+                        {
+                            if (mat->get_zone() == summon_zone)
+                            {
+                                has_material = true;
+                                break;
+                            }
+                        }
+
+                        if (has_material)
+                            continue;
+
+                        //--------------------------------
+                        // SELECT ZONE
+                        //--------------------------------
+                        summon_zone->set_selected(true);
+
+                        summon_zone->set_select_callback(
+                        [this, card, controller, player, gamelogic](Zone* z)
+                        {
+                            if (!z) return;
+
+                            controller->set_selecting(false);
+
+                            //--------------------------------
+                            // REMOVE MATERIAL
+                            //--------------------------------
+                            for (Card* mat : materials)
+                            {
+                                if (!mat) continue;
+
+                                Zone* old_zone = mat->get_zone();
+                                if (old_zone)
+                                    old_zone->remove_card(mat);
+                            }
+
+                            materials.clear();
+
+                            //--------------------------------
+                            // ADD XYZ MONSTER
+                            //--------------------------------
+                            z->add_card(card);
+
+                            UtilityFunctions::print("XYZ SUMMON COMPLETE");
+                        });
+                    }
+                });
+            });
+        }
+    }
+});
+
+Sửa trong   {
+                        Node* node = field->get_node_or_null(NodePath(zones[j]));
+                        if (!node) continue;
+
+                        Zone* summon_zone = Object::cast_to<Zone>(node);
+                        if (!summon_zone) continue;
+
+                        //--------------------------------
+                        // ❗ BỎ QUA ZONE CHỨA MATERIAL
+                        //--------------------------------
+                        bool has_material = false;
+
+                        for (Card* mat : materials)
+                        {
+                            if (mat->get_zone() == summon_zone)
+                            {
+                                has_material = true;
+                                break;
+                            }
+                        }
+
+                        if (has_material)
+                            continue;
+
+                        //--------------------------------
+                        // SELECT ZONE
+                        //--------------------------------
+                        summon_zone->set_selected(true);
+
+                        summon_zone->set_select_callback(
+                        [this, card, controller, player, gamelogic](Zone* z)
+                        {
+                            if (!z) return;
+
+                            controller->set_selecting(false);
+
+                            //--------------------------------
+                            // REMOVE MATERIAL
+                            //--------------------------------
+                            for (Card* mat : materials)
+                            {
+                                if (!mat) continue;
+
+                                Zone* old_zone = mat->get_zone();
+                                if (old_zone)
+                                    old_zone->remove_card(mat);
+                            }
+
+                            materials.clear();
+
+                            //--------------------------------
+                            // ADD XYZ MONSTER
+                            //--------------------------------
+                            z->add_card(card);
+
+                            UtilityFunctions::print("XYZ SUMMON COMPLETE");
+                        });
+                    }
+                }); ta đối chiếu     static std::vector<Card*> materials; với  std::vector<Card*> cards;  #pragma once
+#include <vector>
+#include <algorithm>
+#include <godot_cpp/classes/input_event_mouse_button.hpp>
+#include <godot_cpp/classes/node3d.hpp>
+#include <godot_cpp/classes/area3d.hpp>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/classes/packed_scene.hpp>
+#include <godot_cpp/classes/mesh_instance3d.hpp>
+#include "card.h"
+#include "enums.h"
+
+using namespace godot;
+class UISelect;
+class GameEvent;
+class Zone : public Node3D {
+    GDCLASS(Zone, Node3D)
+
+private:
+    int max_size = -1;
+    std::vector<Card*> cards;
+     MeshInstance3D* img = nullptr;
+    Area3D* area = nullptr;
+    // Area3D* areview = nullptr;
+    Ref<PackedScene> prefab;
+    UISelect* uiselect = nullptr;
+     bool selected = false;
+     std::function<void(Zone*)> select_callback;
+      Color original_color = Color(1,1,1,1);
+       bool color_initialized = false;
+      GameController* gamecontroller = nullptr;
+      GameEvent* event =nullptr;
+       ZoneType zone_type = ZoneType::NONE;
+protected:
+    static void _bind_methods();
+
+public:
+    Zone();
+    ~Zone();
+  	void _ready();  
+    void set_selected(bool value);
+bool is_selected() const;
+void set_select_callback(std::function<void(Zone*)> cb);
+void trigger_select();
+void set_game_controller(GameController* controller);
+GameController* get_game_controller() const;
+    void set_max_size(int size);
+    int get_max_size() const;
+void set_img(MeshInstance3D* p_img);
+MeshInstance3D* get_img() ;
+    bool add_card(Card* card);
+    void remove_card(Card* card);
+
+    Card* get_card(int index);
+    int get_card_count() const;
+        void set_zone_type(int p_type);
+    int get_zone_type() const;
+
+    ZoneType get_zone_type_enum() const;
+    void set_zone_type_enum(ZoneType p_type);
+    const std::vector<Card*>& get_cards() const;
+
+    // area
+    void set_area(Area3D* p_area);
+    Area3D* get_area() const;
+
+    // areview
+    // void set_areview(Area3D* p_areview);
+    // Area3D* get_areview() const;
+   // prefab
+    void set_prefab(const Ref<PackedScene>& p_prefab);
+    Ref<PackedScene> get_prefab() const;
+// game event
+void set_event(GameEvent* p_event);
+GameEvent* get_event() const;
+    // uiselect
+    void set_uiselect(UISelect* p_uiselect);
+    UISelect* get_uiselect() const;
+    void _on_area_input_event(
+    Node* camera,
+    Ref<InputEvent> event,
+    Vector3 position,
+    Vector3 normal,
+    int32_t shape_idx,
+    Area3D* clicked_area);
+
+    void _on_area_mouse_entered(Area3D* sender);
+void _on_area_mouse_exited(Area3D* sender);
+}; nếu card trùng nhau thì hiện select và ta chỉnh area raypick trong card đó thành fasle trong card 
+#pragma once
+#include <functional>
+#include <vector>
+#include <algorithm>
+#include <godot_cpp/classes/node3d.hpp>
+#include <godot_cpp/classes/standard_material3d.hpp>
+#include <godot_cpp/classes/mesh_instance3d.hpp>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/classes/area3d.hpp>
+#include <godot_cpp/classes/input_event_mouse_button.hpp>
+#include "carddata.h"
+#include "cardinfo.h"
+#include "enums.h"
+using namespace godot;
+
+enum class CardPosition {
+    ATTACK = 0,
+    DEFENSE
+};
+
+enum class CardFace {
+    FACE_UP = 0,
+    FACE_DOWN
+};
+
+
+class EffectInstance;
+class GameController;
+class Zone; 
+class GameEvent;
+class Player;
+struct CardStats {
+    int atk = 0;
+    int def = 0;
+    int level = 0;
+
+    PackedStringArray archetypes;
+
+    bool can_activate_effect = true;
+    bool is_negated = false;
+    bool is_attack = true;
+    bool special = true;
+    bool normal = true;
+
+    bool immune_to_battle = false;
+    bool immune_to_effect = false;
+    bool cannot_be_targeted = false;
+    bool unaffected_by_effects = false;
+
+     CardPosition position = CardPosition::ATTACK;
+CardFace face_state = CardFace::FACE_UP;
+};
+
+template<typename T>
+struct StatLayered {
+    T base{};
+    T modified{};
+    T current{};
+};
+
+
+class Card : public Node3D {
+    GDCLASS(Card, Node3D)
+private:
+
+ Ref<CardData> card_data;
+ MeshInstance3D* imgselect = nullptr;
+ MeshInstance3D* img = nullptr;
+ MeshInstance3D* img_back_card=nullptr;
+ Area3D* area = nullptr;
+//  Area3D* areasummon=nullptr;
+ CardInfo* cardinfor= nullptr;
+//  ZoneType card_location = ZoneType::DECK;
+
+ GameController* gamecontroller = nullptr;
+ bool selected = false;
+std::function<void(Card*)> select_callback;
+Color original_select_color = Color(1,1,1,1);
+bool select_color_initialized = false;
+Zone* zone= nullptr;
+GameEvent* event =nullptr;
+bool material_instance_created = false;
+Player* player =nullptr;
+// bool changed_position_this_turn = false;
+bool has_attacked = false;
+bool is_set = false;
+
+StatLayered<CardStats> stats;
+
+
+
+
+protected:
+    static void _bind_methods();
+public:
+ std::vector<EffectInstance*> effect_list;
+   Card();
+   ~Card();
+
+void set_selected(bool value);
+bool is_selected() const;
+void set_select_callback(std::function<void(Card*)> cb);
+void trigger_select();
+void set_card_data(const Ref<CardData>& data);
+Ref<CardData> get_card_data() const;
+void set_img(MeshInstance3D* p_img);
+MeshInstance3D* get_img() ;
+void set_img_back_card(MeshInstance3D* p_img);
+MeshInstance3D* get_img_back_card() const;
+void set_event(GameEvent* p_event);
+GameEvent* get_event() const;
+// change position limit
+// void set_changed_position_this_turn(bool v);
+// bool get_changed_position_this_turn() const;
+   void set_area(Area3D* p_area);
+    Area3D* get_area() const;
+     //cardinfo
+
+    void set_cardinfo(CardInfo* info);
+    CardInfo* get_cardinfo() const;
+
+
+    
+    void _ready();                 
+	
+    // void _on_area_input_event(
+    // Node* camera,
+    // Ref<InputEvent> event,
+    // Vector3 position,
+    // Vector3 normal,
+    // int32_t shape_idx,
+    // Area3D* clicked_area) ;
+
+//     void set_card_location(int location);
+// int get_card_location() const;
+
+// ZoneType get_card_location_enum() const;
+// void set_card_location_enum(ZoneType location);
+
+// void set_areasummon(Area3D* p_area);
+// Area3D* get_areasummon() const;
+    void _on_area_mouse_entered(Area3D* sender);
+void _on_area_mouse_exited(Area3D* sender);
+void _on_area_input_event(
+    Node* camera,
+    Ref<InputEvent> event,
+    Vector3 position,
+    Vector3 normal,
+    int32_t shape_idx,
+    Area3D* clicked_area);
+void set_game_controller(GameController* controller);
+GameController* get_game_controller() const;
+
+void set_imgselect(MeshInstance3D* p_imgselect);
+MeshInstance3D* get_imgselect() const;
+void set_zone(Zone* p_zone);
+Zone* get_zone() const;
+void set_player(Player* p_player);
+Player* get_player() const;
+
+// // position
+// void set_card_position(int p);
+// int get_card_position() const;
+// void set_card_position_enum(CardPosition p);
+// CardPosition get_card_position_enum() const;
+
+// // face
+// void set_face(int f);
+// int get_face() const;
+// void set_face_enum(CardFace f);
+// CardFace get_face_enum() const;
+
+// attack state
+void set_has_attacked(bool v);
+bool get_has_attacked() const;
+
+// set
+void set_is_set(bool v);
+bool get_is_set() const;
+
+ void reset_stats();
+void  apply_current_from_modified();
+
+// ===== FULL STATS =====
+StatLayered<CardStats>& get_stats();
+const StatLayered<CardStats>& get_stats() const;
+};
+
+
+
+register_operation("summon_xyz",
+[this](const GameEvent& e, Card* card, GameController* controller, GameLogic* gamelogic)
+{
+    //--------------------------------
+    // VALIDATE
+    //--------------------------------
+    if (!card || !controller || !gamelogic) {
+        UtilityFunctions::print("CARD OR CONTROLLER NULL");
+        return;
+    }
+
+    Ref<CardData> data = card->get_card_data();
+    if (data.is_null()) {
+        UtilityFunctions::print("CARD DATA NULL");
+        return;
+    }
+
+    MonsterCard* monster = Object::cast_to<MonsterCard>(data.ptr());
+    if (!monster) {
+        UtilityFunctions::print("NOT MONSTER CARD");
+        return;
+    }
+
+    Player* player = card->get_player();
+    if (!player) return;
+
+    Field* field = player->get_player_field();
+    if (!field) return;
+
+    Array zones = field->get_main_monster_zones();
+    UtilityFunctions::print("ZONE COUNT: ", zones.size());
+
+    //--------------------------------
+    // MATERIAL LIST
+    //--------------------------------
+    static std::vector<Card*> materials;
+    materials.clear();
+
+    //--------------------------------
+    // LOOP ZONE
+    //--------------------------------
+    for (int i = 0; i < zones.size(); i++)
+    {
+        Node* node = field->get_node_or_null(NodePath(zones[i]));
+        if (!node) continue;
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone) continue;
+
+        const std::vector<Card*>& zone_cards = zone->get_cards();
+
+        for (Card* c : zone_cards)
+        {
+            if (!c) continue;
+
+            //--------------------------------
+            // FACE UP
+            //--------------------------------
+            if (c->get_stats().current.face_state != CardFace::FACE_UP)
+                continue;
+
+            //--------------------------------
+            // MONSTER CHECK
+            //--------------------------------
+            Ref<CardData> d = c->get_card_data();
+            if (d.is_null()) continue;
+
+            MonsterCard* m = Object::cast_to<MonsterCard>(d.ptr());
+            if (!m) continue;
+
+            //--------------------------------
+            // SELECT MATERIAL
+            //--------------------------------
+            c->set_selected(true);
+
+            c->set_select_callback(
+            [this, card, controller, field, zones, player, gamelogic](Card* tribute)
+            {
+                if (!tribute) return;
+
+                //--------------------------------
+                // CHẶN CHỌN TRÙNG
+                //--------------------------------
+                for (Card* mat : materials)
+                {
+                    if (mat == tribute)
+                    {
+                        UtilityFunctions::print("ALREADY SELECTED");
+                        return;
+                    }
+                }
+
+                //--------------------------------
+                // LIMIT
+                //--------------------------------
+                if (materials.size() >= 2)
+                    return;
+
+                //--------------------------------
+                // CHECK LEVEL
+                //--------------------------------
+                Ref<CardData> d = tribute->get_card_data();
+                if (d.is_null()) return;
+
+                MonsterCard* m = Object::cast_to<MonsterCard>(d.ptr());
+                if (!m) return;
+
+                if (m->get_level() == 7)
+                {
+                    materials.push_back(tribute);
+
+                    //--------------------------------
+                    // DISABLE CLICK
+                    //--------------------------------
+                    Area3D* area = tribute->get_area();
+                    if (area)
+                        area->set_input_ray_pickable(false);
+                }
+
+                UtilityFunctions::print("MATERIAL COUNT: ", materials.size());
+
+                //--------------------------------
+                // CHƯA ĐỦ
+                //--------------------------------
+                if (materials.size() < 2)
+                    return;
+
+                //--------------------------------
+                // FIND UI
+                //--------------------------------
+                UISelectPosition* uiselect = nullptr;
+
+                TypedArray<NodePath> paths = ui_controller->get_ui_paths();
+
+                for (int i = 0; i < paths.size(); i++)
+                {
+                    Node* node = ui_controller->get_node_or_null(paths[i]);
+                    if (!node) continue;
+
+                    uiselect = Object::cast_to<UISelectPosition>(node);
+                    if (uiselect) break;
+                }
+
+                if (!uiselect) {
+                    UtilityFunctions::print("UISELECT NULL");
+                    return;
+                }
+
+                //--------------------------------
+                // SET IMAGE
+                //--------------------------------
+                Ref<Texture2D> img = card->get_card_data()->get_img();
+
+                Area2D* atk_area = uiselect->get_areaatk();
+                Area2D* def_area = uiselect->get_areadef();
+
+                if (atk_area)
+                {
+                    Node* n = atk_area->get_node_or_null("Sprite2D");
+                    Sprite2D* sp = Object::cast_to<Sprite2D>(n);
+                    if (sp) sp->set_texture(img);
+                }
+
+                if (def_area)
+                {
+                    Node* n = def_area->get_node_or_null("Sprite2D");
+                    Sprite2D* sp = Object::cast_to<Sprite2D>(n);
+                    if (sp) sp->set_texture(img);
+                }
+
+                //--------------------------------
+                // SHOW UI
+                //--------------------------------
+                uiselect->set_visible(true);
+
+                //--------------------------------
+                // UI CALLBACK
+                //--------------------------------
+                uiselect->set_select_callback(
+                [this, card, controller, field, zones, player, gamelogic, uiselect](UISelectPosition* ui)
+                {
+                    uiselect->set_visible(false);
+
+                    //--------------------------------
+                    // CHỌN ZONE SUMMON
+                    //--------------------------------
+                    for (int j = 0; j < zones.size(); j++)
+                    {
+                        Node* node = field->get_node_or_null(NodePath(zones[j]));
+                        if (!node) continue;
+
+                        Zone* summon_zone = Object::cast_to<Zone>(node);
+                        if (!summon_zone) continue;
+
+                        //--------------------------------
+                        // CHECK MATERIAL TRONG ZONE
+                        //--------------------------------
+                        const std::vector<Card*>& zone_cards = summon_zone->get_cards();
+
+                        for (Card* zc : zone_cards)
+                        {
+                            if (!zc) continue;
+
+                            for (Card* mat : materials)
+                            {
+                                if (zc == mat)
+                                {
+                                    Area3D* area = zc->get_area();
+                                    if (area)
+                                        area->set_input_ray_pickable(false);
+
+                                    zc->set_selected(true);
+                                }
+                            }
+                        }
+
+                        //--------------------------------
+                        // SELECT ZONE
+                        //--------------------------------
+                        summon_zone->set_selected(true);
+
+                        summon_zone->set_select_callback(
+                        [this, card, controller, player, gamelogic](Zone* z)
+                        {
+                            if (!z) return;
+
+                            controller->set_selecting(false);
+                        gamelogic->reset_zone_selection(zones, field);
+
+                            gamelogic->move_card_to_zone(card, z);
+                            //--------------------------------
+                            // REMOVE MATERIAL
+                            //--------------------------------
+                            for (Card* mat : materials)
+                            {
+                                if (!mat) continue;
+
+                                Zone* old_zone = mat->get_zone();
+                                if (old_zone)
+                                    old_zone->remove_card(mat);
+
+                                //--------------------------------
+                                // ENABLE CLICK
+                                //--------------------------------
+                                Area3D* area = mat->get_area();
+                                if (area)
+                                    area->set_input_ray_pickable(true);
+
+                                mat->set_selected(false);
+                            }
+
+                       
+                        });
+                    }
+                });
+            });
+        }
+    }
+});
+
+
+vòng lặp for materila và chính carad này
+vị trí từ cuối matri đến card này
+if (!card || !zone) return;
+
+   Transform3D end = zone->get_global_transform();
+UtilityFunctions::print("ZONE GLOBAL TRANSFORM: ", end);
+
+//--------------------------------
+// LẤY HEIGHT ZONE
+//--------------------------------
+float zone_height = 0.0f;
+Area3D* zone_area = zone->get_area();
+
+if (zone_area) {
+    UtilityFunctions::print("ZONE AREA EXISTED");
+
+    // In ra vị trí toàn cục của zone_area
+    Transform3D zone_area_transform = zone_area->get_global_transform();
+    Vector3 zone_area_position = zone_area_transform.origin;
+    UtilityFunctions::print("ZONE AREA GLOBAL POSITION: ", zone_area_position);
+
+    // In ra số lượng children
+    int child_count = zone_area->get_child_count();
+    UtilityFunctions::print("ZONE AREA CHILD COUNT: ", child_count);
+
+    // Nếu có child là CollisionShape3D thì in size luôn
+    if (child_count > 0) {
+        if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(zone_area->get_child(0))) {
+            Ref<BoxShape3D> shape = col->get_shape();
+            if (shape.is_valid()) {
+                zone_height = shape->get_size().y;
+                UtilityFunctions::print("ZONE HEIGHT: ", zone_height);
+            } else {
+                UtilityFunctions::print("ZONE AREA CHILD SHAPE INVALID");
+            }
+        } else {
+            UtilityFunctions::print("ZONE AREA CHILD 0 NOT CollisionShape3D");
+        }
+    }
+} else {
+    UtilityFunctions::print("ZONE AREA IS NULL");
+}
+//--------------------------------
+// LẤY HEIGHT CARD
+//--------------------------------
+float card_height = 0.0f;
+Area3D* card_area = card->get_area();
+if (card_area && card_area->get_child_count() > 0)
+{
+    UtilityFunctions::print("CARD AREA CHILD COUNT: ", card_area->get_child_count());
+    if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(card_area->get_child(0)))
+    {
+        Ref<BoxShape3D> shape = col->get_shape();
+        if (shape.is_valid())
+        {
+            card_height = shape->get_size().y;
+            UtilityFunctions::print("CARD HEIGHT: ", card_height);
+        }
+        else
+        {
+            UtilityFunctions::print("CARD SHAPE INVALID");
+        }
+    }
+    else
+    {
+        UtilityFunctions::print("CARD CHILD 0 NOT CollisionShape3D");
+    }
+}
+else
+{
+    UtilityFunctions::print("CARD AREA NULL OR NO CHILDREN");
+}
+
+    //--------------------------------
+    // OFFSET Y (ĐẶT TRÊN MẶT ZONE)
+    //--------------------------------
+    Vector3 target_pos = end.origin;
+      
+    target_pos.y += zone_height +(i* card_height);
+    UtilityFunctions::print("=== PLAY SUMMON ANIMATION ===");
+    UtilityFunctions::print("Current Position: " +
+        String::num(card->get_global_transform().origin.x) + ", " +
+        String::num(card->get_global_transform().origin.y) + ", " +
+        String::num(card->get_global_transform().origin.z));
+    UtilityFunctions::print("Target Position: " +
+        String::num(target_pos.x) + ", " +
+        String::num(target_pos.y) + ", " +
+        String::num(target_pos.z));
+
+    //--------------------------------
+    // SMART ROTATION: normalize & shortest delta
+    //--------------------------------
+    Vector3 current_rot = card->get_rotation_degrees();
+    Vector3 target_rot(180, 0, 0); // lật bài xuống
+
+    auto normalize_deg = [](float deg) -> float {
+        float d = fmod(deg + 180.0f, 360.0f);
+        if (d < 0) d += 360.0f;
+        return d - 180.0f;
+    };
+
+    auto shortest_delta = [&](float curr, float tgt) -> float {
+        float curr_n = normalize_deg(curr);
+        float tgt_n = normalize_deg(tgt);
+        float delta = fmod(tgt_n - curr_n + 180.0f, 360.0f);
+        if (delta < 0) delta += 360.0f;
+        delta -= 180.0f;
+        return delta;
+    };
+
+    float delta_x = shortest_delta(current_rot.x, target_rot.x);
+    float delta_y = shortest_delta(current_rot.y, target_rot.y);
+    float delta_z = shortest_delta(current_rot.z, target_rot.z);
+
+    bool diff_x = Math::abs(delta_x) > 0.01f;
+    bool diff_y = Math::abs(delta_y) > 0.01f;
+    bool diff_z = Math::abs(delta_z) > 0.01f;
+
+    int diff_count = (int)diff_x + (int)diff_y + (int)diff_z;
+
+    UtilityFunctions::print("Different axes count: " + String::num_int64(diff_count));
+
+    //--------------------------------
+    // TWEEN (MOVE + ROTATE THÔNG MINH)
+    //--------------------------------
+    Ref<Tween> tween = card->create_tween();
+
+    // Tween position
+    tween->tween_property(card, "global_transform:origin", target_pos, 0.5);
+
+    // Tween rotation thông minh
+    if (diff_count == 1)
+    {
+        if (diff_x) tween->parallel()->tween_property(card, "rotation_degrees:x", target_rot.x, 0.5);
+        if (diff_y) tween->parallel()->tween_property(card, "rotation_degrees:y", target_rot.y, 0.5);
+        if (diff_z) tween->parallel()->tween_property(card, "rotation_degrees:z", target_rot.z, 0.5);
+    }
+    else if (diff_count > 1)
+    {
+        tween->parallel()->tween_property(card, "rotation_degrees", target_rot, 0.5);
+    }
+    else
+    {
+        UtilityFunctions::print("Rotation already correct, no tween needed");
+    }
+
+    tween->set_trans(Tween::TRANS_SINE);
+    tween->set_ease(Tween::EASE_OUT);
+
+    UtilityFunctions::print("Tween started.");
+
+void play_xyz_summon(Zone* zone, const std::vector<Card*>& materials, Card* card)
+{
+    if (!zone || !card) return;
+
+    //--------------------------------
+    // LẤY TRANSFORM ZONE
+    //--------------------------------
+    Transform3D end = zone->get_global_transform();
+
+    //--------------------------------
+    // LẤY HEIGHT ZONE
+    //--------------------------------
+    float zone_height = 0.0f;
+
+    Area3D* zone_area = zone->get_area();
+    if (zone_area && zone_area->get_child_count() > 0)
+    {
+        if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(zone_area->get_child(0)))
+        {
+            Ref<BoxShape3D> shape = col->get_shape();
+            if (shape.is_valid())
+                zone_height = shape->get_size().y;
+        }
+    }
+
+    //--------------------------------
+    // LẤY HEIGHT CARD
+    //--------------------------------
+    float card_height = 0.0f;
+
+    Area3D* card_area = card->get_area();
+    if (card_area && card_area->get_child_count() > 0)
+    {
+        if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(card_area->get_child(0)))
+        {
+            Ref<BoxShape3D> shape = col->get_shape();
+            if (shape.is_valid())
+                card_height = shape->get_size().y;
+        }
+    }
+
+    //--------------------------------
+    // TWEEN MASTER
+    //--------------------------------
+    Ref<Tween> tween = card->create_tween();
+    tween->set_trans(Tween::TRANS_SINE);
+    tween->set_ease(Tween::EASE_OUT);
+  tạo một Vector card là list cardmới ghep material và card
+
+    //--------------------------------
+    // 🔥 MATERIALS (xếp chồng)
+    //--------------------------------
+    for (int i = 0; i < listcarrd.size(); i++)
+    {
+        Card* mat = materials[i];
+        if (!mat) continue;
+
+        Vector3 target_pos = end.origin;
+
+        //--------------------------------
+        // xếp chồng
+        //--------------------------------
+        target_pos.y += zone_height + (i * card_height);
+
+        //--------------------------------
+        // MOVE
+        //--------------------------------
+      UtilityFunctions::print("=== PLAY SUMMON ANIMATION ===");
+    UtilityFunctions::print("Current Position: " +
+        String::num(card->get_global_transform().origin.x) + ", " +
+        String::num(card->get_global_transform().origin.y) + ", " +
+        String::num(card->get_global_transform().origin.z));
+    UtilityFunctions::print("Target Position: " +
+        String::num(target_pos.x) + ", " +
+        String::num(target_pos.y) + ", " +
+        String::num(target_pos.z));
+
+    //--------------------------------
+    // SMART ROTATION: normalize & shortest delta
+    //--------------------------------
+    Vector3 current_rot = card->get_rotation_degrees();
+    Vector3 target_rot(180, 0, 0); // lật bài xuống
+
+    auto normalize_deg = [](float deg) -> float {
+        float d = fmod(deg + 180.0f, 360.0f);
+        if (d < 0) d += 360.0f;
+        return d - 180.0f;
+    };
+
+    auto shortest_delta = [&](float curr, float tgt) -> float {
+        float curr_n = normalize_deg(curr);
+        float tgt_n = normalize_deg(tgt);
+        float delta = fmod(tgt_n - curr_n + 180.0f, 360.0f);
+        if (delta < 0) delta += 360.0f;
+        delta -= 180.0f;
+        return delta;
+    };
+
+    float delta_x = shortest_delta(current_rot.x, target_rot.x);
+    float delta_y = shortest_delta(current_rot.y, target_rot.y);
+    float delta_z = shortest_delta(current_rot.z, target_rot.z);
+
+    bool diff_x = Math::abs(delta_x) > 0.01f;
+    bool diff_y = Math::abs(delta_y) > 0.01f;
+    bool diff_z = Math::abs(delta_z) > 0.01f;
+
+    int diff_count = (int)diff_x + (int)diff_y + (int)diff_z;
+
+    UtilityFunctions::print("Different axes count: " + String::num_int64(diff_count));
+
+    //--------------------------------
+    // TWEEN (MOVE + ROTATE THÔNG MINH)
+    //--------------------------------
+    Ref<Tween> tween = card->create_tween();
+
+    // Tween position
+    tween->tween_property(card, "global_transform:origin", target_pos, 0.5);
+
+    // Tween rotation thông minh
+    if (diff_count == 1)
+    {
+        if (diff_x) tween->parallel()->tween_property(card, "rotation_degrees:x", target_rot.x, 0.5);
+        if (diff_y) tween->parallel()->tween_property(card, "rotation_degrees:y", target_rot.y, 0.5);
+        if (diff_z) tween->parallel()->tween_property(card, "rotation_degrees:z", target_rot.z, 0.5);
+    }
+    else if (diff_count > 1)
+    {
+        tween->parallel()->tween_property(card, "rotation_degrees", target_rot, 0.5);
+    }
+    else
+    {
+        UtilityFunctions::print("Rotation already correct, no tween needed");
+    }
+
+    tween->set_trans(Tween::TRANS_SINE);
+    tween->set_ease(Tween::EASE_OUT);
+
+    UtilityFunctions::print("Tween started.");
+    }
+
+   
+
+    UtilityFunctions::print("XYZ SUMMON ANIMATION DONE");
+}
+
+
+
+void play_xyz_summon(Zone* zone, const std::vector<Card*>& materials, Card* card)
+{
+    if (!zone || !card) return;
+
+    //--------------------------------
+    // LẤY TRANSFORM ZONE
+    //--------------------------------
+    Transform3D end = zone->get_global_transform();
+
+    //--------------------------------
+    // LẤY HEIGHT ZONE
+    //--------------------------------
+    float zone_height = 0.0f;
+
+    Area3D* zone_area = zone->get_area();
+    if (zone_area && zone_area->get_child_count() > 0)
+    {
+        if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(zone_area->get_child(0)))
+        {
+            Ref<BoxShape3D> shape = col->get_shape();
+            if (shape.is_valid())
+                zone_height = shape->get_size().y;
+        }
+    }
+
+    //--------------------------------
+    // LẤY HEIGHT CARD (dùng card chính làm chuẩn)
+    //--------------------------------
+    float card_height = 0.0f;
+
+    Area3D* card_area = card->get_area();
+    if (card_area && card_area->get_child_count() > 0)
+    {
+        if (CollisionShape3D* col = Object::cast_to<CollisionShape3D>(card_area->get_child(0)))
+        {
+            Ref<BoxShape3D> shape = col->get_shape();
+            if (shape.is_valid())
+                card_height = shape->get_size().y;
+        }
+    }
+
+    //--------------------------------
+    // 🔥 TẠO LIST: materials + card
+    //--------------------------------
+    std::vector<Card*> list_cards = materials;
+    list_cards.push_back(card); // card chính nằm trên cùng
+
+    //--------------------------------
+    // LOOP ALL CARD
+    //--------------------------------
+    for (int i = 0; i < list_cards.size(); i++)
+    {
+        Card* c = list_cards[i];
+        if (!c) continue;
+
+        //--------------------------------
+        // TARGET POS (STACK)
+        //--------------------------------
+        Vector3 target_pos = end.origin;
+        target_pos.y += zone_height + (i * card_height);
+
+        //--------------------------------
+        // DEBUG
+        //--------------------------------
+        UtilityFunctions::print("=== PLAY SUMMON ANIMATION ===");
+        UtilityFunctions::print("INDEX: ", i);
+        UtilityFunctions::print("Target Position: " +
+            String::num(target_pos.x) + ", " +
+            String::num(target_pos.y) + ", " +
+            String::num(target_pos.z));
+
+        //--------------------------------
+        // ROTATION (GIỮ NGUYÊN LOGIC CỦA BẠN)
+        //--------------------------------
+        Vector3 current_rot = c->get_rotation_degrees();
+        Vector3 target_rot(180, 0, 0);
+
+        auto normalize_deg = [](float deg) -> float {
+            float d = fmod(deg + 180.0f, 360.0f);
+            if (d < 0) d += 360.0f;
+            return d - 180.0f;
+        };
+
+        auto shortest_delta = [&](float curr, float tgt) -> float {
+            float curr_n = normalize_deg(curr);
+            float tgt_n = normalize_deg(tgt);
+            float delta = fmod(tgt_n - curr_n + 180.0f, 360.0f);
+            if (delta < 0) delta += 360.0f;
+            delta -= 180.0f;
+            return delta;
+        };
+
+        float delta_x = shortest_delta(current_rot.x, target_rot.x);
+        float delta_y = shortest_delta(current_rot.y, target_rot.y);
+        float delta_z = shortest_delta(current_rot.z, target_rot.z);
+
+        bool diff_x = Math::abs(delta_x) > 0.01f;
+        bool diff_y = Math::abs(delta_y) > 0.01f;
+        bool diff_z = Math::abs(delta_z) > 0.01f;
+
+        int diff_count = (int)diff_x + (int)diff_y + (int)diff_z;
+
+        //--------------------------------
+        // ❗ MỖI CARD 1 TWEEN RIÊNG (QUAN TRỌNG)
+        //--------------------------------
+        Ref<Tween> tween = c->create_tween();
+
+        //--------------------------------
+        // MOVE
+        //--------------------------------
+        tween->tween_property(c, "global_transform:origin", target_pos, 0.5);
+
+        //--------------------------------
+        // ROTATE (GIỮ NGUYÊN)
+        //--------------------------------
+        if (diff_count == 1)
+        {
+            if (diff_x) tween->parallel()->tween_property(c, "rotation_degrees:x", target_rot.x, 0.5);
+            if (diff_y) tween->parallel()->tween_property(c, "rotation_degrees:y", target_rot.y, 0.5);
+            if (diff_z) tween->parallel()->tween_property(c, "rotation_degrees:z", target_rot.z, 0.5);
+        }
+        else if (diff_count > 1)
+        {
+            tween->parallel()->tween_property(c, "rotation_degrees", target_rot, 0.5);
+        }
+
+        //--------------------------------
+        // SETTING
+        //--------------------------------
+        tween->set_trans(Tween::TRANS_SINE);
+        tween->set_ease(Tween::EASE_OUT);
+
+        //--------------------------------
+        // DELAY CHO ĐẸP
+        //--------------------------------
+        tween->set_delay(i * 0.1);
+    }
+
+    UtilityFunctions::print("XYZ SUMMON ANIMATION DONE");
+}
+

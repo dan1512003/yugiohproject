@@ -1,0 +1,12 @@
+class player{
+MeshInstance3d* img
+Label3D* LP;
+Label3D* Name;
+ TypedArray<CardData> player_deck;//là một nguồn
+Thêm các biến cần thiết trong trò choi như lượt triệu hồi
+
+Các class cần phải sửa là :
+gamelogic
+gamecontroller
+summon
+summmonmanager

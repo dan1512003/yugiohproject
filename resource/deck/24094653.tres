@@ -1,0 +1,7 @@
+[gd_resource type="DeckEntry" load_steps=2 format=3 uid="uid://bp1hwk2hd7es0"]
+
+[ext_resource type="SpellCard" uid="uid://c43ttm7cckm3w" path="res://resource/24094653.tres" id="1_r7lgj"]
+
+[resource]
+card = ExtResource("1_r7lgj")
+count = 3

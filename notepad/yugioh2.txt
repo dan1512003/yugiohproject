@@ -1,0 +1,264 @@
+cơ chế hoạt động của game
+event  phát ra  nếu có actiondata thì mang theo dữ liệu-> eventmanager sẽ kiểm tra lấn lượt các lá effect lắng nghe nếu đung
++action  hiệu ứng chủ động 
++action 
+
+
+
+Gameaction dùng action data  dễ game logic xử lý 
+Chain xử lý từng action c
+
+
+Emit sẽ phát ra là đang ở trong main1 thì các effect và triệu hồi sẽ lắng nghe đễ kích hoạt  nếu bấm 
+
+
+Ignition Effect (Hiệu ứng chủ động)
+
+Kích hoạt trong Main Phase của bạn
+
+Tốc độ Spell Speed 1
+
+Luôn vào Chain
+
+Thường ghi: “You can…”
+
+📌 Ví dụ: trả cost để rút bài
+
+2️⃣ Trigger Effect (Hiệu ứng kích hoạt theo sự kiện)
+
+Tự kích hoạt khi có sự kiện xảy ra
+
+Vào Chain
+
+Spell Speed 1
+
+Ví dụ:
+Kiểm tra đưa tất cả các action vào action
+
+“When this card is destroyed…”
+
+“If this card is Normal Summoned…”
+
+🔹 Gồm 2 loại:
+
+Optional Trigger (“You can…”)
+
+Mandatory Trigger (không có “you can”)
+
+3️⃣ Quick Effect (Hiệu ứng nhanh)
+
+Spell Speed 2
+
+Có thể kích hoạt trong lượt đối thủ
+
+Vào Chain
+
+Thường ghi:
+
+“(Quick Effect): …”
+
+4️⃣ Continuous Effect (Hiệu ứng liên tục)
+
+Không kích hoạt
+
+Không vào Chain
+
+Luôn áp dụng khi card face-up
+
+Ví dụ:
+
+“All Dragon monsters gain 300 ATK.”
+
+5️⃣ Continuous-like Effect (Hiệu ứng dạng điều kiện)
+
+Không kích hoạt
+
+Không vào Chain
+
+Nhưng có điều kiện kiểm tra 
+
+Ví dụ:
+
+“This card cannot be destroyed by battle.”
+
+6️⃣ Replacement Effect (Hiệu ứng thay thế)
+
+Thay đổi cách một sự kiện xảy ra
+
+Không vào Chain
+
+Ví dụ:
+
+“If this card would be destroyed, you can banish it instead.” action tăng 150 action giảm 150  havle gố neattion turn này hay tât cả  nếu một lá kiểm tra turn này ko,
+Neattion trong mọt turn haocj toàn bộ thời gaian thì nếu trong một turn thì chỉ hạn chế khi nào còn trên sân
+Motifiel1500 
+Tất class lắng nghe->phải có kích hoạt nếu có effect là laoij lắng nghe vì có phản hồi cũng  vây lên kế thưa tù IEventLiser chung một loại effect tăng giảm atk khác nhau
+Mỗi  là loại efefct 
+Không thể phá huỷ bởi chiến đấu hiệu úng tăng atk-> kiểm tra layer ưu tiên 
+Cou
+Modify original/base
+2️⃣ SET
+3️⃣ ADD
+4️⃣ MULTIPLY havle550  450-500 250 500[ tất cả có chung một a] 
+
+
+
+class Effect : public IEventListener {
+public:
+    EffectType type;   // TRIGGER, QUICK, CONTINUOUS...
+    OperationType op_type;
+
+    std::function<bool(const GameEvent&)> condition;
+    std::function<void(GameState*)> operation;
+
+    void on_event(const GameEvent& event, GameState* game) override {
+        if (type == EffectType::TRIGGER || type == EffectType::QUICK) {
+            if (condition(event)) {
+                game->add_to_chain(this);
+            }
+        }
+    }
+};
+dispatch event kiểm 
+
+Ta cần effectdata là nguồn  còn (dataactio là dữ liệu runtime) lá bài daays cần phải có dk lăng nge pha huỷ va roi san   lấy dư liệu runtiem kiểm tra typecondition
+Thì hiện action néu có  
+Draw thành công thì  có action là 5las bài action thtua xem lábaif hiẹn tịa ai thoả mãn ko emit draw thành công thìa
+
+Sau khi kiểm tra đúng đk thì oriation chưa thực hiện vội mà kiểm tra xem effect laoij nào  nếu hiện laoij tăng atk cho hệ rông tăng atk cho  hệ rồng trên sân cần phải thêm  biến như type,zone kiểm tra loại nếu là  chủ động thì 
+Hiện actived  lá nào cần lằng nghe thì thêm vào danh sách listener cònko thì thôi  draw thực hiện action them lá trong main nếu là loaiss1 đúng thì hiện atcion
+Ta cần  thưucj heienj hành đôn này efect[] c
+
+#pragma once
+#include <unordered_map>
+#include <functional>
+
+class GameEvent;
+class GameState;
+
+enum class ConditionType {
+    NONE,
+    ON_SUMMON,
+    ON_DESTROY,
+    DURING_DRAW_PHASE,
+    WHEN_DRAW,
+};
+
+class ConditionManager {
+public:
+    using ConditionFunc = std::function<bool(const GameEvent&, GameState&)>;
+
+    static ConditionManager& instance();
+
+    bool check(ConditionType type,
+               const GameEvent& event,
+               GameState& game);
+
+private:
+    std::unordered_map<ConditionType, ConditionFunc> conditions;
+
+    ConditionManager();
+};
+#include "ConditionManager.h"
+#include "GameEvent.h"
+#include "GameState.h"
+
+ConditionManager& ConditionManager::instance()
+{
+    static ConditionManager inst;
+    return inst;
+}
+
+ConditionManager::ConditionManager()
+{
+    conditions[ConditionType::ON_SUMMON] =
+        [](const GameEvent& ev, GameState&) {
+            return ev.type == EventType::SUMMON;
+        };
+
+    conditions[ConditionType::WHEN_DRAW] =
+        [](const GameEvent& ev, GameState&) {
+            return ev.type == EventType::DRAW;
+        };
+
+    conditions[ConditionType::DURING_DRAW_PHASE] =
+        [](const GameEvent&, GameState& game) {
+            return game.current_phase == Phase::DRAW;
+        };
+}
+
+bool ConditionManager::check(ConditionType type,
+                             const GameEvent& event,
+                             GameState& game)
+{
+    if (conditions.count(type))
+        return conditions[type](event, game);
+
+    return false;
+}
+
+#pragma once
+#include <unordered_map>
+#include <functional>
+
+struct DataAction;
+class GameState;
+
+enum class OperationType {
+    NONE,
+    DRAW,
+    DESTROY,
+    ADD_ATK,
+};
+
+class OperationManager {
+public:
+    using OperationFunc = std::function<void(GameState&, DataAction&)>;
+
+    static OperationManager& instance();
+
+    void execute(OperationType type,
+                 GameState& game,
+                 DataAction& data);
+
+private:
+    std::unordered_map<OperationType, OperationFunc> operations;
+
+    OperationManager();
+};
+#include "OperationManager.h"
+#include "GameState.h"
+
+OperationManager& OperationManager::instance()
+{
+    static OperationManager inst;
+    return inst;
+}
+
+OperationManager::OperationManager()
+{
+    operations[OperationType::DRAW] =
+        [](GameState& game, DataAction& data) {
+            game.draw(data.source->get_controller(), data.value);
+        };
+
+    operations[OperationType::DESTROY] =
+        [](GameState& game, DataAction& data) {
+            for (auto* card : data.targets)
+                game.destroy(card);
+        };
+
+    operations[OperationType::ADD_ATK] =
+        [](GameState& game, DataAction& data) {
+            for (auto* card : data.targets)
+                game.add_modifier(card, data.value);
+        };
+}
+
+void OperationManager::execute(OperationType type,
+                               GameState& game,
+                               DataAction& data)
+{
+    if (operations.count(type))
+        operations[type](game, data);
+}

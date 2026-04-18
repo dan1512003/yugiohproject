@@ -1,0 +1,16 @@
+[gd_resource type="MonsterCard" load_steps=2 format=3 uid="uid://cwmgo1p2o7o1h"]
+
+[ext_resource type="Texture2D" uid="uid://ctctsaes7ioab" path="res://cardyugioh/90660762.jpg" id="1_sy84h"]
+
+[resource]
+race = 1
+attribute = 1
+monstersummontype = 2
+attack = 3500
+defense = 2000
+level = 8
+id = 90660762
+card_name = "Meteor Black Dragon"
+description = "\"Red-Eyes Black Dragon\" + \"Meteor Dragon\""
+img = ExtResource("1_sy84h")
+archetypes = PackedStringArray("Red-Eyes")

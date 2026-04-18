@@ -1,0 +1,7 @@
+[gd_resource type="DeckEntry" load_steps=2 format=3 uid="uid://d3x7nn3nvwcmu"]
+
+[ext_resource type="MonsterCard" uid="uid://b85c18wfk7k52" path="res://resource/66752837.tres" id="1_13awt"]
+
+[resource]
+card = ExtResource("1_13awt")
+count = 3

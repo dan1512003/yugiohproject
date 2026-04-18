@@ -1,0 +1,952 @@
+gamestate trong godot thì chia làm 4hamf nhỏ trong hàm process khi nhấn nút
+phase:
+1️Draw Phase
+
+Người chơi rút 1 lá bài từ Deck.
+
+Ít khi có hiệu ứng được kích hoạt ở đây (trừ một số lá đặc biệt).
+
+2️tandby Phase
+
+Giai đoạn chờ để kích hoạt các hiệu ứng có chữ
+👉 “During the Standby Phase…”
+
+Thường dùng cho hiệu ứng duy trì, đếm lượt, hồi sinh chậm, v.v.
+
+3️Main Phase 1
+
+Đây là giai đoạn quan trọng nhất:
+
+Triệu hồi quái (Normal / Special / Tribute)
+
+Đặt quái, đặt Spell/Trap
+
+Kích hoạt Spell (Normal, Continuous, Field, Equip…)
+
+Kích hoạt hiệu ứng quái
+
+Xyz / Synchro / Fusion / Link Summon
+➡️ Làm gần như mọi thứ trước khi đánh
+
+4️Battle Phase
+
+Chia nhỏ thành 4 bước:
+
+🔹 Start Step
+
+Bắt đầu Battle Phase
+
+🔹 Battle Step
+
+Chọn quái tấn công & mục tiêu
+
+🔹 Damage Step
+
+Tính sát thương
+
+Chỉ một số hiệu ứng đặc biệt được kích hoạt
+
+🔹 End Step
+
+Kết thúc Battle Phase
+
+(Có thể bỏ qua Battle Phase nếu muốn)
+
+5️Main Phase 2
+
+Giống Main Phase 1
+
+Dùng để:
+
+Set bài sau khi đánh
+
+Triệu hồi thêm
+
+Chuẩn bị phòng thủ
+
+6️End Phase
+
+Kết thúc lượt
+
+Kích hoạt hiệu ứng
+👉 “During the End Phase…”
+
+Bỏ bài nếu cầm quá 6 lá trên tay
+
+
+
+
+
+
+2zone tạo danh sách card cho các zone trong godot và mỗi ô là một card nếu có bài
+
+🧩 1️Monster Zone (Vùng Quái Thú)
+
+Có 5 ô
+
+Dùng để đặt / triệu hồi quái thú
+
+Có thể đặt úp (Defense) hoặc ngửa (Attack/Defense)
+
+✨ 2Spell & Trap Zone
+
+Có 5 ô
+
+Dùng để đặt hoặc kích hoạt:
+
+Spell Card
+
+Trap Card
+
+Continuous / Equip / Field (bản cũ) cũng chiếm ô này
+
+⚔️ 3️Extra Monster Zone (EMZ)
+
+Có 2 ô ở giữa sân
+
+Dùng cho quái từ Extra Deck:
+
+Fusion
+
+Synchro
+
+Xyz
+
+Link
+
+Mỗi người chỉ dùng 1 ô EMZ tại một thời điểm
+
+Link Monster có thể “mở rộng” chỗ summon
+
+🗃️ 4️Deck Zone
+
+Nơi đặt Main Deck
+
+Khi rút bài → lấy từ đây
+
+♻️ 5️Graveyard (GY)
+
+Nơi bài bị gửi sau khi dùng / bị phá
+
+Thứ tự bài không quan trọng
+
+🌌 6️Banished Zone
+
+Nơi bài bị loại khỏi cuộc chơi
+
+Có thể úp hoặc ngửa
+
+Nhiều deck hiện đại vẫn tận dụng zone này
+
+🃏 7️Extra Deck Zone
+
+Nơi đặt Extra Deck
+
+Tối đa 15 lá
+
+Không được trộn lẫn với Main Deck
+
+🏟️ 8️Field Zone
+
+Mỗi người 1 ô riêng
+
+Dùng cho Field Spell
+
+Không chiếm Spell & Trap Zone nữa (luật mới)
+
+
+3Monter
+🧬 I. THEO KIỂU TRIỆU HỒI (quan trọng nhất)
+1️⃣ Normal Monster
+
+Viền vàng
+
+Không có hiệu ứng
+
+Dùng làm nguyên liệu hoặc beatstick cơ bản
+
+2️⃣ Effect Monster
+
+Viền cam
+
+Có hiệu ứng (đa số quái trong game)
+
+Hiệu ứng có thể kích hoạt, liên tục, hoặc bị động
+
+3️⃣ Fusion Monster
+
+Viền tím
+
+Từ Extra Deck
+
+Dung hợp bằng Polymerization hoặc hiệu ứng khác
+
+4️⃣ Ritual Monster
+
+Viền xanh dương
+
+Từ tay
+
+Cần Ritual Spell + tế quái
+
+5️⃣ Synchro Monster
+
+Viền trắng
+
+Từ Extra Deck
+
+Dùng Tuner + non-Tuner
+
+6️⃣ Xyz Monster
+
+Viền đen
+
+Từ Extra Deck
+
+Dùng quái cùng Level
+
+Không có Level → có Rank
+
+
+Không có Level/Rank
+
+Có Link Rating & mũi tên
+
+🧪 II. THEO CHỦNG TỘC (Monster Type)
+
+Một số loại phổ biến:
+
+🐉 Dragon
+
+👹 Fiend
+
+🧙 Spellcaster
+
+🤖 Machine
+
+🧚 Fairy
+
+🧛 Zombie
+
+🐜 Insect
+
+🐟 Fish
+
+🐍 Reptile
+
+🌊 Sea Serpent
+
+🌪️ Winged Beast
+
+🪨 Rock
+
+⚔️ Warrior
+
+🌱 Plant
+
+🔥 Pyro
+
+⚡ Thunder
+
+💧 Aqua
+
+👁️ Psychic
+
+🧬 Cyberse
+
+👻 Wyrm
+(tổng cộng hơn 20 loại)
+
+⭐ III. THEO THUỘC TÍNH (Attribute)
+
+🔥 FIRE
+
+💧 WATER
+
+🌪️ WIND
+
+🌱 EARTH
+
+⚡ LIGHT
+
+🌑 DARK
+
+🌟 DIVINE (rất hiếm)
+
+📌 Ghi nhớ nhanh
+
+Viền bài = cách summon
+
+Type + Attribute dùng cho combo & hiệu ứng
+
+Extra Deck = Fusion / Synchro / Xyz / Link
+
+Level
+
+
+3spell
+1️Normal Spell (Ma pháp thường)
+
+Biểu tượng: không có icon
+
+Dùng xong → gửi Graveyard
+
+Kích hoạt chỉ trong Main Phase
+
+📌 Ví dụ:
+
+Monster Reborn
+
+Dark Hole
+
+Raigeki
+
+2️Continuous Spell (Ma pháp liên tục)
+
+Biểu tượng: ♾️
+
+Ở lại sân sau khi kích hoạt
+
+Hiệu ứng còn → bài còn
+
+📌 Ví dụ:
+
+Swords of Revealing Light
+
+Messenger of Peace
+
+3️Equip Spell (Ma pháp trang bị)
+
+Biểu tượng: ➕
+
+Gắn vào 1 quái thú
+
+Quái bị rời sân → Equip bị phá
+
+📌 Ví dụ:
+
+Axe of Despair
+
+United We Stand
+
+4️Field Spell (Ma pháp môi trường)
+
+Biểu tượng: 🌍
+
+Đặt ở Field Zone riêng
+
+Mỗi người 1 Field Spell
+
+📌 Ví dụ:
+
+Mystic Mine
+
+Dragon Ravine
+
+5️Quick-Play Spell (Ma pháp tốc độ)
+
+Biểu tượng: ⚡
+
+Có thể kích hoạt:
+
+Main Phase (từ tay)
+
+Trong lượt đối thủ (nếu đã set từ trước)
+
+📌 Ví dụ:
+
+Mystical Space Typhoon
+
+Book of Moon
+
+6️Ritual Spell (Ma pháp nghi lễ)
+
+Biểu tượng: 🔯
+
+Dùng để Ritual Summon
+
+Mỗi Ritual Spell thường gọi 1 quái cụ thể
+
+📌 Ví dụ:
+
+Black Illusion Ritual
+
+Cyber Angel Benten (liên quan Ritual)
+
+🧠 MẸO NHỚ NHANH
+
+⚡ = Quick-Play → chơi được lượt đối thủ
+
+♾️ = Continuous → nằm sân
+
+➕ = Equip → gắn quái
+
+🌍 = Field → môi trường
+
+🔯 = Ritual → gọi Ritual Monster
+
+
+4Trap
+k, gom tất cả các loại Trap trong Yu-Gi-Oh! cho bạn luôn, dễ nhớ nha 🔥
+
+🟥 1. Normal Trap
+
+Spell Speed 2
+
+✅ Đặc điểm
+
+Phải set 1 lượt rồi mới kích hoạt
+
+Dùng được trong lượt mình hoặc lượt đối thủ
+
+Có thể chain để đáp lại Spell / Trap / hiệu ứng quái
+
+🧠 Ví dụ
+
+Mirror Force
+
+Torrential Tribute
+
+Trap Hole
+
+🟪 2. Continuous Trap
+
+Spell Speed 2
+
+✅ Đặc điểm
+
+Khi kích hoạt xong → nằm lại trên sân
+
+Hiệu ứng kéo dài liên tục
+
+Bị phá thì hiệu ứng mất ngay
+
+🧠 Ví dụ
+
+Skill Drain
+
+Call of the Haunted
+
+Imperial Order
+
+🟦 3. Counter Trap
+
+Spell Speed 3 (nhanh nhất)
+
+✅ Đặc điểm
+
+Dùng để phản (negate) Spell / Trap / Summon
+
+Chỉ Counter Trap mới chain được với Counter Trap
+
+Gần như không thể đáp lại bằng bài thường
+
+🧠 Ví dụ
+
+Solemn Judgment
+
+Solemn Strike
+
+Seven Tools of the Bandit
+
+⚠️ Quy tắc CHUNG cho tất cả Trap
+
+❌ Không kích hoạt trong lượt set
+
+❌ Không kích hoạt từ tay (trừ khi bài ghi rõ)
+
+✅ Chỉ dùng khi đến lượt bạn có priority
+
+⏳ Phải đúng timing ghi trên bài
+
+🔥 So sánh nhanh
+Loại Trap	Spell Speed	Nằm lại sân?	Độ “phản xạ”
+Normal Trap	2	❌	Trung bình
+Continuous Trap	2	✅	Trung bình
+Counter Trap	3	❌	Cao nhất
+🧠 Mẹo nhớ nhanh
+
+Normal Trap → nổ 1 lần rồi thôi
+
+Continuous Trap → bật lên là “chạy hoài”
+
+Counter Trap → chuyên chặn / negate
+
+
+
+Monster
+ ├─ Attribute (LIGHT, DARK…)
+ ├─ Type (Dragon, Warrior…)
+ ├─ Card Type (Normal / Effect / Fusion / Synchro / Xyz / Link…)
+ ├─ Sub-type (Tuner, Flip, Gemini…)
+ └─ Level / Rank / Link
+
+
+Tất cả các sự kiện
+1️⃣ Sự kiện liên quan đến lá bài trên sân
+🔹 Rời sân (Leaves the field)
+
+Khi lá bài rời khỏi sân
+→ Bao gồm: bị phá huỷ, bị trả về tay, bị xáo vào Deck, bị úp lại, bị loại bỏ
+
+Khi lá bài rời khỏi sân bởi hiệu ứng
+
+Khi lá bài rời khỏi sân do bị phá huỷ
+
+⚠️ Lưu ý:
+
+“Rời sân” ≠ “Bị phá huỷ”
+
+Lá Xyz Material rơi xuống Mộ → KHÔNG được xem là rời sân
+
+🔹 Bị phá huỷ (Destroyed)
+
+Khi lá bài bị phá huỷ
+
+Khi lá bài bị phá huỷ bởi battle
+
+Khi lá bài bị phá huỷ bởi card effect
+
+Nếu lá bài sắp bị phá huỷ… (replacement effect)
+
+🔹 Úp / Ngửa
+
+Khi lá bài được Flip face-up
+
+Khi lá bài bị lật úp
+
+Khi lá bài bị lật ngửa bởi tấn công
+
+Khi lá bài bị lật ngửa bởi hiệu ứng
+
+2️⃣ Sự kiện liên quan đến Triệu hồi
+🔹 Triệu hồi thành công
+
+Khi Normal Summon thành công
+
+Khi Special Summon thành công
+
+Khi Flip Summon thành công
+
+Khi lá bài được Tribute Summon
+
+Khi lá bài được Summon đúng cách (properly summoned)
+
+🔹 Thất bại / bị negated
+
+Khi việc triệu hồi bị negated
+
+Khi monster sẽ được Special Summon, nhưng…
+
+3️⃣ Sự kiện liên quan đến Chiến đấu
+
+Khi monster tuyên bố tấn công
+
+Khi monster trở thành mục tiêu tấn công
+
+Khi monster phá huỷ monster khác bằng battle
+
+Khi monster bị phá huỷ bởi battle
+
+Sau khi damage calculation
+
+Khi bạn nhận battle damage
+
+Khi gây damage cho đối thủ
+
+4️⃣ Sự kiện liên quan đến Mộ bài (Graveyard)
+
+Khi lá bài được gửi vào Mộ
+
+Khi lá bài được gửi từ sân vào Mộ
+
+Khi lá bài được gửi từ Deck vào Mộ
+
+Khi lá bài được gửi từ tay vào Mộ
+
+Khi lá bài được gửi làm cost
+
+⚠️ Quan trọng:
+
+“Gửi vào Mộ làm cost” ≠ “Gửi vào Mộ bởi hiệu ứng”
+
+Sự kiện liên quan đến Loại bỏ (Banished)
+
+Khi lá bài bị loại bỏ
+
+Khi lá bài bị loại bỏ face-up
+
+Khi lá bài bị loại bỏ face-down
+
+Khi lá bài được loại bỏ bởi hiệu ứng
+
+ Sự kiện liên quan đến Bài trên tay
+
+Khi lá bài được thêm vào tay
+
+Khi lá bài được rút
+
+Khi lá bài bị discard
+
+Khi đối thủ discard
+
+Khi lá bài được reveal trên tay
+
+Sự kiện liên quan đến Deck / Extra Deck
+
+Khi lá bài được gửi từ Deck
+
+Khi lá bài được xáo vào Deck
+
+Khi lá bài được thêm từ Deck
+
+Khi lá bài được Special Summon từ Extra Deck
+
+Khi lá bài được gửi từ Extra Deck vào Mộ
+
+Sự kiện liên quan đến Chain & Effect
+
+Khi hiệu ứng được kích hoạt
+
+Khi chain được resolve
+
+Khi hiệu ứng bị negate
+
+Khi effect của monster được kích hoạt
+
+Khi Spell/Trap được kích hoạt
+
+struct GameAction {
+    ActionType type;
+
+    int source_id;
+    int target_id;
+
+    Zone from;
+    Zone to;
+
+    int value;
+    EventType event_type;
+};
+gửi một req gameaction  để game thực hiện resolve 
+
+Nếu có   ko response phản hồi req game action đấy thì 
+Thêm vào vector<GameAction> và game sẽ thực hiẹn lây dữ liệu và
+Thực hiện lần lượt còn néu có phản hồi req thì thêm tiếp vào vector
+<GameAction> và game cũng thực lấy và xử lý dữ liệu ví dụ nếu một
+Lá bài trên sân bị tấn công và phá huỷ nó sẽ gửi  req GamEAction 
+ và đông thời thêm vào vector<GameAction>phá huỷ lá nếu lá này có effect và nhận req phá huỷ bởi tấn công
+Đấy thì sẽ phản hồi xoã id GmaeACTION RA KHỎI VECTOR VÀ KHI ĐÁY DO
+MẢNG RỖNG LÊNGAME SẼ KO XỦ LÝ DỮ LIỆU
+
+
+TẠO CLASS SỰ KIỆN ĐỂ GAME VÀ EFFECT BIÊT
+CÁC GIAI ĐOẠN CỦA GAME
+PHÁ HUỶ 
+DRAW 
+LOẠI BỎ...
+
+TẠO  ACTION XỬ LÝ   
+
+TẠO EVENT CHO BIẾT  GIAI ĐOẠN GAME,CHIẾN ĐÂU
+DỮ LIỆU RUN TIME
+enum class ActionType {
+    NONE,
+
+    // Thao tác bài
+    DRAW,
+    DISCARD,
+    MOVE,        // di chuyển giữa zone
+    SUMMON,
+    SPECIAL_SUMMON,
+    SET,
+
+    // Chiến đấu
+    ATTACK,
+    DAMAGE,
+    HEAL,
+
+    // Tác động lên card
+    DESTROY,
+    REMOVE,      // loại bỏ (banish)
+    RETURN_TO_HAND,
+    RETURN_TO_DECK,
+
+    // Trạng thái
+    CHANGE_POSITION,
+    FLIP,
+
+    // Khác
+    COST,
+    EFFECT
+};
+struct GameAction {
+    ActionType type;
+
+    int source_id;
+    int target_id;
+
+    Zone from;
+    Zone to;
+
+    int value;
+
+};
+
+Game
+ ├── GameEngine   (logic + animation)
+ ├── ActionSystem
+ └── EventManager
+
+class Game;
+
+class ActionSystem {
+private:
+    Game* game;
+
+public:
+    ActionSystem(Game* g) : game(g) {}
+
+    void execute(GameAction action);
+};
+void ActionSystem::execute(GameAction action)
+{
+    // BEFORE event
+    game->dispatchEvent(GameEvent(GameEventType::ACTION_BEGIN, action));
+
+    switch (action.type)
+    {
+        case ActionType::DRAW:
+            handleDraw(action);
+            break;
+
+        case ActionType::MOVE:
+            handleMove(action);
+            break;
+
+        case ActionType::DESTROY:
+            handleDestroy(action);
+            break;
+
+        case ActionType::ATTACK:
+            handleAttack(action);
+            break;
+
+        case ActionType::DAMAGE:
+            handleDamage(action);
+            break;
+
+        default:
+            break;
+    }
+
+    // AFTER event
+    game->dispatchEvent(GameEvent(GameEventType::ACTION_END, action));
+}
+#pragma once
+#include "zone.h"
+
+
+
+class GameSystem{
+private:
+    GameController* controller;
+
+public:
+    GameEngine(GameController* gc);
+
+    int calculate_damage(int attacker_id, int target_id);
+    void play_animation(const String& anim_name, int entity_id);
+};
+VƠI ENUM TYPEENVENT{
+BATTLE_,
+PHASE_M1}
+VÀCLASS GAMEEVENT{
+BIẾT THỂ LOIAJ EVENT ,VÀ DỮ LIỆU GAMACTION
+;
+
+enum class TypeEvent {
+    NONE,
+
+    // Phase
+    PHASE_M1,
+
+    // Battle
+    BATTLE_
+};
+class GameEvent {
+private:
+    TypeEvent type;
+    GameAction action;
+    bool has_action;
+
+public:
+    // Constructor cho Phase Event
+    GameEvent(TypeEvent t)
+        : type(t), has_action(false) {}
+
+    // Constructor cho Action Event (Battle, Destroy, ...)
+    GameEvent(TypeEvent t, const GameAction& act)
+        : type(t), action(act), has_action(true) {}
+
+    TypeEvent getType() const {
+        return type;
+    }
+
+    bool hasAction() const {
+        return has_action;
+    }
+
+    const GameAction& getAction() const {
+        return action;
+    }
+};
+//THÊM 
+#include <vector>
+
+class EventManager {
+private:
+    std::vector<IEventListener*> listeners;
+
+public:
+    void addListener(IEventListener* listener) {
+        listeners.push_back(listener);
+    }
+
+    void removeListener(IEventListener* listener) {
+        listeners.erase(
+            std::remove(listeners.begin(), listeners.end(), listener),
+            listeners.end()
+        );
+    }
+
+    void dispatch(const GameEvent& event) {
+        for (auto* listener : listeners) {
+            listener->onEvent(event);
+        }
+    }
+};
+Class chung cho game yugioh
+#pragma once
+
+#include <godot_cpp/classes/resource.hpp>
+#include <godot_cpp/core/class_db.hpp>
+
+using namespace godot;
+
+class Card : public Resource {
+    GDCLASS(Card, Resource);
+
+public:
+ 
+
+protected:
+    static void _bind_methods();
+
+private:
+    int id = 0;
+    String card_name;
+    String description;
+   
+
+public:
+    Card();
+    ~Card();
+
+    // SET / GET
+    void set_id(int p_id);
+    int get_id() const;
+
+    void set_card_name(const String& p_name);
+    String get_card_name() const;
+
+    void set_description(const String& p_desc);
+    String get_description() const;
+
+    void set_type(CardType p_type);
+    CardType get_type() const;
+};
+#pragma once
+#include "card.h"
+
+class MonsterCard : public Card {
+    GDCLASS(MonsterCard, Card);
+
+public:
+
+    // I. Kiểu triệu hồi
+    enum zzType {
+        NORMAL,
+        EFFECT,
+        FUSION,
+        RITUAL,
+        SYNCHRO,
+        XYZ,
+      
+    
+    };
+
+    // II. Chủng tộc
+    enum MonsterRace {
+        DRAGON,
+        FIEND,
+        SPELLCASTER,
+        MACHINE,
+        FAIRY,
+        ZOMBIE,
+        INSECT,
+        FISH,
+        REPTILE,
+        SEA_SERPENT,
+        WINGED_BEAST,
+        ROCK,
+        WARRIOR,
+        PLANT,
+        PYRO,
+        THUNDER,
+        AQUA,
+        PSYCHIC,
+        CYBERSE,
+        WYRM
+    };
+
+    // III. Thuộc tính
+    enum Attribute {
+        FIRE,
+        WATER,
+        WIND,
+        EARTH,
+        LIGHT,
+        DARK,
+        DIVINE
+    };
+
+protected:
+    static void _bind_methods();
+
+private:
+    int attack = 0;
+    int defense = 0;
+
+    int level = 1;      // dùng cho Normal, Effect, Fusion...
+    int rank = 0;       // dùng cho Xyz
+    int link_rating = 0;// dùng cho Link
+
+    SummonType summon_type = NORMAL;
+    MonsterRace race = DRAGON;
+    Attribute attribute = LIGHT;
+
+public:
+    MonsterCard();
+    ~MonsterCard();
+}; tạo 4 card RITUAL, XYZ FUSION ĐK TRIỆU HỒI RIÊNG 
+
+
+cơ chế hoạt động:
++ Cac lá bài trên sân,tay,mộ hoặc loại bỏ sẽ đc thêm vào danh sách listener đc quản lý bởi mangerevent
++ tại managerevent sẽ phát ra sự kiện kèm theo dữ liẹu runtime(dataaction)
++ nếu là effect(chứa nhiều operationmanager)  thì sẽ kiểm tra điều kiên( condiotionmanger) nếu đúng  thì thực hện operationmanger() nếu là thay đổi các lá bài
+th1:áp dụng trên toàn sân (đăng ký vào field_effect)
+Th2:áp dụng trên một lá đơn (đăng ký vào list_effect của lá đó)
+Mỗi lần thay có thay đổi trạng thái thì phải tính toán lại bằng recalcution_state
+-chain là sẽ quá trình thực hiện operation của các effect đó sau đó resolve 

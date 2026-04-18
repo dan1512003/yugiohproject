@@ -1,0 +1,23 @@
+
+
+Event xảy ra
+ → apply continuous effects
+ → apply state-based actions (SBA)
+ → nếu có thay đổi → lặp lại
+
+→ khi state ổn định
+→ mở "trigger window"
+→ collect tất cả trigger
+
+
+EVENT
+ → update (loop)
+ → merge event
+ → collect trigger
+ → build chain
+ → resolve
+
+ → sinh event mới
+ → update
+ → merge
+ → trigger tiếp

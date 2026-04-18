@@ -1,0 +1,16 @@
+[gd_resource type="MonsterCard" load_steps=2 format=3 uid="uid://cfhf463g13ceq"]
+
+[ext_resource type="Texture2D" uid="uid://cahx1vou7jtkw" path="res://cardyugioh/45349196.jpg" id="1_2ope7"]
+
+[resource]
+race = 1
+attribute = 6
+monstersummontype = 2
+attack = 3200
+defense = 2500
+level = 9
+id = 45349196
+card_name = "Archfiend Black Skull Dragon"
+description = "1 Level 6 \"Archfiend\" Normal Monster + 1 \"Red-Eyes\" Normal MonsterYou can only Special Summon \"Archfiend Black Skull Dragon(s)\" once per turn. If this card battles, your opponent's cards and effects cannot be activated until the end of the Damage Step. If damage calculation is performed involving this Fusion Summoned card, at the end of the Battle Phase: You can target 1 \"Red-Eyes\" Normal Monster in your Graveyard; inflict damage to your opponent equal to its ATK in the Graveyard, then shuffle it into the Deck."
+img = ExtResource("1_2ope7")
+archetypes = PackedStringArray("Archfiend")

@@ -1,0 +1,16 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://dow3r574uwabe"]
+
+[ext_resource type="Texture2D" uid="uid://c26j85677rlp5" path="res://cardyugioh/93969023.jpg" id="1_7pg1a"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_unqr3"]
+
+[resource]
+race = 1
+attribute = 6
+attack = 600
+defense = 600
+summons = [ExtResource("2_unqr3")]
+id = 93969023
+card_name = "Black Metal Dragon"
+description = "You can target 1 \"Red-Eyes\" monster you control; equip this monster from your hand or field to that target. It gains 600 ATK. If this card is sent from the field to the GY: You can add 1 \"Red-Eyes\" card from your Deck to your hand."
+img = ExtResource("1_7pg1a")
+archetypes = PackedStringArray(" Red-Eyes")

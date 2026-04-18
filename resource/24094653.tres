@@ -1,0 +1,9 @@
+[gd_resource type="SpellCard" load_steps=2 format=3 uid="uid://c43ttm7cckm3w"]
+
+[ext_resource type="Texture2D" uid="uid://v6tw6kdxvnk6" path="res://cardyugioh/24094653.jpg" id="1_x5dao"]
+
+[resource]
+id = 24094653
+card_name = "Polymerization"
+description = "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material."
+img = ExtResource("1_x5dao")

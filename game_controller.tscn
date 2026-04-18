@@ -1,0 +1,1544 @@
+[gd_scene load_steps=159 format=3 uid="uid://d2sev3mc0wf3c"]
+
+[ext_resource type="Texture2D" uid="uid://l4h6ut6hohp3" path="res://cardyugioh/74677422.jpg" id="1_3iy47"]
+[ext_resource type="PackedScene" uid="uid://b3ydrumcpmo73" path="res://prefab/action_node.tscn" id="1_5bt1h"]
+[ext_resource type="PackedScene" uid="uid://c4p1i56bk0guj" path="res://prefab/card.tscn" id="2_qurqj"]
+[ext_resource type="PackedScene" uid="uid://d2gxmaplcr1ti" path="res://prefab/card1.tscn" id="3_5bt1h"]
+[ext_resource type="PackedScene" uid="uid://cmsb7jv5apfdc" path="res://prefab/chaincard.tscn" id="3_57jc7"]
+[ext_resource type="PackedScene" uid="uid://h6o0xntqvqv1" path="res://prefab/effect_select.tscn" id="5_57jc7"]
+[ext_resource type="DeckEntry" uid="uid://dycq6vhq6n7ml" path="res://resource/deck/5318639.tres" id="5_kb544"]
+[ext_resource type="DeckEntry" uid="uid://dr7xqslndjqnb" path="res://resource/deck/21140872.tres" id="6_rdssv"]
+[ext_resource type="DeckEntry" uid="uid://bp1hwk2hd7es0" path="res://resource/deck/24094653.tres" id="7_l5qpj"]
+[ext_resource type="DeckEntry" uid="uid://b082naqqv4eb7" path="res://resource/deck/27657173.tres" id="8_7dvsl"]
+[ext_resource type="DeckEntry" uid="uid://cr656c6v8jmk8" path="res://resource/deck/30086349.tres" id="9_in0i5"]
+[ext_resource type="DeckEntry" uid="uid://byeem8sqi7pal" path="res://resource/deck/32566831.tres" id="10_qurqj"]
+[ext_resource type="DeckEntry" uid="uid://cptqkgnsjbluf" path="res://resource/deck/39357122.tres" id="11_57jc7"]
+[ext_resource type="DeckEntry" uid="uid://bda6v3e7elbgc" path="res://resource/deck/44397496.tres" id="12_fwijd"]
+[ext_resource type="DeckEntry" uid="uid://cxgbeqkusbn3y" path="res://resource/deck/44405066.tres" id="13_hcu5n"]
+[ext_resource type="PackedScene" uid="uid://bmlvfk7ps278l" path="res://prefab/card_select.tscn" id="14_224ip"]
+[ext_resource type="DeckEntry" uid="uid://dx4houen3qwbq" path="res://resource/deck/52684508.tres" id="14_hxfel"]
+[ext_resource type="DeckEntry" uid="uid://bjma55b3ljhg4" path="res://resource/deck/53485634.tres" id="15_pudv3"]
+[ext_resource type="DeckEntry" uid="uid://c84kdiek7ykp1" path="res://resource/deck/57135971.tres" id="16_d64yc"]
+[ext_resource type="DeckEntry" uid="uid://bavxg6ybabjys" path="res://resource/deck/58257569.tres" id="17_50p2i"]
+[ext_resource type="Texture2D" uid="uid://heg65748rxje" path="res://cardyugioh/player.jpg" id="17_vu2cf"]
+[ext_resource type="DeckEntry" uid="uid://do4pt1ky7dn7c" path="res://resource/deck/64271667.tres" id="18_7gjps"]
+[ext_resource type="Texture2D" uid="uid://b0q3ryedjyitu" path="res://cardyugioh/ace.jpg" id="18_xayun"]
+[ext_resource type="DeckEntry" uid="uid://dab5grjoe3rqe" path="res://resource/deck/66574418.tres" id="19_j73k3"]
+[ext_resource type="DeckEntry" uid="uid://d3x7nn3nvwcmu" path="res://resource/deck/66752837.tres" id="20_rjlsu"]
+[ext_resource type="DeckEntry" uid="uid://3tlpfcj4i2gx" path="res://resource/deck/67300516.tres" id="21_cbv5b"]
+[ext_resource type="DeckEntry" uid="uid://cwqaksgi3cfi3" path="res://resource/deck/71625222.tres" id="22_gjc08"]
+[ext_resource type="DeckEntry" uid="uid://dbbalnobh46u7" path="res://resource/deck/74677422.tres" id="23_ulbt3"]
+[ext_resource type="DeckEntry" uid="uid://dnx376m0cy7f0" path="res://resource/deck/81439173.tres" id="24_81xrl"]
+[ext_resource type="DeckEntry" uid="uid://qpwiu07c1lkr" path="res://resource/deck/85651167.tres" id="25_umafy"]
+[ext_resource type="DeckEntry" uid="uid://qtgnqwgfhr8s" path="res://resource/deck/88264978.tres" id="26_te4bb"]
+[ext_resource type="DeckEntry" uid="uid://cxvogkamx5etq" path="res://resource/deck/90660762.tres" id="27_ga48x"]
+[ext_resource type="DeckEntry" uid="uid://ffcbdrete56" path="res://resource/deck/92353449.tres" id="28_a4lgd"]
+[ext_resource type="DeckEntry" uid="uid://dcmlylht76w5i" path="res://resource/deck/93969023.tres" id="29_1yaup"]
+[ext_resource type="PackedScene" uid="uid://x34js3s0swt5" path="res://cardyugioh/counters.gltf" id="35_7dvsl"]
+[ext_resource type="PackedScene" uid="uid://4dhrdj2hkfcx" path="res://cardyugioh/dice.glb" id="35_in0i5"]
+[ext_resource type="PackedScene" uid="uid://cr1g04cixphn" path="res://cardyugioh/untitled.gltf" id="35_qurqj"]
+[ext_resource type="Texture2D" uid="uid://c8dpnk65r5rbo" path="res://cardyugioh/44405066.jpg" id="36_in0i5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pip85"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_3iy47"]
+sky_material = SubResource("ProceduralSkyMaterial_pip85")
+
+[sub_resource type="Environment" id="Environment_soqow"]
+background_mode = 2
+sky = SubResource("Sky_3iy47")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3axsp"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pip85"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3iy47"]
+material = SubResource("StandardMaterial3D_pip85")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ajmtg"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_soqow"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vgxje"]
+material = SubResource("StandardMaterial3D_soqow")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n6awe"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i1fhm"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_u7d8s"]
+material = SubResource("StandardMaterial3D_i1fhm")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jp2de"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_whgth"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h4fmc"]
+material = SubResource("StandardMaterial3D_whgth")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_brkhu"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n2pmj"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_v8koh"]
+material = SubResource("StandardMaterial3D_n2pmj")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fwijd"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dwigd"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ft0pa"]
+material = SubResource("StandardMaterial3D_dwigd")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hcu5n"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8vmq"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kdqy7"]
+material = SubResource("StandardMaterial3D_k8vmq")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hxfel"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mx84r"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6qb42"]
+material = SubResource("StandardMaterial3D_mx84r")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pudv3"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_224ip"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vu2cf"]
+material = SubResource("StandardMaterial3D_224ip")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d64yc"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xayun"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5bt1h"]
+material = SubResource("StandardMaterial3D_xayun")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rdssv"]
+size = Vector3(0.5, 0, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11smi"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2iy3h"]
+material = SubResource("StandardMaterial3D_11smi")
+size = Vector2(0.5, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jdoq"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i2pbn"]
+material = SubResource("StandardMaterial3D_0jdoq")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0jdoq"]
+size = Vector3(0.5, 0.01, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kb544"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rdssv"]
+material = SubResource("StandardMaterial3D_kb544")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2pbn"]
+size = Vector3(0.1, 0.01, 0.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kb544"]
+size = Vector2(0.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kb544"]
+size = Vector3(0.5, 0.01, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5qpj"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7dvsl"]
+material = SubResource("StandardMaterial3D_l5qpj")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_in0i5"]
+size = Vector3(0.5, 0.01, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_in0i5"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qurqj"]
+material = SubResource("StandardMaterial3D_in0i5")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57jc7"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fwijd"]
+material = SubResource("StandardMaterial3D_57jc7")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11smi"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hcu5n"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hxfel"]
+material = SubResource("StandardMaterial3D_hcu5n")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2iy3h"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pudv3"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d64yc"]
+material = SubResource("StandardMaterial3D_pudv3")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0sjm1"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50p2i"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7gjps"]
+material = SubResource("StandardMaterial3D_50p2i")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rk4ue"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j73k3"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rjlsu"]
+material = SubResource("StandardMaterial3D_j73k3")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4k1yi"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbv5b"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gjc08"]
+material = SubResource("StandardMaterial3D_cbv5b")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_50p2i"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ulbt3"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_81xrl"]
+material = SubResource("StandardMaterial3D_ulbt3")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gjps"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umafy"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_te4bb"]
+material = SubResource("StandardMaterial3D_umafy")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j73k3"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ga48x"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a4lgd"]
+material = SubResource("StandardMaterial3D_ga48x")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rjlsu"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1yaup"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_q0d7a"]
+material = SubResource("StandardMaterial3D_1yaup")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cbv5b"]
+size = Vector3(0.5, 0.01, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mdhs5"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qjf2i"]
+material = SubResource("StandardMaterial3D_mdhs5")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5tf8"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vbxg3"]
+material = SubResource("StandardMaterial3D_x5tf8")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_224ip"]
+size = Vector3(0.1, 0.01, 0.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xayun"]
+size = Vector2(0.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xayun"]
+size = Vector3(0.5, 0.01, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gspug"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6apvd"]
+material = SubResource("StandardMaterial3D_gspug")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5bt1h"]
+size = Vector3(0.5, 0.01, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wu8i"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_50rbn"]
+material = SubResource("StandardMaterial3D_0wu8i")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dvsl"]
+size = Vector3(0.5, 0.01, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bw5b4"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5ycfs"]
+material = SubResource("StandardMaterial3D_bw5b4")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kt40h"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hxari"]
+material = SubResource("StandardMaterial3D_kt40h")
+size = Vector2(0.5, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l5qpj"]
+size = Vector3(0.5, 0, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0sjm1"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_in0i5"]
+material = SubResource("StandardMaterial3D_0sjm1")
+size = Vector2(0.5, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7d5h0"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wkyix"]
+material = SubResource("StandardMaterial3D_7d5h0")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1liqv"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.039215688)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dijhv"]
+material = SubResource("StandardMaterial3D_1liqv")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3iy47"]
+albedo_color = Color(0.4289537, 0.17409408, 0.70275396, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pip85"]
+material = SubResource("StandardMaterial3D_3iy47")
+size = Vector2(0.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3iy47"]
+size = Vector3(0.1, 0.01, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vu2cf"]
+size = Vector3(0.5, 0.01, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5bt1h"]
+albedo_texture = ExtResource("1_3iy47")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_11smi"]
+material = SubResource("StandardMaterial3D_5bt1h")
+size = Vector2(1, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qb42"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.15686275)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_224ip"]
+material = SubResource("StandardMaterial3D_6qb42")
+size = Vector2(1.8, 1.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_224ip"]
+size = Vector2(129, 32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2iy3h"]
+cull_mode = 2
+albedo_texture = ExtResource("17_vu2cf")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0sjm1"]
+material = SubResource("StandardMaterial3D_2iy3h")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rk4ue"]
+albedo_texture = ExtResource("18_xayun")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4k1yi"]
+material = SubResource("StandardMaterial3D_rk4ue")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qurqj"]
+size = Vector2(137, 190.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57jc7"]
+size = Vector2(199, 190.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dvsl"]
+size = Vector2(112, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_in0i5"]
+size = Vector2(121, 35)
+
+[node name="GameController" type="GameController" node_paths=PackedStringArray("areabp", "areaep", "aream2", "game_logic", "cardinfo", "player_deck_owner", "enemy_field_owner", "action", "dice", "coin")]
+extra_zones = Array[Zone]([Object(Zone,"area":null,"prefab":null,"uiselect":null,"img":null,"game_controller":null,"zone_type":0,"_import_path":NodePath(""),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"script":null)
+, Object(Zone,"area":null,"prefab":null,"uiselect":null,"img":null,"game_controller":null,"zone_type":0,"_import_path":NodePath(""),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"script":null)
+])
+areabp = NodePath("BP/Area3D")
+areaep = NodePath("EP/Area3D")
+aream2 = NodePath("M2/Area3D")
+game_logic = NodePath("GameLogic")
+cardinfo = NodePath("CardInfo")
+player_deck_owner = NodePath("Player")
+enemy_field_owner = NodePath("Enemy")
+action = NodePath("Node3D")
+action_prefab = ExtResource("1_5bt1h")
+dice = NodePath("dice")
+coin = NodePath("coin")
+
+[node name="Card" parent="." instance=ExtResource("2_qurqj")]
+transform = Transform3D(1, 0, 0, 0, -1.0000001, 8.7422784e-08, 0, -8.7422784e-08, -1.0000001, 0, 0, 0.3462087)
+
+[node name="Node3D" parent="Card" instance=ExtResource("3_57jc7")]
+transform = Transform3D(1, 0, 0, 0, 1, -1.4210855e-14, 0, 1.4210855e-14, 1, 0, -2.571138e-09, -0.029410303)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_soqow")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
+shadow_enabled = true
+
+[node name="FieldEnemy" type="Field" parent="." node_paths=PackedStringArray("hand_zone", "field_spell_zone", "deck_zone", "extra_deck_zone", "graveyard", "banished_zone")]
+main_monster_zones = [NodePath("MZ1"), NodePath("MZ2"), NodePath("MZ3"), NodePath("MZ4"), NodePath("MZ5")]
+spell_trap_zones = [NodePath("STZ1"), NodePath("STZ2"), NodePath("STZ3"), NodePath("STZ4"), NodePath("STZ5")]
+hand_zone = NodePath("HZ")
+field_spell_zone = NodePath("FZ")
+deck_zone = NodePath("DZ")
+extra_deck_zone = NodePath("EDZ")
+graveyard = NodePath("GZ")
+banished_zone = NodePath("BZ")
+
+[node name="MZ1" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/MZ1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/MZ1/Area3D"]
+shape = SubResource("BoxShape3D_3axsp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/MZ1/Area3D"]
+mesh = SubResource("PlaneMesh_3iy47")
+skeleton = NodePath("../..")
+
+[node name="MZ2" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/MZ2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/MZ2/Area3D"]
+shape = SubResource("BoxShape3D_ajmtg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/MZ2/Area3D"]
+mesh = SubResource("PlaneMesh_vgxje")
+skeleton = NodePath("../..")
+
+[node name="MZ3" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/MZ3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/MZ3/Area3D"]
+shape = SubResource("BoxShape3D_n6awe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/MZ3/Area3D"]
+mesh = SubResource("PlaneMesh_u7d8s")
+skeleton = NodePath("../..")
+
+[node name="MZ4" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 1)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/MZ4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/MZ4/Area3D"]
+shape = SubResource("BoxShape3D_jp2de")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/MZ4/Area3D"]
+mesh = SubResource("PlaneMesh_h4fmc")
+skeleton = NodePath("../..")
+
+[node name="MZ5" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/MZ5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/MZ5/Area3D"]
+shape = SubResource("BoxShape3D_brkhu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/MZ5/Area3D"]
+mesh = SubResource("PlaneMesh_v8koh")
+skeleton = NodePath("../..")
+
+[node name="STZ1" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/STZ1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/STZ1/Area3D"]
+shape = SubResource("BoxShape3D_fwijd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/STZ1/Area3D"]
+mesh = SubResource("PlaneMesh_ft0pa")
+skeleton = NodePath("../..")
+
+[node name="STZ2" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/STZ2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/STZ2/Area3D"]
+shape = SubResource("BoxShape3D_hcu5n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/STZ2/Area3D"]
+mesh = SubResource("PlaneMesh_kdqy7")
+skeleton = NodePath("../..")
+
+[node name="STZ3" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/STZ3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/STZ3/Area3D"]
+shape = SubResource("BoxShape3D_hxfel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/STZ3/Area3D"]
+mesh = SubResource("PlaneMesh_6qb42")
+skeleton = NodePath("../..")
+
+[node name="STZ4" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/STZ4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/STZ4/Area3D"]
+shape = SubResource("BoxShape3D_pudv3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/STZ4/Area3D"]
+mesh = SubResource("PlaneMesh_vu2cf")
+skeleton = NodePath("../..")
+
+[node name="STZ5" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9971349, 0, 1)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/STZ5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/STZ5/Area3D"]
+shape = SubResource("BoxShape3D_d64yc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/STZ5/Area3D"]
+mesh = SubResource("PlaneMesh_5bt1h")
+skeleton = NodePath("../..")
+
+[node name="HZ" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/HZ"]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/HZ/Area3D"]
+shape = SubResource("BoxShape3D_rdssv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/HZ/Area3D"]
+transform = Transform3D(0.9998298, 0, 0.018447082, 0, 1, 0, -0.018447082, 0, 0.9998298, 0, 0, 0)
+mesh = SubResource("PlaneMesh_2iy3h")
+skeleton = NodePath("../..")
+
+[node name="FZ" type="Zone" parent="FieldEnemy"]
+zone_type = 8
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -1.75)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/FZ"]
+mesh = SubResource("PlaneMesh_i2pbn")
+
+[node name="DZ" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "uiselect", "img", "game_controller")]
+area = NodePath("Area3D")
+prefab = ExtResource("14_224ip")
+uiselect = NodePath("../../UISelect")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 1.75)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/DZ"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/DZ/Area3D"]
+shape = SubResource("BoxShape3D_0jdoq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/DZ/Area3D"]
+mesh = SubResource("PlaneMesh_rdssv")
+skeleton = NodePath("../..")
+
+[node name="Area3D2" type="Area3D" parent="FieldEnemy/DZ"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31713283, 0, 0)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/DZ/Area3D2"]
+shape = SubResource("BoxShape3D_i2pbn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/DZ/Area3D2/CollisionShape3D"]
+mesh = SubResource("PlaneMesh_kb544")
+
+[node name="Label3D" type="Label3D" parent="FieldEnemy/DZ/Area3D2/CollisionShape3D/MeshInstance3D"]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0, 0.024590582, 0)
+text = "View"
+font_size = 20
+outline_size = 0
+
+[node name="EDZ" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "uiselect", "img", "game_controller")]
+area = NodePath("Area3D")
+prefab = ExtResource("14_224ip")
+uiselect = NodePath("../../UISelect")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -1.75)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/EDZ"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/EDZ/Area3D"]
+shape = SubResource("BoxShape3D_kb544")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/EDZ/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016307354, -0.004500389, 0.016140103)
+mesh = SubResource("PlaneMesh_7dvsl")
+skeleton = NodePath("../..")
+
+[node name="GZ" type="Zone" parent="FieldEnemy" node_paths=PackedStringArray("area", "uiselect", "img", "game_controller")]
+area = NodePath("Area3D")
+prefab = ExtResource("14_224ip")
+uiselect = NodePath("../../UISelect")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 1.75)
+
+[node name="Area3D" type="Area3D" parent="FieldEnemy/GZ"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldEnemy/GZ/Area3D"]
+shape = SubResource("BoxShape3D_in0i5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/GZ/Area3D"]
+mesh = SubResource("PlaneMesh_qurqj")
+skeleton = NodePath("../..")
+
+[node name="BZ" type="Zone" parent="FieldEnemy"]
+zone_type = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0, 1.75)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldEnemy/BZ"]
+mesh = SubResource("PlaneMesh_fwijd")
+
+[node name="FieldPlayer" type="Field" parent="." node_paths=PackedStringArray("hand_zone", "field_spell_zone", "deck_zone", "extra_deck_zone", "graveyard", "banished_zone")]
+main_monster_zones = [NodePath("MZ1"), NodePath("MZ2"), NodePath("MZ3"), NodePath("MZ4"), NodePath("MZ5")]
+spell_trap_zones = [NodePath("ST1"), NodePath("ST2"), NodePath("ST3"), NodePath("ST4"), NodePath("ST5")]
+hand_zone = NodePath("HZ")
+field_spell_zone = NodePath("FZ")
+deck_zone = NodePath("DZ")
+extra_deck_zone = NodePath("EDZ")
+graveyard = NodePath("GZ")
+banished_zone = NodePath("BZ")
+
+[node name="MZ1" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/MZ1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/MZ1/Area3D"]
+shape = SubResource("BoxShape3D_11smi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/MZ1/Area3D"]
+mesh = SubResource("PlaneMesh_hxfel")
+skeleton = NodePath("../..")
+
+[node name="MZ2" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/MZ2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/MZ2/Area3D"]
+shape = SubResource("BoxShape3D_2iy3h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/MZ2/Area3D"]
+mesh = SubResource("PlaneMesh_d64yc")
+skeleton = NodePath("../..")
+
+[node name="MZ3" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/MZ3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/MZ3/Area3D"]
+shape = SubResource("BoxShape3D_0sjm1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/MZ3/Area3D"]
+mesh = SubResource("PlaneMesh_7gjps")
+skeleton = NodePath("../..")
+
+[node name="MZ4" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/MZ4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/MZ4/Area3D"]
+shape = SubResource("BoxShape3D_rk4ue")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/MZ4/Area3D"]
+mesh = SubResource("PlaneMesh_rjlsu")
+skeleton = NodePath("../..")
+
+[node name="MZ5" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 6
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/MZ5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/MZ5/Area3D"]
+shape = SubResource("BoxShape3D_4k1yi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/MZ5/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 0.99974144, -0.02273968, 0, 0.02273968, 0.99974144, 0, 0, 0)
+mesh = SubResource("PlaneMesh_gjc08")
+skeleton = NodePath("../..")
+
+[node name="ST1" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/ST1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/ST1/Area3D"]
+shape = SubResource("BoxShape3D_50p2i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/ST1/Area3D"]
+mesh = SubResource("PlaneMesh_81xrl")
+skeleton = NodePath("../..")
+
+[node name="ST2" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/ST2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/ST2/Area3D"]
+shape = SubResource("BoxShape3D_7gjps")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/ST2/Area3D"]
+mesh = SubResource("PlaneMesh_te4bb")
+skeleton = NodePath("../..")
+
+[node name="ST3" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.5)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/ST3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/ST3/Area3D"]
+shape = SubResource("BoxShape3D_j73k3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/ST3/Area3D"]
+mesh = SubResource("PlaneMesh_a4lgd")
+skeleton = NodePath("../..")
+
+[node name="ST4" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/ST4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/ST4/Area3D"]
+shape = SubResource("BoxShape3D_rjlsu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/ST4/Area3D"]
+mesh = SubResource("PlaneMesh_q0d7a")
+skeleton = NodePath("../..")
+
+[node name="ST5" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "img", "game_controller")]
+area = NodePath("Area3D")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 7
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/ST5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/ST5/Area3D"]
+shape = SubResource("BoxShape3D_cbv5b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/ST5/Area3D"]
+mesh = SubResource("PlaneMesh_qjf2i")
+skeleton = NodePath("../..")
+
+[node name="FZ" type="Zone" parent="FieldPlayer"]
+zone_type = 8
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 1.75)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/FZ"]
+mesh = SubResource("PlaneMesh_vbxg3")
+
+[node name="DZ" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "uiselect", "img", "game_controller")]
+area = NodePath("Area3D2")
+prefab = ExtResource("14_224ip")
+uiselect = NodePath("../../UISelect")
+img = NodePath("Area3D/CollisionShape3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -1.75)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/DZ"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33479285, 0, 0)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/DZ/Area3D"]
+shape = SubResource("BoxShape3D_224ip")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/DZ/Area3D/CollisionShape3D"]
+mesh = SubResource("PlaneMesh_xayun")
+skeleton = NodePath("../..")
+
+[node name="Label3D" type="Label3D" parent="FieldPlayer/DZ/Area3D/CollisionShape3D/MeshInstance3D"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.008064508, 0.01374203, 0)
+modulate = Color(0, 0, 0, 1)
+text = "View"
+font_size = 20
+outline_size = 0
+
+[node name="Area3D2" type="Area3D" parent="FieldPlayer/DZ"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/DZ/Area3D2"]
+shape = SubResource("BoxShape3D_xayun")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/DZ/Area3D2"]
+mesh = SubResource("PlaneMesh_6apvd")
+skeleton = NodePath("../..")
+
+[node name="EDZ" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "uiselect", "img", "game_controller")]
+area = NodePath("Area3D")
+prefab = ExtResource("14_224ip")
+uiselect = NodePath("../../UISelect")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 1.75)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/EDZ"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/EDZ/Area3D"]
+shape = SubResource("BoxShape3D_5bt1h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/EDZ/Area3D"]
+mesh = SubResource("PlaneMesh_50rbn")
+skeleton = NodePath("../..")
+
+[node name="GZ" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "uiselect", "img", "game_controller")]
+area = NodePath("Area3D")
+prefab = ExtResource("14_224ip")
+uiselect = NodePath("../../UISelect")
+img = NodePath("Area3D/MeshInstance3D")
+game_controller = NodePath("../..")
+zone_type = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -1.75)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/GZ"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/GZ/Area3D"]
+shape = SubResource("BoxShape3D_7dvsl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/GZ/Area3D"]
+mesh = SubResource("PlaneMesh_5ycfs")
+skeleton = NodePath("../..")
+
+[node name="BZ" type="Zone" parent="FieldPlayer"]
+zone_type = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0, -1.75)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/BZ"]
+mesh = SubResource("PlaneMesh_hxari")
+
+[node name="HZ" type="Zone" parent="FieldPlayer" node_paths=PackedStringArray("area", "game_controller")]
+area = NodePath("Area3D")
+game_controller = NodePath("../..")
+zone_type = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="FieldPlayer/HZ"]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FieldPlayer/HZ/Area3D"]
+shape = SubResource("BoxShape3D_l5qpj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FieldPlayer/HZ/Area3D"]
+mesh = SubResource("PlaneMesh_in0i5")
+
+[node name="EZ1" type="Zone" parent="."]
+zone_type = 9
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EZ1"]
+mesh = SubResource("PlaneMesh_wkyix")
+
+[node name="EZ2" type="Zone" parent="."]
+zone_type = 9
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EZ2"]
+mesh = SubResource("PlaneMesh_dijhv")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0.015775442, 3.1961899, 1.0279999)
+current = true
+fov = 60.8
+size = 3.5
+near = 0.421
+far = 3982.15
+
+[node name="TurnPhaseController" type="TurnPhaseController" parent="."]
+
+[node name="BP" type="Node3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="BP"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BP/Area3D"]
+mesh = SubResource("PlaneMesh_pip85")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BP/Area3D"]
+shape = SubResource("BoxShape3D_3iy47")
+
+[node name="Label3D" type="Label3D" parent="BP/Area3D"]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, 1, -1, 4.371139e-08, -4.371139e-08, 0, 0, 0)
+text = "BP"
+font_size = 17
+outline_size = 0
+
+[node name="M2" type="Node3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="M2"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="M2/Area3D"]
+mesh = SubResource("PlaneMesh_pip85")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="M2/Area3D"]
+shape = SubResource("BoxShape3D_3iy47")
+
+[node name="Label3D" type="Label3D" parent="M2/Area3D"]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, 1, -1, 4.371139e-08, -4.371139e-08, 0, 0, 0)
+text = "M2"
+font_size = 17
+outline_size = 0
+
+[node name="EP" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9778171)
+
+[node name="Area3D" type="Area3D" parent="EP"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EP/Area3D"]
+mesh = SubResource("PlaneMesh_pip85")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EP/Area3D"]
+shape = SubResource("BoxShape3D_3iy47")
+
+[node name="Label3D" type="Label3D" parent="EP/Area3D"]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, 1, -1, 4.371139e-08, -4.371139e-08, 0, 0, 0)
+text = "EP"
+font_size = 17
+outline_size = 0
+
+[node name="ActionSystem" type="ActionSystem" parent="."]
+effect_select = ExtResource("5_57jc7")
+
+[node name="GameLogic" type="GameLogic" parent="." node_paths=PackedStringArray("controller", "ui_controller")]
+card_prefab = ExtResource("3_5bt1h")
+controller = NodePath("..")
+ui_controller = NodePath("../UIController")
+
+[node name="ConditionManager" type="ConditionManager" parent="."]
+
+[node name="EventManager" type="EventManager" parent="."]
+node_chain = ExtResource("3_57jc7")
+
+[node name="OperationManager" type="OperationManager" parent="."]
+
+[node name="CardInfo" type="CardInfo" parent="." node_paths=PackedStringArray("name_label", "description_label", "img")]
+name_label = NodePath("Node3D2/Label3D")
+description_label = NodePath("Node3D3/CanvasLayer/Panel/ScrollContainer/HBoxContainer/Label")
+img = NodePath("Node3D/Area3D/MeshInstance3D")
+
+[node name="Node3D" type="Node3D" parent="CardInfo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9519005, 0, 3.7946653)
+
+[node name="Area3D" type="Area3D" parent="CardInfo/Node3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CardInfo/Node3D/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015210882, 0.00022894144, -0.0015434921)
+shape = SubResource("BoxShape3D_vu2cf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CardInfo/Node3D/Area3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.17837524)
+mesh = SubResource("PlaneMesh_11smi")
+
+[node name="Node3D2" type="Node3D" parent="CardInfo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.0182958)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CardInfo/Node3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7849586, 0, 0.36435938)
+mesh = SubResource("PlaneMesh_224ip")
+
+[node name="Label3D" type="Label3D" parent="CardInfo/Node3D2"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0.16369915, 0, 0.5307853)
+text = "Red-Eyes"
+font_size = 15
+outline_size = 0
+autowrap_mode = 1
+width = 300.0
+
+[node name="Label3D2" type="Label3D" parent="CardInfo/Node3D2"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0.6395248, 0, 0.35836172)
+visible = false
+text = "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Level 7 or lower \"Red-Eyes\" monster from your Deck, and if you do, equip this card from the GY to it. It gains 300 ATK. If this card is sent to the GY while equipped to a monster: You can add 1 Level 1 Dragon monster from your Deck or GY to your hand."
+font_size = 10
+outline_size = 0
+autowrap_mode = 1
+width = 300.0
+
+[node name="Node3D3" type="Node3D" parent="CardInfo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0168587, 0, 3.0516953)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CardInfo/Node3D3"]
+
+[node name="Panel" type="Panel" parent="CardInfo/Node3D3/CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -248.0
+offset_right = 280.0
+offset_bottom = -48.0
+grow_vertical = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CardInfo/Node3D3/CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CardInfo/Node3D3/CanvasLayer/Panel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="CardInfo/Node3D3/CanvasLayer/Panel/ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(275, 300)
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 20.0
+text = "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Level 7 or lower \"Red-Eyes\" monster from your Deck, and if you do, equip this card from the GY to it. It gains 300 ATK. If this card is sent to the GY while equipped to a monster: You can add 1 Level 1 Dragon monster from your Deck or GY to your hand."
+autowrap_mode = 1
+
+[node name="UISelect" type="UISelect" parent="." node_paths=PackedStringArray("listcard", "area")]
+listcard = NodePath("ColorRect/Panel/ScrollContainer/HBoxContainer/Control")
+area = NodePath("ColorRect/Area2D")
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="UISelect"]
+offset_left = 295.0
+offset_top = 221.0
+offset_right = 1136.0
+offset_bottom = 537.0
+mouse_filter = 1
+color = Color(1, 1, 1, 0.3372549)
+
+[node name="Panel" type="Panel" parent="UISelect/ColorRect"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 813.0
+offset_bottom = 249.0
+mouse_filter = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UISelect/ColorRect/Panel"]
+layout_mode = 0
+offset_right = 793.0
+offset_bottom = 237.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UISelect/ColorRect/Panel/ScrollContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="UISelect/ColorRect/Panel/ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(1200, 230)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Area2D" type="Area2D" parent="UISelect/ColorRect"]
+position = Vector2(407, 291)
+
+[node name="ColorRect" type="ColorRect" parent="UISelect/ColorRect/Area2D"]
+custom_minimum_size = Vector2(129, 32)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.5
+offset_top = -16.0
+offset_right = 64.5
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.49270105, 0.065628186, 0.48087406, 1)
+
+[node name="Label" type="Label" parent="UISelect/ColorRect/Area2D/ColorRect"]
+layout_mode = 0
+offset_right = 130.5
+offset_bottom = 33.0
+text = "OK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UISelect/ColorRect/Area2D"]
+shape = SubResource("RectangleShape2D_224ip")
+
+[node name="SummonManager" type="SummonManager" parent="."]
+
+[node name="Player" type="Player" parent="." node_paths=PackedStringArray("img", "lp_label", "name_label", "player_field")]
+img = NodePath("MeshInstance3D")
+lp_label = NodePath("Label3D2")
+name_label = NodePath("Label3D")
+player_name = "danKiryuKyosuke1512003"
+player_deck = Array[DeckEntry]([ExtResource("5_kb544"), ExtResource("6_rdssv"), ExtResource("7_l5qpj"), ExtResource("8_7dvsl"), ExtResource("9_in0i5"), ExtResource("10_qurqj"), ExtResource("11_57jc7"), ExtResource("12_fwijd"), ExtResource("13_hcu5n"), ExtResource("14_hxfel"), ExtResource("15_pudv3"), ExtResource("16_d64yc"), ExtResource("17_50p2i"), ExtResource("18_7gjps"), ExtResource("19_j73k3"), ExtResource("20_rjlsu"), ExtResource("21_cbv5b"), ExtResource("22_gjc08"), ExtResource("23_ulbt3"), ExtResource("24_81xrl"), ExtResource("25_umafy"), ExtResource("26_te4bb"), ExtResource("27_ga48x"), ExtResource("28_a4lgd"), ExtResource("29_1yaup")])
+player_field = NodePath("../FieldPlayer")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4590021, 0, 2.6627061)
+
+[node name="Label3D2" type="Label3D" parent="Player"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 0, -0.038074255)
+text = "8000"
+font_size = 15
+outline_size = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.03662312, 0, 0.21889257)
+mesh = SubResource("PlaneMesh_0sjm1")
+skeleton = NodePath("")
+
+[node name="Label3D" type="Label3D" parent="Player"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0.18658769, 0, -0.10019541)
+text = "danKiryuKyosuke1512003"
+font_size = 15
+outline_size = 0
+
+[node name="Enemy" type="Player" parent="." node_paths=PackedStringArray("img", "lp_label", "name_label", "player_field")]
+img = NodePath("MeshInstance3D")
+lp_label = NodePath("Label3D2")
+name_label = NodePath("Label3D")
+player_name = "danace1512003"
+player_deck = Array[DeckEntry]([ExtResource("5_kb544"), ExtResource("6_rdssv"), ExtResource("7_l5qpj"), ExtResource("8_7dvsl"), ExtResource("9_in0i5"), ExtResource("10_qurqj"), ExtResource("11_57jc7"), ExtResource("12_fwijd"), ExtResource("13_hcu5n"), ExtResource("14_hxfel"), ExtResource("15_pudv3"), ExtResource("16_d64yc"), ExtResource("17_50p2i"), ExtResource("18_7gjps"), ExtResource("19_j73k3"), ExtResource("20_rjlsu"), ExtResource("21_cbv5b"), ExtResource("22_gjc08"), ExtResource("23_ulbt3"), ExtResource("24_81xrl"), ExtResource("25_umafy"), ExtResource("26_te4bb"), ExtResource("27_ga48x"), ExtResource("28_a4lgd"), ExtResource("29_1yaup")])
+player_field = NodePath("../FieldEnemy")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7018214, 0, 2.3395433)
+
+[node name="Label3D" type="Label3D" parent="Enemy"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 0, 0.36115623)
+text = "danace1512003"
+font_size = 15
+outline_size = 0
+
+[node name="Label3D2" type="Label3D" parent="Enemy"]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.21198034, 0, 0.3214593)
+text = "8000"
+font_size = 15
+outline_size = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enemy"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.22813159, 0, 0.57866096)
+mesh = SubResource("PlaneMesh_4k1yi")
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2469062, 0.25333416, -0.1735506)
+
+[node name="coin" parent="." instance=ExtResource("35_qurqj")]
+transform = Transform3D(-0.0068808766, -0.0012327542, 0.00036584967, 0.0012138721, -0.006884206, -0.00036635177, 0.00042431513, -0.00029667516, 0.0069808275, 0.9519594, 0.7225354, -1.9654034)
+
+[node name="counters" parent="." instance=ExtResource("35_7dvsl")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.60114825, 0)
+visible = false
+
+[node name="dice" parent="." instance=ExtResource("35_in0i5")]
+transform = Transform3D(0.050000004, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.2140613, 0.6385436, 0)
+top_level = true
+
+[node name="UIController" type="UIController" parent="."]
+ui_paths = Array[NodePath]([NodePath("../UISelect"), NodePath("../UISelectPosition"), NodePath("../UIConfirm"), NodePath("../UISelectEffect")])
+
+[node name="UISelectPosition" type="UISelectPosition" parent="." node_paths=PackedStringArray("areaatk", "areadef")]
+areaatk = NodePath("Area2D")
+areadef = NodePath("Area2D2")
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="UISelectPosition"]
+offset_left = 373.0
+offset_top = 240.0
+offset_right = 1110.0
+offset_bottom = 510.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.11372549)
+
+[node name="Label" type="Label" parent="UISelectPosition"]
+offset_left = 454.0
+offset_top = 248.0
+offset_right = 1042.0
+offset_bottom = 278.0
+text = "Select position"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="UISelectPosition"]
+position = Vector2(579, 381)
+
+[node name="ColorRect" type="ColorRect" parent="UISelectPosition/Area2D"]
+custom_minimum_size = Vector2(137, 190.5)
+offset_left = -68.0
+offset_top = -96.0
+offset_right = 71.0
+offset_bottom = 94.5
+mouse_filter = 2
+color = Color(0.5409397, 0.07518836, 0.6990131, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UISelectPosition/Area2D"]
+shape = SubResource("RectangleShape2D_qurqj")
+
+[node name="Sprite2D" type="Sprite2D" parent="UISelectPosition/Area2D"]
+position = Vector2(0, 15.999999)
+scale = Vector2(0.43097013, 0.38554987)
+texture = ExtResource("36_in0i5")
+
+[node name="Label" type="Label" parent="UISelectPosition/Area2D"]
+offset_left = -56.0
+offset_top = -85.0
+offset_right = 54.0
+offset_bottom = -62.0
+text = "Attack"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D2" type="Area2D" parent="UISelectPosition"]
+position = Vector2(781, 458)
+rotation = -1.5707964
+
+[node name="ColorRect" type="ColorRect" parent="UISelectPosition/Area2D2"]
+custom_minimum_size = Vector2(137, 190.5)
+offset_left = -23.14679
+offset_top = 20.168457
+offset_right = 172.22104
+offset_bottom = 210.66846
+mouse_filter = 2
+color = Color(0.5409397, 0.07518836, 0.6990131, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UISelectPosition/Area2D2"]
+position = Vector2(76.5, 115.5)
+shape = SubResource("RectangleShape2D_57jc7")
+
+[node name="Sprite2D" type="Sprite2D" parent="UISelectPosition/Area2D2"]
+position = Vector2(46, 114.999985)
+scale = Vector2(0.43097013, 0.38554987)
+texture = ExtResource("36_in0i5")
+
+[node name="Label" type="Label" parent="UISelectPosition/Area2D2"]
+offset_left = 166.0
+offset_top = 40.632214
+offset_right = 315.3678
+offset_bottom = 67.63222
+rotation = 1.5707964
+text = "Deferen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TrackerManager" type="TrackerManager" parent="."]
+
+[node name="UIConfirm" type="UIConfirm" parent="." node_paths=PackedStringArray("area_true", "area_false")]
+area_true = NodePath("ColorRect/Area2D")
+area_false = NodePath("ColorRect/Area2D2")
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="UIConfirm"]
+offset_left = 467.0
+offset_top = 283.0
+offset_right = 936.0
+offset_bottom = 514.0
+color = Color(1, 1, 1, 0.3254902)
+
+[node name="Area2D2" type="Area2D" parent="UIConfirm/ColorRect"]
+position = Vector2(359, 198)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UIConfirm/ColorRect/Area2D2"]
+position = Vector2(46, 8.5)
+shape = SubResource("RectangleShape2D_7dvsl")
+
+[node name="Label" type="Label" parent="UIConfirm/ColorRect/Area2D2"]
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 99.0
+offset_bottom = 23.0
+text = "No"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="UIConfirm/ColorRect"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 35.0
+offset_right = 435.0
+offset_bottom = 176.0
+text = "Trong main  phase trigger acive "
+vertical_alignment = 1
+autowrap_mode = 1
+justification_flags = 161
+
+[node name="Area2D" type="Area2D" parent="UIConfirm/ColorRect"]
+position = Vector2(15, 198)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UIConfirm/ColorRect/Area2D"]
+position = Vector2(50.5, 7.5)
+shape = SubResource("RectangleShape2D_in0i5")
+
+[node name="Label" type="Label" parent="UIConfirm/ColorRect/Area2D"]
+offset_top = -5.0
+offset_right = 108.0
+offset_bottom = 23.0
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UISelectEffect" type="UISelectEffect" parent="." node_paths=PackedStringArray("list_effect")]
+list_effect = NodePath("ColorRect/Panel/ScrollContainer/VBoxContainer/Control")
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="UISelectEffect"]
+offset_left = 376.0
+offset_top = 376.0
+offset_right = 1217.0
+offset_bottom = 692.0
+mouse_filter = 1
+color = Color(0.08233498, 0.08233498, 0.08233498, 0.6039216)
+
+[node name="Panel" type="Panel" parent="UISelectEffect/ColorRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.016
+anchor_bottom = 0.016
+offset_left = 99.0
+offset_top = 48.944
+offset_right = 756.0
+offset_bottom = 264.944
+mouse_filter = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UISelectEffect/ColorRect/Panel"]
+layout_mode = 0
+offset_right = 656.0
+offset_bottom = 211.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UISelectEffect/ColorRect/Panel/ScrollContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="UISelectEffect/ColorRect/Panel/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(650, 216)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UISelectEffect/ColorRect"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 683.0
+offset_bottom = 46.0
+text = "Select effect active"

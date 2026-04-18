@@ -1,0 +1,6 @@
+[gd_resource type="Summon" format=3 uid="uid://r7470tve5dce"]
+
+[resource]
+condition_type = &"summon_xyz_red_eyes_flare_metal_dragon"
+summon_type = 3
+operation_type = &"summon_xyz_red_eyes_flare_metal_dragon"

@@ -1,0 +1,18 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://bojug6w8o3cih"]
+
+[ext_resource type="Texture2D" uid="uid://c45j7xbvgh7ou" path="res://cardyugioh/39357122.jpg" id="1_bysqk"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_fykwy"]
+
+[resource]
+race = 2
+attribute = 6
+ability = 2
+attack = 2500
+defense = 1200
+level = 6
+summons = [ExtResource("2_fykwy")]
+id = 39357122
+card_name = "Red-Eyes Archfiend of Lightning"
+description = "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.● Once per turn: You can destroy all face-up monsters your opponent controls with DEF lower than this card's ATK."
+img = ExtResource("1_bysqk")
+archetypes = PackedStringArray(" Archfiend")

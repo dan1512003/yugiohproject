@@ -1,0 +1,16 @@
+[gd_resource type="MonsterCard" load_steps=2 format=3 uid="uid://bvp8rjfjt4o7x"]
+
+[ext_resource type="Texture2D" uid="uid://b67r8npbsff82" path="res://cardyugioh/30086349.jpg" id="1_clkdr"]
+
+[resource]
+race = 1
+attribute = 6
+monstersummontype = 2
+attack = 3500
+defense = 200
+level = 8
+id = 30086349
+card_name = "Meteor Black Comet Dragon"
+description = " Level 7 \"Red-Eyes\" monster + 1 Level 6 Dragon-Type monsterIf this card is Fusion Summoned: You can send 1 \"Red-Eyes\" monster from your hand or Deck to the Graveyard, and if you do, inflict damage to your opponent equal to half the original ATK of that monster. If this card is sent from the Monster Zone to the Graveyard: You can target 1 Normal Monster in your Graveyard; Special Summon it."
+img = ExtResource("1_clkdr")
+archetypes = PackedStringArray("Red-Eyes")

@@ -1,0 +1,16 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://1pmqsog50jx8"]
+
+[ext_resource type="Texture2D" uid="uid://85aqrrflj37i" path="res://cardyugioh/58257569.jpg" id="1_etk1g"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_4dv7k"]
+
+[resource]
+race = 1
+attribute = 6
+attack = 1200
+defense = 700
+level = 3
+summons = [ExtResource("2_4dv7k")]
+id = 58257569
+card_name = "Red-Eyes Baby Dragon"
+description = "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Level 7 or lower \"Red-Eyes\" monster from your Deck, and if you do, equip this card from the GY to it. It gains 300 ATK. If this card is sent to the GY while equipped to a monster: You can add 1 Level 1 Dragon monster from your Deck or GY to your hand."
+img = ExtResource("1_etk1g")

@@ -1,0 +1,307 @@
+TẠO MỘT HÀM SELECT 
+Biến kiểm tra select đã chọn đc chưa mới thoát hàm select nàhy
+IF(Zone) thì đưa vào các zone  đúng và set màu aldoe trong meshinsttnacee3d
+chọn một or nhiều zone sau đó set biến selct để thoát hàm  return các lá đc chọn
+If(card)  chỉ  trong main monster zone-thì  set get các lá trên bàn thành bool
+và chỉnh  meinstac3d 
+Chọnmoot hoặc nhiều lá return các lá đc chọn
+
+hàm select{
+Biến list_select
+lấy danh sách cá main monsterzone 
+Sau dó dùng for để card->set_select()
+viết logic funtion hàm []{đẩy vò list_select này
+sua đó card->set_select_callback(truyền vàologic hàm này)
+}
+Làm sao để 
+
+#pragma once
+#include <functional>
+#include <vector>
+#include <algorithm>
+#include <godot_cpp/classes/node3d.hpp>
+#include <godot_cpp/classes/standard_material3d.hpp>
+#include <godot_cpp/classes/mesh_instance3d.hpp>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/classes/area3d.hpp>
+#include <godot_cpp/classes/input_event_mouse_button.hpp>
+#include "carddata.h"
+#include "cardinfo.h"
+using namespace godot;
+enum class CardLocation {
+    DECK = 0,
+    HAND,
+    FIELD,
+    GRAVEYARD
+};
+class EffectInstance;
+
+class Card : public Node3D {
+    GDCLASS(Card, Node3D)
+private:
+dung một funtion con trỏ hàm select  và set get cho biến select
+tạo một biến  bool select()
+ Ref<CardData> card_data;
+ MeshInstance3D* imgselect = nullptr;
+ MeshInstance3D* img = nullptr;
+ MeshInstance3D* img_back_card=nullptr;
+ Area3D* area = nullptr;
+ CardInfo* cardinfor= nullptr;
+ CardLocation card_location = CardLocation::DECK;
+
+protected:
+    static void _bind_methods();
+public:
+ std::vector<EffectInstance*> effect_list;
+   Card();
+   ~Card();
+void set_card_data(const Ref<CardData>& data);
+Ref<CardData> get_card_data() const;
+void set_img(MeshInstance3D* p_img);
+MeshInstance3D* get_img() ;
+void set_img_back_card(MeshInstance3D* p_img);
+MeshInstance3D* get_img_back_card() const;
+   void set_area(Area3D* p_area);
+    Area3D* get_area() const;
+     //cardinfo
+
+    void set_cardinfo(CardInfo* info);
+    CardInfo* get_cardinfo() const;
+
+    void _ready();                 
+	
+    // void _on_area_input_event(
+    // Node* camera,
+    // Ref<InputEvent> event,
+    // Vector3 position,
+    // Vector3 normal,
+    // int32_t shape_idx,
+    // Area3D* clicked_area) ;
+
+    void set_card_location(int location);
+int get_card_location() const;
+
+CardLocation get_card_location_enum() const;
+void set_card_location_enum(CardLocation location);
+
+    void _on_area_mouse_entered();
+void _on_area_mouse_exited();
+};
+
+hàm void GameController::_on_area_input_event(
+    Node* camera,
+    Ref<InputEvent> event,
+    Vector3 position,
+    Vector3 normal,
+    int32_t shape_idx,
+    Area3D* clicked_area) { 
+if(select= true và are){thì thưucj hiện funtion hàm kia
+
+
+
+
+
+
+
+
+
+
+
+void GameLogic::select_cards(int min, int max,SelectType select_type)
+{
+
+
+ 
+
+ummons[TypeSummon::NORMAL] =
+        [](const GameEvent& e, Card* card, GameController* controller) {
+         bool is_select=true;
+if(card->level <=4){
+
+controler->set_is_select(true)
+    Field* field = controller->get_player_field();
+list_select.clear();
+    if (!field)
+        return;
+
+    Array zones = field->get_main_monster_zones();
+
+    for (int i = 0; i < zones.size(); i++)
+    {
+        NodePath path = zones[i];
+        Node* node = field->get_node_or_null(path);
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone)
+            continue;
+zone->set_select(true)
+ zone->get_img()->color
+ zone->set_select_callback([this](Zone* c)
+            {
+
+
+                    if (list_select_cards.size() >= 1)
+                        return;
+
+           
+
+                    list_select_cards.push_back(c);
+ zone->get_img()->color
+                
+})
+
+}
+ for (int i = 0; i < zones.size(); i++)
+    {
+        NodePath path = zones[i];
+        Node* node = field->get_node_or_null(path);
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone)
+            continue;
+zone->set_select(false)
+ zone->get_img()->color về lại màu banđầu
+
+}
+ controler->set_is_select(false)
+
+  card->get_zone()->remove_card(card);
+  // remove khỏi scene tree
+        if (card->get_parent())
+            card->get_parent()->remove_child(card);
+Zone* zonetarget= list_select.firt
+ zonetarget->add_child(card);
+        zonetarget->add_card(card);
+       card->set_card_location_enum(CardLocation::FIELD);
+  Transform3D start = deck->get_global_transform();
+        Transform3D end = zonetarget->get_global_transform();
+
+     card->set_global_transform(start);
+
+Ref<Tween> tween = card->create_tween();
+
+tween->tween_property(
+    card,
+    "global_transform:origin",
+    end.origin,
+    0.5
+);
+}
+if (level >= 5 && level <= 6){
+Đầu tiên là lựa chọn card tribute
+ controller->set_selecting(true);
+list_select.clear();
+Field* field = controller->get_player_field();
+    if (!field)
+        return;
+
+    Array zones = field->get_main_monster_zones();
+
+    for (int i = 0; i < zones.size(); i++)
+    {
+        NodePath path = zones[i];
+        Node* node = field->get_node_or_null(path);
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone)
+            continue;
+
+        const std::vector<Card*>& cards = zone->get_cards();
+
+        for (Card* card : cards)
+        {
+            if (!card)
+                continue;
+
+            card->set_selected(true);
+          card->get_img_selcect()->color
+          
+
+            card->set_select_callback([this](Card* c)
+            {
+
+                if (list_select_cards.size() >= 1)
+                        return;
+
+           
+
+                    list_select_cards.push_back(c);
+ card->get_img_select()->color
+
+            });
+
+        }
+    }
+
+
+        for (Card* card : cards)
+        {
+            if (!card)
+                continue;
+
+            card->set_selected(false);
+          card->get_img_selcect()->color về lại màu ban đầu
+          
+
+           
+    }
+ controler->set_is_select(false)
+Card* cardtarget = list_select.first
+cardtarget->get_zone()->remove_card(card);
+  // remove khỏi scene tree
+        if (cardtarget->get_parent())
+            cardtarget->get_parent()->remove_child(card);
+Zone* zonetarget= coltroler->field_player->get_graveyard
+ zonetarget->add_child(card);
+        zonetarget->add_card(card);
+       card->set_card_location_enum(CardLocation::GRVIELD);
+  Transform3D start = card->get_zone->get_global_transform();
+        Transform3D end = zonetarget->get_global_transform();
+
+     card->set_global_transform(start);
+
+Ref<Tween> tween = card->create_tween();
+
+tween->tween_property(
+    card,
+    "global_transform:origin",
+    end.origin,
+    0.5
+);
+Sau đó chọn sân 
+controler->set_is_select(true)
+    Field* field = controller->get_player_field();
+list_select.clear();
+    if (!field)
+        return;
+
+    Array zones = field->get_main_monster_zones();
+
+    for (int i = 0; i < zones.size(); i++)
+    {
+        NodePath path = zones[i];
+        Node* node = field->get_node_or_null(path);
+
+        Zone* zone = Object::cast_to<Zone>(node);
+        if (!zone)
+            continue;
+zone->set_select(true)
+ zone->get_img()->color
+ zone->set_select_callback([this](Zone* c)
+            {
+
+
+                    if (list_select_cards.size() >= 1)
+                        return;
+
+           
+
+                    list_select_cards.push_back(c);
+ zone->get_img()->color
+}
+  
+        };
+
+
+
+

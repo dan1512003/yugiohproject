@@ -1,0 +1,17 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://mbrkt4hpia4o"]
+
+[ext_resource type="Texture2D" uid="uid://cge2ug2b67a0k" path="res://cardyugioh/53485634.jpg" id="1_l5bhn"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_q4k0r"]
+
+[resource]
+race = 1
+attribute = 6
+attack = 1700
+defense = 1600
+level = 4
+summons = [ExtResource("2_q4k0r")]
+id = 53485634
+card_name = "Red-Eyes Retro Dragon"
+description = "If a Level 7 or lower \"Red-Eyes\" monster(s) you control is destroyed by your opponent's attack or card effect and sent to your GY, while this card is in your hand: You can Special Summon this card in Defense Position, and if you do, Special Summon as many of those destroyed monsters as possible in the same position they were in when destroyed. You can Tribute this card; you can Normal Summon 1 \"Red-Eyes\" monster during your Main Phase this turn in addition to your Normal Summon/Set. (You can only gain this effect once per turn.)"
+img = ExtResource("1_l5bhn")
+archetypes = PackedStringArray("Red-Eyes")

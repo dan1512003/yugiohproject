@@ -1,0 +1,17 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://dyp6vn7hpd03b"]
+
+[ext_resource type="Texture2D" uid="uid://bo7s6jk8wf4lp" path="res://cardyugioh/88264978.jpg" id="1_kludl"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_yhuya"]
+
+[resource]
+race = 1
+attribute = 6
+attack = 2800
+defense = 2400
+level = 10
+summons = [ExtResource("2_yhuya")]
+id = 88264978
+card_name = "Red-Eyes Darkness Metal Dragon"
+description = "You can Special Summon this card (from your hand) by banishing 1 face-up Dragon monster you control. You can only Special Summon \"Red-Eyes Darkness Metal Dragon\" once per turn this way. During your Main Phase: You can Special Summon 1 Dragon monster from your hand or GY, except \"Red-Eyes Darkness Metal Dragon\". You can only use this effect of \"Red-Eyes Darkness Metal Dragon\" once per turn."
+img = ExtResource("1_kludl")
+archetypes = PackedStringArray("Red-Eyes")

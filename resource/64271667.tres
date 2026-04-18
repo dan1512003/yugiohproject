@@ -1,0 +1,16 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://cgtwhj63l2l3p"]
+
+[ext_resource type="Texture2D" uid="uid://dyvgnpev0i46a" path="res://cardyugioh/64271667.jpg" id="1_ilcqf"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_476oa"]
+
+[resource]
+race = 1
+attribute = 4
+attack = 1800
+defense = 2000
+level = 6
+summons = [ExtResource("2_476oa")]
+id = 64271667
+card_name = "Meteor Dragon"
+description = "This dragon appeared from the sky and crashed to the earth."
+img = ExtResource("1_ilcqf")

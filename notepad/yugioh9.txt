@@ -1,0 +1,95 @@
+EVENT{
+EQUIP_CARD, 
+source
+target
+SPECIAL_SUMMON,
++player,card,main phase
++TypeSummon special,xyz,fusion,syndrod
+NORMAL_SUMMON,
++player,card,main phase
+ACTIVE_CARD,
+Source,target, if select MAIN SPHAE
+CARD_LEAVE_FIELD,
++Card,MAIN PHASE
+ACTIVE_EFFECT,
++Card,MAIN PHASE
+START_STEP, 
++Player turn
+BATTLE_STEP, 
++source target 
+
+DAMAGE_STEP, 
+
+END_STEP,
+
+ATTACK_DECLARE,
++sourde 
+DAMAGE_CALCULATION,
++sourrde value
+SENT_TO_GRAVE ,
++source  tardterCard,MAIN PHASE
+CARD_DESTROY,
++source  tardterCard,MAIN PHASEeffect hay battle
+
+CARD_BANISH,
+source  tardterCard,MAIN PHASE
+DRAW_CARD,
+Card,effect
+ DISCARD,
+
+LP_DAMAGE,
++source  MAIN PHASEeffect hay battle
+
+LP_RECOVER,
++source  MAIN PHASEeffect 
+
+ DRAW_PHASE_START,
++turn bao nhiêu lựo của ai
+ DRAW_PHASE_END,
++turn bao nhiêu lựo của ai
+    STANDBY_PHASE_START,
+turn bao nhiêu lựo của ai
+    STANDBY_PHASE_END,
+turn bao nhiêu lựo của ai
+    MAIN_PHASE_1_START,
+turn bao nhiêu lựo của ai
+    MAIN_PHASE_1_END,
+turn bao nhiêu lựo của ai
+    BATTLE_PHASE_START,
+turn bao nhiêu lựo của ai
+    BATTLE_PHASE_END,
+turn bao nhiêu lựo của ai
+    DAMAGE_STEP_START,
+    DAMAGE_STEP_END,
+
+    MAIN_PHASE_2_START,
+turn bao nhiêu lựo của ai
+    MAIN_turn bao nhiêu lựo của aiPHASE_2_END,
+
+    END_PHASE_START,
+turn bao nhiêu lựo của ai
+    END_PHASE_END,
+turn bao nhiêu lựo của ai
+
+Attack Directly,
+sourre
+Reveal,
+REVEAL
+Sourre effec
+Shuffle,
+SHUFFLE
+Sourre effec
+Control,
+CONTROL
+Sourre effec
+Excavate,
+EXCAVATE
+Sourre effec
+Equipped Monster
+EQUIPPED_MONSTER
+Sourre TARGER,
+Statchange
+STATCHANGE
+Effect ,laoij t,card
+
+}

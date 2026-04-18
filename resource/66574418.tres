@@ -1,0 +1,14 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://c10wmvte61jj2"]
+
+[ext_resource type="Texture2D" uid="uid://bhrr63ygssljy" path="res://cardyugioh/66574418.jpg" id="1_66wna"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_pxyrg"]
+
+[resource]
+race = 1
+attribute = 6
+summons = [ExtResource("2_pxyrg")]
+id = 66574418
+card_name = "The Black Stone of Legend"
+description = "You can Tribute this card; Special Summon 1 Level 7 or lower \"Red-Eyes\" monster from your Deck, except \"Red-Eyes B. Chick\". If this card is in your Graveyard: You can target 1 Level 7 or lower \"Red-Eyes\" monster in your Graveyard, except \"Red-Eyes B. Chick\"; shuffle it into the Deck, and if you do, add this card to your hand. You can only use 1 \"The Black Stone of Legend\" effect per turn, and only once that turn."
+img = ExtResource("1_66wna")
+archetypes = PackedStringArray("Red-Eyes")

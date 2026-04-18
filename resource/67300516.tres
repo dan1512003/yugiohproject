@@ -1,0 +1,17 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://jmsn81y6w5e0"]
+
+[ext_resource type="Texture2D" uid="uid://cxq5n473hhdgn" path="res://cardyugioh/67300516.jpg" id="1_46exi"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_sqw7s"]
+
+[resource]
+race = 1
+attribute = 3
+attack = 1800
+defense = 1600
+level = 4
+summons = [ExtResource("2_sqw7s")]
+id = 67300516
+card_name = "Red-Eyes Wyvern"
+description = "During your End Phase, if you did not Normal Summon/Set a monster this turn: You can banish this card from your Graveyard; Special Summon 1 \"Red-Eyes\" monster from your Graveyard, except \"Red-Eyes B. Chick\"."
+img = ExtResource("1_46exi")
+archetypes = PackedStringArray("Red-Eyes")

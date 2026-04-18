@@ -1,0 +1,8 @@
+[gd_resource type="TrapCard" format=3 uid="uid://i8si6u7lnl5c"]
+
+[resource]
+type = 1
+id = 97077563
+card_name = "Call of the Haunted"
+description = "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card."
+archetypes = PackedStringArray("Call of the Haunted")

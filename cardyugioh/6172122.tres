@@ -1,0 +1,10 @@
+[gd_resource type="SpellCard" load_steps=2 format=3 uid="uid://xaedbo6ky6qq"]
+
+[ext_resource type="Texture2D" uid="uid://ifwx5dxkruq" path="res://cardyugioh/6172122.jpg" id="1_f82eb"]
+
+[resource]
+id = 6172122
+card_name = "Red-Eyes Fusion"
+description = "Fusion Summon 1 Fusion Monster that lists a \"Red-Eyes\" monster as material from your Extra Deck, using monsters from your hand, Deck, or field as Fusion Materials, and if you do, its name becomes \"Red-Eyes B. Dragon\". You cannot Normal or Special Summon other monsters the turn you activate this card. You can only activate 1 \"Red-Eyes Fusion\" per turn."
+img = ExtResource("1_f82eb")
+archetypes = PackedStringArray("Red-Eyes")

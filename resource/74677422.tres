@@ -1,0 +1,17 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://4pd46x3i5xox"]
+
+[ext_resource type="Texture2D" uid="uid://l4h6ut6hohp3" path="res://cardyugioh/74677422.jpg" id="1_7dbwy"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_iy2w0"]
+
+[resource]
+race = 1
+attribute = 6
+attack = 2400
+defense = 2000
+level = 7
+summons = [ExtResource("2_iy2w0")]
+id = 74677422
+card_name = "Red-Eyes Black Dragon"
+description = "''A ferocious dragon with a deadly attack.''"
+img = ExtResource("1_7dbwy")
+archetypes = PackedStringArray("Red-Eyes")

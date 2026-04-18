@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3 uid="uid://d2gxmaplcr1ti"]
+
+[ext_resource type="Texture2D" uid="uid://bn6sbkbpugdwx" path="res://cardyugioh/hypland_yugioh_tcg_card_rug_backing_design.webp" id="1_l2aw7"]
+[ext_resource type="Texture2D" uid="uid://l4h6ut6hohp3" path="res://cardyugioh/74677422.jpg" id="2_c2uit"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_soqow"]
+size = Vector3(0.45, 0.01, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7d8s"]
+cull_mode = 1
+albedo_texture = ExtResource("1_l2aw7")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_soqow"]
+material = SubResource("StandardMaterial3D_u7d8s")
+size = Vector2(0.4, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgxje"]
+albedo_texture = ExtResource("2_c2uit")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i1fhm"]
+material = SubResource("StandardMaterial3D_vgxje")
+size = Vector2(0.4, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08bgi"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_r1egv"]
+material = SubResource("StandardMaterial3D_08bgi")
+size = Vector2(0.48, 0.43)
+
+[node name="Card" type="Card" node_paths=PackedStringArray("img", "img_back_card", "area", "imgselect")]
+img = NodePath("Area3D/MeshInstance3D")
+img_back_card = NodePath("Area3D/MeshInstance3D2")
+area = NodePath("Area3D")
+imgselect = NodePath("Area3D/MeshInstance3D3")
+transform = Transform3D(1, 0, 0, 0, -1.0000001, 8.7422784e-08, 0, -8.7422784e-08, -1.0000001, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0.01, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_soqow")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Area3D"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_soqow")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.01, 0)
+mesh = SubResource("PlaneMesh_i1fhm")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("PlaneMesh_r1egv")

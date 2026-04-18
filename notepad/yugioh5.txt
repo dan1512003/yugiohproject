@@ -1,0 +1,537 @@
+tôi có danh sách
+[race_change[card3 , neage_efect, neagate_effect[card2] , race_change [card2,card3],
+
+card1 <race: fire> effect :"chuyển hệ dark trên sân thành hệ ánh sáng" 
+card2
+card2 <race:fire> efffect "hạn chê effect hệ ánh sáng trên sân"
+card3 <race: dark> //
+card4 <race:water> effect :"chuyển hệ ánh sáng trên sân thành bóng tôi"
+card5 <race: light> effect "hạn chế effect  hệ fire trên sân"
+
+
+sau khi thực hiện effect đàu tiên
+card3 <race:light>
+sau khi thực hiện effect thứ hai 
+THỰC HIỆN RESET LẠI 
+CÓ THAY ĐỔI 
+Card3:<race:light,negate
+CARD5<RACE:LIGHT NEAGTE
+RESET CHO ĐÉN KHI KO CÒN THAY ĐỔI
+
+SAU KHI SET XONG HỎI LÀ LIỆU CÓ LÁ NÀO THAY ĐỔI KO
+FOR
+
+sau khi thực hiện effec thứ 3 
+Card3:<race:dark,negate
+CARD5<RACE:DARK NEAGTE
+ for neagate_effect 
+
+Card3:<race:dark
+CARD5<RACE:DARK
+
+for race :light 
+Đưa vào dánh sách
+              
+1:race->light 
+
+card1 [fire]
+card2 [fire]    
+Card3 [anh sáng]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]    
+2:neagate light field       reset  ,   race->light , neagate light field
+card1 [fire]
+card2 [fire]    
+Card3 [anh sáng ,negate]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]      
+3, race->bóng tối    rồi :     reset     race->light , neagate light field , race->bóng tối
+card1 [fire]
+card2 [fire]    
+Card3 [bóng tối ]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]     
+4, race->ánh sáng      rồi:   reset     race->light , neagate light field , race->ánh sáng
+card1 [fire]
+card2 [fire]    
+Card3 [ánh sáng,negate]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]   
+5  negate effec2 rồi reset   race->light , neagate light field , race->bóng tối,race->ánh sáng,negate effec2     
+
+card1 [fire]
+card2 [fire,neagete]    
+Card3 [ánh sáng]
+Card4 [fire]               
+Card5 [fice]
+  
+List ban đàu   [race->light , negate light , race->dark , race->light]                       
+bước1:  sau khi
+thực hiện negate effect2 thì push vào [race->light , negate light , race->dark , race->light] 
+Danh sách sau khi thục hiẹn à push vào 
+
+
+
+[race->light , negate light , race->dark , race->light , negate effect2]
+sauddo
+dùng vong lặp for cho danh sách
+ vonglf lặp 1 race->light
+Bước 1:thực hiện RACE->LIGHT CHO TỪNG CARD
+BƯỚC 2 RESET NÉU LÀ MẢNG ĐẦU KO CẦN
+VÒNG LẶP 2negate light
+Bước 1:thực hiện NEAAGE LIGHT CHO TỪNG CARD
+BƯỚC 2 RESET race->light , negate light
+reset → race->light
+CỨ NHƯ VẬY CHO ĐẾN KHInegate effect2
+
+KO BAN ĐÀU THỰC HIỆN NEGATE EFFEC 2 SAU ĐÓ PUSHT VÀO DANH SÁCH VÌ
+class EffectInstance
+{
+public:
+    EffectLayer layer;
+    EffectCode code;
+
+    Card* owner = nullptr;
+
+    int expire_turn = -1;
+    bool expire_end_of_chain = false;
+
+    int timestamp = 0;
+
+    std::function<bool(Card*)> target_filter;
+    std::function<void(Card*)> operation;
+
+    EffectInstance(EffectLayer p_layer,
+                   EffectCode p_code,
+                   Card* p_owner = nullptr)
+    {
+        layer = p_layer;
+        code = p_code;
+        owner = p_owner;
+    }
+}; 
+TỪ VÒNG LẶP BAND ĐÀU race->light 
+TỪNG CARD KIỂM TRA THEO   std::function<bool(Card*)> target_filter;
+NẾU ĐÚNG THỰC HIỆN  std::function<void(Card*)> operation;
+BAN ĐẦU KO CẦN RESET
+SAU ĐS VÒNG LẶP HAI negate light 
+CŨNG LÀM
+TỪNG CARD KIỂM TRA THEO   std::function<bool(Card*)> target_filter;
+NẾU ĐÚNG THỰC HIỆN  std::function<void(Card*)> operation; 
+RESET VÌ VÍ DỤ LÁ EFFECT CẢU RACE LIGHT BỊ HẠN CHẾ CẦN RESET LẠI 
+race->light 
+TỪNG CARD KIỂM TRA THEO   std::function<bool(Card*)> target_filter;
+NẾU ĐÚNG THỰC HIỆN  std::function<void(Card*)> operation;
+RỒI ĐẾN VÒNG LẶP TIẾP THEO 
+List ban đàu   [race->light , negate light , race->dark , race->light]                       
+bước1:  sau khi
+thực hiện negate effect2 thì push vào [race->light , negate light , race->dark , race->light] 
+Danh sách sau khi thục hiẹn à push vào 
+
+
+
+[race->light , negate light , race->dark , race->light , negate effect2]
+sauddo
+dùng vong lặp for cho danh sách
+ vonglf lặp 1 race->light
+Bước 1:thực hiện RACE->LIGHT CHO TỪNG CARD
+BƯỚC 2 RESET NÉU LÀ MẢNG ĐẦU KO CẦN
+VÒNG LẶP 2negate light
+Bước 1:thực hiện NEAAGE LIGHT CHO TỪNG CARD
+BƯỚC 2 RESET race->light , negate light
+reset → race->light
+CỨ NHƯ VẬY CHO ĐẾN KHInegate effect2
+
+KO BAN ĐÀU THỰC HIỆN NEGATE EFFEC 2 SAU ĐÓ PUSHT VÀO DANH SÁCH VÌ
+class EffectInstance
+{
+public:
+    EffectLayer layer;
+    EffectCode code;
+
+    Card* owner = nullptr;
+
+    int expire_turn = -1;
+    bool expire_end_of_chain = false;
+
+    int timestamp = 0;
+
+    std::function<bool(Card*)> target_filter;
+    std::function<void(Card*)> operation;
+
+    EffectInstance(EffectLayer p_layer,
+                   EffectCode p_code,
+                   Card* p_owner = nullptr)
+    {
+        layer = p_layer;
+        code = p_code;
+        owner = p_owner;
+    }
+}; 
+TỪ VÒNG LẶP BAND ĐÀU race->light 
+TỪNG CARD KIỂM TRA THEO   std::function<bool(Card*)> target_filter;
+NẾU ĐÚNG THỰC HIỆN  std::function<void(Card*)> operation;
+BAN ĐẦU KO CẦN RESET
+SAU ĐS VÒNG LẶP HAI negate light 
+CŨNG LÀM
+TỪNG CARD KIỂM TRA THEO   std::function<bool(Card*)> target_filter;
+NẾU ĐÚNG THỰC HIỆN  std::function<void(Card*)> operation; 
+RESET VÌ VÍ DỤ LÁ EFFECT CẢU RACE LIGHT BỊ HẠN CHẾ CẦN RESET LẠI 
+race->light 
+TỪNG CARD KIỂM TRA THEO   std::function<bool(Card*)> target_filter;
+NẾU ĐÚNG THỰC HIỆN  std::function<void(Card*)> operation;
+RỒI ĐẾN VÒNG LẶP TIẾP THEO  ý tôi là ntn
+
+Hiểu ý bạn rồi — bạn đang đi theo hướng apply → gặp negate → reset → apply lại từ đầu, giống cách engine của Yu-Gi-Oh! xử lý continuous effect + negate. Ý tưởng của bạn đúng hướng, chỉ cần chuẩn hóa lại để tránh lỗi logic.
+
+🔥 Vấn đề trong cách bạn đang làm
+
+Bạn đang:
+
+Duyệt từng effect
+Apply lên card
+Nếu gặp negate → reset lại rồi chạy lại từ đầu  bạn gần  hiểu ý tôi thêm dù thế nào  reset theo từng vòng lặp
+
+OK, giờ mình hiểu chính xác ý bạn:
+👉 Bạn cố tình muốn reset ngay trong từng vòng lặp, không phải reset 1 lần rồi rebuild.
+👉 Tức là flow của bạn là:
+
+apply → luôn  reset ví dụ là nếu efec 3 chuyển về bóng tôi thì effect 2 phải chyaj lại vì nó chỉ áp dụn ánh sang  → chạy lại từ đầu → tiếp tục…
+
+
+
+
+
+
+
+⚠️ Và bạn hỏi: làm vậy có đúng không + implement sao cho chuẩn?
+
+
+
+
+tôi có danh sách
+[race->light , neagate light field , race->bóng tối,race->ánh sáng,negate effec2]
+Đưa vào dánh sách
+              
+1:race->light 
+
+card1 [fire]
+card2 [fire]    
+Card3 [anh sáng]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]    
+2:neagate light field       reset  ,   race->light , neagate light field
+card1 [fire]
+card2 [fire]    
+Card3 [anh sáng ,negate]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]      
+3, race->bóng tối    rồi :     reset     race->light , neagate light field , race->bóng tối
+card1 [fire]
+card2 [fire]    
+Card3 [bóng tối ]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]     
+4, race->ánh sáng      rồi:   reset     race->light , neagate light field , race->ánh sáng
+card1 [fire]
+card2 [fire]    
+Card3 [ánh sáng,negate]
+Card4 [fire]               
+Card5 [fice]
+Card6 [fire]   
+5  negate effec2 rồi reset   race->light , neagate light field , race->bóng tối,race->ánh sáng,negate effec2     
+
+card1 [fire]
+card2 [fire,neagete]    
+Card3 [ánh sáng]
+Card4 [fire]               
+Card5 [fice]
+  làm y như 
+List ban đàu   [race->light , negate light , race->dark , race->light]
+sau đó cóeffect 
+thực hiện negate effect (2->negate light )thì push vào [race->light , negate light , race->dark , race->light] 
+Ban đàu thực hiệnnegate effect2 rồi mới pushvaf
+Danh sách sau khi thục hiẹn à push vào 
+
+
+
+[race->light , negate light , race->dark , race->light , negate effect2]
+sauddo
+
+dùng vong lặp for cho danh sách[race->light , negate light , race->dark , race->light , negate effect2]
+ vid ụ vongng lặp 1 race->light
+Bước 1:thực hiện RACE->LIGHT CHO TỪNG CARD
+BƯỚC 2 RESET NÉU LÀ MẢNG ĐẦU KO CẦN
+VÒNG LẶP 2negate light
+Bước 1:thực hiện NEAAGE LIGHT CHO TỪNG CARD
+BƯỚC 2 RESET  thực hiện lại [race->light , negate light]
+cho đên scuooins mangt
+
+Giảm atk
+card1 <race:đất> effec"chuyển hệ lửa trên sân thành đát"
+
+Card2 <race:wind> eefect "hạn chế hệ luhgt trên sân"
+Card3 <race:dark> effec  "hạn chế hệ wind trên sân"  //
+
+Card4 <race:light> effect" chuyển hệ gió  trên sân thành bóng tôi"
+
+Card5 
+
+KO PHẢI NHƯ VẬY VÍ DỤ CẢU  TÔI
+Card	Race	Continuous Effect	Layer                     THỨ TƯ TRONG DANH SÁCH
+Card1	EARTH	Chuyển tất cả FIRE → EARTH	RACE                  1
+Card2	WIND	Hạn chế tất cả LIGHT	NEGATE / FIELD_STATE         2
+Card3	DARK	Hạn chế tất cả WIND	NEGATE / FIELD_STATE     3
+Card4	LIGHT	Chuyển tất cả WIND → DARK	RACE             4
+
+
+FOR CHO DANH SÁCH
+EFFECT1 THƯCJ HIỆN KO LÁ NÀO THAY ĐỔI
+TIẾP  EFFECT 2 THỰC HIỆN  CARR4 BIẾN NEATEA =TRUE DỮ NGUYÊN   NEATE  CỦA CÁC CARD THAY ĐỎI NÀY CÒN CÁC BIẾN CÒN LẠI RESET VỀ ĐÀU
+QUAY VỀ EFEECT VẪN KO CÓ LÁ NÀO THAY ĐAOOI
+EFFECT 2 VÌ CAR4 ĐÃ NEAGE NÊN CÁI NÀY CUG KO CÓ GÌ THAY ĐỔI
+EFFEC 3 THƯUCJ HIẸN CAR2 BỊ THAY ĐỔI NEAGETE GỮ NGGUYEEN IẾN NEAG2 NÀY CÒN LẠI RESET VỀ ĐAU
+QUAY VEE FEFFEC ĐÀU
+EFF1 KO VẪN VẠY
+EFF2 DO BỊ NEAGE NÊN KO ÁP DỤNG LÊN LÁ NÀO
+EFFE3 CŨNG VÌ ĐÃ NE2 NÊN GIÒ KO CÓ THAY ĐỔI GÌ
+EFF4  BIẾN 2 THÀNH BÓNG TOI 
+VÀ CỮ LẶP LẠI CHO DẾN VẬY
+
+
+
+
+Tăng atk 
+sau khi thực hiện effect đàu tiên
+
+sau khi thực hiện effect thứ hai 
+
+sau khi thực hiện effect thứ ba
+Card2 negate:reset
+effect1
+Effec2
+Card4 negater 
+Reset
+Card2 atk wind
+Card2
+Chain Link 2 resolve
+   ↓
+Recalculate (Continuous Effect apply)
+   ↓
+Ghi nhận Event (đưa vào queue tạm)
+   ↓
+-------------------------
+Chain Link 1 resolve
+   ↓
+Recalculate tiếp
+   ↓
+Ghi nhận Event tiếp
+-------------------------
+Chain kết thúc
+   ↓
+Gom toàn bộ Event
+   ↓
+Trigger check
+   ↓
+Build chain mới
+
+Chain Link 2 resolve (change A → DEF)
+   ↓
+Recalculate Continuous Effect
+   ↓
+Event queue: none (A already DEF)
+-------------------------
+Chain Link 1 resolve (destroy B)
+   ↓
+Recalculate Continuous Effect
+   ↓
+Event queue: [B destroyed]
+-------------------------
+Chain end
+   ↓
+Gom Event
+   ↓
+Trigger check → nothing triggered
+   ↓
+Build chain mới → empty
+
+THÊM BIẾN EFFECT NÀY KÍCH HOẠT BAO NHIÊU LẦN VÍ DỤ BIẾN  COUNT
+Start Recalculate Loop
+│
+├─ Pass 1
+│   ├─ Effect 1 (Card1 FIRE→EARTH) → No change
+│   ├─ Effect 2 (Card2 Hạn chế LIGHT) COUT=1;
+│   │     → Card4.is_negate = True ✅
+│   │     → Event queued: Card4.is_negate changed
+│   │     → Reset tất cả các biến khác → Card2.is_negate = False, Card1/3 base state
+│   │     → Loop lại từ đầu
+│
+├─ Pass 2
+│   ├─ Effect 1 → No change
+│   ├─ Effect 2 → Card4.is_negate already True → skip
+│   ├─ Effect 3 (Card3 hạn chế WIND) COUT=1;
+│   │     → Card2.is_negate = True ✅
+│   │     → Event queued: Card2.is_negate changed
+│   │     → Reset tất cả các biến khác (không bị Effect3 tác động)
+│   │          → Card4.is_negate reset về False
+│   │          → Card1/3 giữ base state
+│   │     → Loop lại từ đầu
+│
+├─ Pass 3
+│   ├─ Effect 1 → No change
+│   ├─ Effect 2 →no change do bị hạn chế 
+│   ├─ Effect 3 → Card2.is_negate already True → skip
+│   ├─ Effect 4 → Car2.DARK   COUT=1;
+│
+└─PASS4 ...
+CỨ NHƯ VẬY CHO ĐẾNKHI NẾU CÓ EFFECT NÀO  Effect 4 → Car2.DARK   COUT>1000 THÌ  CHECK VÍ DỤ EFFEC2 VÀ 3 4 KÍCH HOẠTLIENE TỤC LÀ 1000  NÓ SE DỤA VAO TIMESPTE NGHĨA LÀ 2
+VÀO SAU LÊNN NÓ SẼ BỊ XOÁ KHỎI EFFECT NÀY VÀ TIẾP TỤC Pass 1
+│   ├─ Effect 1 (Card1 FIRE→EARTH) → No change
+│   ├─ Effect 2 (Card2 Hạn chế LIGHT) COUT=1;
+│   │     → Card4.is_negate = True ✅
+│   │     → Event queued: Card4.is_negate changed
+│   │     → Reset tất cả các biến khác → Card2.is_negate = False, Card1/3 base state
+│   │     → Loop lại từ đầu
+│
+├─ Pass 2
+│   ├─ Effect 1 → No change
+│   ├─ Effect 2 → Card4.is_negate already True → skip
+│   ├─ Effect 3 (Card3 hạn chế WIND) COUT=1;
+│   │     → Card2.is_negate = True ✅
+│   │     → Event queued: Card2.is_negate changed
+│   │     → Reset tất cả các biến khác (không bị Effect3 tác động)
+│   │          → Card4.is_negate reset về False
+│   │          → Card1/3 giữ base state
+│   │     → Loop lại từ đầu
+│
+├─ Pass 3
+│   ├─ Effect 1 → No change
+│   ├─ Effect 2 →no change do bị hạn chế 
+│   ├─ Effect 3 → Card2.is_negate already True → skip
+│   ├─ Effect 4 → Car2.DARK   COUT=1;  NÀY MÀ KO CÓ EFFECT 2
+
+Start Recalculate Loop
+│
+├─ Pass 1
+│   ├─ Effect 1 (Card1 FIRE→EARTH) → No change
+│   │
+│   ├─ Effect 2 (Card2 Hạn chế LIGHT)
+│   │     → Card4.is_negate = True ✅
+│   │     → Event queued: Card4.is_negate changed
+│   │
+│   │     → Reset tất cả biến khác về base state:
+│   │          Card2.is_negate = False
+│   │          Card1, Card3 = base
+│   │
+│   │     → Loop lại từ đầu
+│
+├─ Pass 2
+│   ├─ Effect 1 → No change
+│   │
+│   ├─ Effect 2 → Card4.is_negate đã True → skip
+│   │
+│   ├─ Effect 3 (Card3 hạn chế WIND)
+│   │     → Card2 (WIND) → Card2.is_negate = True ✅
+│   │     → Event queued: Card2.is_negate changed
+│   │
+│   │     → Reset tất cả biến khác về base state:
+│   │          Card4.is_negate = False ❗ (bị reset)
+│   │          Card1, Card3 = base
+│   │
+│   │     → Loop lại từ đầu
+│
+├─ Pass 3
+│   ├─ Effect 1 → No change
+│   │
+│   ├─ Effect 2  NO CHANGE (DO BỊ NEATE)
+
+     EFFECT 3 NO CHANGE 
+     EFFECT 4 ->CARD2.RACE =DARK
+ Reset tất cả biến khác về base state:
+│   │          Card2.is_negate = False ❗ (bị reset)
+│   │         
+->LOOB LẠI TỪ ĐÀU
+
+
+Start Recalculate
+│
+├─ BASE STATE (S0)
+│     Card1: EARTH
+│     Card2: WIND
+│     Card3: DARK
+│     Card4: LIGHT
+│     (tất cả is_negate = False)
+│
+├─ current_state = S0
+├─ state_history = ∅
+│
+├─ LOOP 1
+│   │
+│   ├─ Build new_state từ BASE
+│   │
+│   ├─ Apply Layer NEGATE:
+│   │     Effect 2 → Card4.is_negate = True
+│   │     Effect 3 → Card2.is_negate = True
+│   │
+│   ├─ Apply Layer RACE:
+│   │     Effect 1 → không đổi
+│   │     Effect 4 → Card2.race = DARK
+│   │
+│   ├─ Kết quả → S1:
+│   │     Card2: DARK, is_negate = True
+│   │     Card4: LIGHT, is_negate = True
+│   │
+│   ├─ So sánh:
+│   │     S1 != S0
+│   │     S1 ∉ state_history
+│   │
+│   ├─ Lưu:
+│   │     state_history = {S0}
+│   │     current_state = S1
+│   │
+│   └─ LOOP tiếp
+│
+├─ LOOP 2
+│   │
+│   ├─ Build new_state từ BASE (QUAN TRỌNG)
+│   │
+│   ├─ Apply Layer NEGATE:
+│   │     Effect 2 → Card4.is_negate = True
+│   │     Effect 3 → Card2.is_negate = True
+│   │
+│   ├─ Apply Layer RACE:
+│   │     Effect 1 → không đổi
+│   │     Effect 4 → Card2.race = DARK
+│   │
+│   ├─ Kết quả → S2:
+│   │     (giống hệt S1)
+│   │
+│   ├─ So sánh:
+│   │     S2 == S1 ✅
+│   │
+│   └─ → FIELD STABLE → STOP
+│
+└─ FINAL STATE:
+      Card2: DARK, is_negate = True
+      Card4: LIGHT, is_negate = True
+
+
+
+🔹 Quan trọng: dừng rồi thì lấy state nào?
+
+👉 Có 2 cách (tùy engine):
+
+✅ Cách 1 (phổ biến nhất)
+Giữ current_state trước khi lặp
+
+👉 tức là:
+
+STOP tại LOOP 4
+→ giữ S3 làm FINAL

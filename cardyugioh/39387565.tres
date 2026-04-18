@@ -1,0 +1,11 @@
+[gd_resource type="TrapCard" load_steps=2 format=3 uid="uid://bmg1nuupl15by"]
+
+[ext_resource type="Texture2D" uid="uid://dio17ucns10my" path="res://cardyugioh/39387565.jpg" id="1_h513t"]
+
+[resource]
+type = 1
+id = 39387565
+card_name = "Return of the Red-Eyes"
+description = "If you control a \"Red-Eyes\" monster, except \"Red-Eyes B. Chick\": You can target 1 Normal Monster in your Graveyard; Special Summon it. If this card in your possession is destroyed by an opponent's card effect and sent to your Graveyard: You can target 1 \"Red-Eyes\" monster in your Graveyard, except \"Red-Eyes B. Chick\"; Special Summon it. You can only use each effect of \"Return of the Red-Eyes\" once per turn."
+img = ExtResource("1_h513t")
+archetypes = PackedStringArray("Red-Eyes")

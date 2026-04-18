@@ -1,0 +1,9 @@
+[gd_resource type="SpellCard" load_steps=2 format=3 uid="uid://bd5jr4171nsa4"]
+
+[ext_resource type="Texture2D" uid="uid://cc36vaw4s2rle" path="res://cardyugioh/81439173.jpg" id="1_58ox6"]
+
+[resource]
+id = 81439173
+card_name = "Foolish Burial"
+description = "Send 1 monster from your Deck to the GY."
+img = ExtResource("1_58ox6")

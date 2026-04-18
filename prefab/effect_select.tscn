@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://h6o0xntqvqv1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwijd"]
+size = Vector2(581, 41)
+
+[node name="EffectSelect" type="EffectSelect" node_paths=PackedStringArray("label", "area")]
+label = NodePath("Area2D3/ColorRect/Label")
+area = NodePath("Area2D3")
+
+[node name="Area2D3" type="Area2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Area2D3"]
+offset_right = 584.0
+offset_bottom = 39.0
+color = Color(0.7135416, 0.5458754, 0.95938236, 1)
+
+[node name="Label" type="Label" parent="Area2D3/ColorRect"]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 582.0
+offset_bottom = 39.0
+text = "Draw"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3"]
+position = Vector2(293.5, 19.5)
+shape = SubResource("RectangleShape2D_fwijd")

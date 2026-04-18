@@ -1,0 +1,10 @@
+[gd_resource type="TrapCard" load_steps=2 format=3 uid="uid://d4nhtghmykwkt"]
+
+[ext_resource type="Texture2D" uid="uid://vto4hu083old" path="res://cardyugioh/44397496.jpg" id="1_xyrxl"]
+
+[resource]
+id = 44397496
+card_name = "Red-Eyes Spirit"
+description = "Target 1 \"Red-Eyes\" monster in your GY; Special Summon it."
+img = ExtResource("1_xyrxl")
+archetypes = PackedStringArray("Red-Eyes")

@@ -1,0 +1,17 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://b6g7082ayyrs8"]
+
+[ext_resource type="Texture2D" uid="uid://cdfetq88qjmri" path="res://cardyugioh/71625222.jpg" id="1_lgabe"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_1owve"]
+
+[resource]
+race = 3
+attribute = 5
+attack = 500
+defense = 400
+level = 2
+summons = [ExtResource("2_1owve")]
+id = 71625222
+card_name = "GOATSpeed DuelOCG GOATDuel LinksCommon CharityEdisonTCGOCG0 GenesysTime Wizard"
+description = "Once per turn: You can toss a coin and call it. If you call it right, destroy all monsters your opponent controls. If you call it wrong, destroy as many monsters you control as possible, and if you do, take damage equal to half the total ATK those destroyed monsters had while face-up on the field.TCGplayer SetsDark Beginning 22005-07-27 - Super Rare - Unl - (ENG)$7.57Dark Legends2008-11-21 - Rare - Unl - (ENG)$1.12View MoreCardmarket Sets7-Eleven Collaboration CampaignParallel Rare€5.82Dark Beginning 2Super Rare€3.45View MoreCards similar to Time WizardCard: Time Wizard of TomorrowCard: Goddess of the Two SidesCard: Second Coin TossCard: Abare UshioniCard: Prepare to Strike BackCard: Fiend ComedianCard: Fiend ComedianCard: Goddess of WhimDecks with Time Wizard  Non-Meta Decks $131.90 180  270Joey SemigoatJoey SemigoatKiteazure- 5 hours ago 1 0Non-Meta Decks $24.13 180  1506th 4 way Dwagonsdwagonsspicylilcannoli- 5 hours ago 1 0Banlist History for Time WizardNo Banlist Data for this Card.Login to join the YGOPRODeck discussion!1 reactionsCool Cool1Funny Funny0angry Angry0sad Sad0Comments 0 commentsYGOPRODeck×YGOPRODeck×ygoprodeck.com Logotcgplayer.com Logocardmarket.com LogoYour Yu-Gi-Oh! TCG Community   Yu-Gi-Oh!Yu-Gi-Oh! PortalCard DatabaseDeck BuilderTop DecksPSLegendsPSLegends PortalNewsReviewsGamesDigimonDigimon PortalCard DatabaseDeck BuilderTop DecksHearthstoneHearthstone PortalCard DatabaseDeck BuilderTop DecksGameTipsGameTips PortalGamesGuidesGame ListsPokémonPokémon PortalCard DatabaseDeck BuilderTop DecksRush DuelRush Duel PortalCard DatabaseDeck BuilderTop DecksSearch Yu-Gi-Oh! Decks...Yu-Gi-Oh! Card Database. Developed with  by Alan O'Connor / Site Help / Server Status Yu-Gi-Oh! API by YGOPRODeck YGOPRODeck Discord Bot YGOPRODeck Site Changelog YGOPRODeck RSS FeedThe literal and graphical information presented on this site about Yu-Gi-Oh!, including card images, the attribute, level/rank and type symbols, and card text, is copyright 4K Media Inc, a subsidiary of Konami Digital Entertainment, Inc. This website is not produced by, endorsed by, supported by, or affiliated with 4k Media or Konami Digital Entertainment.All other content © 2016–2026 YGOPRODeck.Terms of Content UseA Raptive Partner Site"
+img = ExtResource("1_lgabe")
+archetypes = PackedStringArray("Magician")

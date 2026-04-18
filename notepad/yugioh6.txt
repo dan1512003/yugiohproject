@@ -1,0 +1,103 @@
+tạo một ham ui chung 
+Có hàm tạo callback
+Sau đó tạo một ui controller để quản lý danh sách ui cuhng kia
+Thêm set,action và flip nếu là continust 
+Triệu  hồi cho quái xyz nếu ko phải fusion và  xyz
+
+
+
+#pragma once
+#include <unordered_map>
+#include <functional>
+#include <string>
+
+// giả lập StringName (nếu bạn dùng Godot thì giữ nguyên)
+using StringName = std::string;
+
+//--------------------------------
+// Forward declarations
+//--------------------------------
+struct GameEvent {
+    int type;
+};
+
+enum GameEventType {
+    NORMAL_SUMMON = 1,
+    SPECIAL_SUMMON = 2
+};
+
+//--------------------------------
+// TrackData<T>
+//--------------------------------
+template<typename T>
+struct TrackData {
+    T value{};
+    std::function<void(  GameEvent*,
+    Card*,
+    GameController*,
+    GameLogic*, TrackData<T>&)> updater;
+};
+
+//--------------------------------
+// GLOBAL TEMPLATE MAP
+//--------------------------------
+template<typename T>
+std::unordered_map<StringName, TrackData<T>> trackers;
+
+//--------------------------------
+// REGISTER
+//--------------------------------
+template<typename T>
+void register_tracker(
+    const StringName& name,
+    T initial_value,
+    std::function<void(GameEvent*, TrackData<T>&)> updater
+) {
+    auto& map = trackers<T>; // reference
+
+    map[name] = TrackData<T>{
+        initial_value,
+        updater
+    };
+}
+
+//--------------------------------
+// EXECUTE (update all trackers of type T)
+//--------------------------------
+template<typename T>
+void update_tracker(StringName name,  GameEvent*,
+    Card*,
+    GameController*,
+    GameLogic* {
+   auto& map = trackers<T>;
+
+    auto it = map.find(name);
+    if (it != map.end()) {
+        return it->second.update(e,c,controllergamelogicm,this);
+    }
+
+    return T{};
+}
+
+//--------------------------------
+// GET VALUE
+//--------------------------------
+template<typename T>
+T get_tracker_value(const StringName& name) {
+    auto& map = trackers<T>;
+
+    auto it = map.find(name);
+    if (it != map.end()) {
+        return it->second.value;
+    }
+
+    return T{};
+}
+
+//--------------------------------
+// OPTIONAL: RESET
+//--------------------------------
+template<typename T>
+void reset_tracker(const StringName& name, T value = T{}) {
+    trackers<T>[name].value = value;
+}

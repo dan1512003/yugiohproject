@@ -1,0 +1,16 @@
+[gd_resource type="MonsterCard" load_steps=2 format=3 uid="uid://d4aahbn6u7qjp"]
+
+[ext_resource type="Texture2D" uid="uid://rbw1v105dflo" path="res://cardyugioh/21140872.jpg" id="1_cosmq"]
+
+[resource]
+race = 1
+attribute = 6
+monstersummontype = 2
+attack = 2800
+defense = 2400
+level = 7
+id = 21140872
+card_name = "Red-Eyes Slash Dragon"
+description = "\"Red-Eyes B. Dragon\" + 1 Warrior monsterWhen a \"Red-Eyes\" monster declares an attack: You can target 1 Warrior monster in your GY; equip it to this card as an Equip Spell with this effect. ● The equipped monster gains 200 ATK.When a card or effect is activated that targets a card you control (Quick Effect): You can send 1 Equip Card you control to the GY; negate the activation, and if you do, destroy that card. If this card is destroyed by battle or card effect: You can Special Summon as many monsters from your GY as possible, that were equipped to this card."
+img = ExtResource("1_cosmq")
+archetypes = PackedStringArray(" Red-Eyes")

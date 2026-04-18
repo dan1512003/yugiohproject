@@ -1,0 +1,10 @@
+[gd_resource type="SpellCard" load_steps=2 format=3 uid="uid://csgg55okjg57s"]
+
+[ext_resource type="Texture2D" uid="uid://cdv4chkd2xqx2" path="res://cardyugioh/52684508.jpg" id="1_3jdv2"]
+
+[resource]
+id = 52684508
+card_name = "Inferno Fire Blast"
+description = "Target 1 \"Red-Eyes B. Dragon\" in your Monster Zone; inflict damage to your opponent equal to its original ATK. \"Red-Eyes B. Dragon\" cannot attack the turn you activate this card."
+img = ExtResource("1_3jdv2")
+archetypes = PackedStringArray("Red-Eyes")

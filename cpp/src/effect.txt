@@ -1,0 +1,244 @@
+
+Chọn 1 Spell/Trap trên sân; phá hủy mục tiêu đó.
+ register_operation("Mystical_Space_Typhoon_", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if ko bị hạn chế || ko thể kích hoạt lá
+if có lá spell card trên sân
+
+distpatch()
+Chon  lá trên sân 
+Tao callback chain
+If chain rỗng tạo mới
+khá rỗng phản hồi
+
+ })
+
+
+When a "Red-Eyes" monster declares an attack: You can target 1 Warrior monster in your GY; equip it to this card as an Equip Spell 
+with this effect. ● The equipped monster gains 200 ATK.
+  register_operation("Red-Eyes Slash Dragon", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+Lấy dữ liệu gameevent*kiểm tra mục tiêu tấn công có phải red-Eyes và có phải hành động cuối cùng ko
+và mộ có quái chiến binh
+
+distpatch()
+Chọn quái chiến binh
+Tạo call back chain
+trong call back 
+Ta thực hiện như sau
+thay dổi monster card ->spepp equip với các ->tạo và đăng ký effect mới 
+
+ })
+
+
+When a card or effect is activated that targets a card you control (Quick Effect): You can send 1 Equip Card you control to the GY; 
+negate the activation, and if you do, destroy that card. 
+  register_operation("Red-Eyes Slash Dragon", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+Lấy dữ liệu gameevent*kiểm tra mục tiêu kích hoạt có phải lá này  ko
+
+
+distpatch()
+
+Tạo call back chain
+trong call back 
+Ta thực hiện như sau
+Chọn euiqp card trên sân  gửi xuỗng mộ  ,hạn chế  lá đó
+Phá huỷ lá đó 
+ })
+
+
+If this card is destroyed by battle or card effect: 
+You can Special Summon as many monsters from your GY as possible, that were equipped to this card.
+
+operaion track theo rỗi của efect này + nếu có quái trang bị cho lá bài này 
+
+
+  register_operation("Red-Eyes Slash Dragon", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+Lấy dữ liệu gameevent*kiểm tra lá bị bị phá huỷ có phải lá này ko do chiến đau or effect
+
+
+distpatch()
+
+Tạo call back chain
+trong call back 
+Ta thực hiện như sau
+lấy track theo dõi triệu hồi những lá trang bị lá này
+ })
+
+
+
+
+You can send 1 Level 5 or higher Normal Monster from your hand or Deck to the GY; Special Summon this card from your hand, then increase its Level by 1. 
+ register_operation("Red-Eyes Black Meteor Dragon", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+kiểm tra lá này ở trên tay và có quái nào level 1 or 5 trên sân ko
+if ko  có chain 
+
+
+distpatch()
+
+Tạo call back chain
+trong call back 
+Ta thực hiện như sau
+triệu hồi la này lên sân 
+ })
+
+During your Main Phase, except the turn this card was sent to the GY: You can banish this card from your GY; add 1 "Red-Eyes Fusion" from your Deck or GY 
+to your hand.
+ register_operation("Red-Eyes Black Meteor Dragon", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+có phải main phase + và lượt này có gửi xuỗng  mộ ko lấy track theo dõi 
+
+
+
+distpatch()
+
+Tạo call back chain
+trong call back 
+Ta thực hiện như sau
++loại bỏ lá này
++thêm fussion 
+ })
+
+
+If this card is Fusion Summoned: You can send 1 "Red-Eyes" monster from your hand or Deck to the Graveyard, and if you do, 
+inflict damage to your opponent equal to half the original ATK of that monster.
+register_operation("Meteor Black Comet Dragon", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+Có thê triệu hồi đăc biệt
+if lá này triệu hồi summon thahf công 
+
+
+
+distpatch()
+
+Tạo call back chain
+trong call back 
+Ta thực hiện như sau
++gửi lá red-eyes từ tay và deck to mộ đồng thiwf ảnh hưởng dame với nửa quí kia
+
+ })
+
+
+If this card is sent from the Monster Zone to the Graveyard:
+ You can target 1 Normal Monster in your Graveyard; Special Summon it.
+
+register_operation("Meteor Black Comet Dragon", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+Có thê triệu hồi đăc biệt
+có quái thưởng trong mộ ko 
+
+
+
+distpatch()
+chọn một quái trong mộ 
+Tạo call back chain
+trong call back 
+Ta thực hiện như sau
+triệu hồi đặc biệt quái đc chọn
+
+ })
+
+
+
+Send 1 Level 7 "Red-Eyes" monster from your hand to the Graveyard; draw 2 cards, then you can send 1 Level 7 "Red-Eyes" monster from your Deck 
+to the Graveyard
+
+register_operation("Cards of the Red Stone", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+có lá red yes level 7 trên sân 
+
+
+
+distpatch()
+chọn một quái trong mộ 
+Tạo call back chain
+trong call back 
+-chọ lá red-eyes trên tay giửu xuống mộ va gưi một lá red-eyes từ deck xuốngmooj
+
+ })
+
+
+This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field,
+ you can Normal Summon it to have it become an Effect Monster with this effect.
+● Once per turn: You can destroy all face-up monsters your opponent controls with DEF lower than this card's ATK
+
+register_operation("Red-Eyes Archfiend of Lightning", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+can triệu hồi thường
+
+
+
+distpatch()
+sửa thêm effect cho lá này 
+
+ })
+
+
+If you control a "Red-Eyes" monster, except "Red-Eyes B. Chick": You can target 1 Normal Monster in your Graveyard; 
+Special Summon it
+register_operation("Return of the Red-Eyes", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+can triệu hồi thường
+có quái red-eyes  ngoại trừ red-eyes bchick
++có quái thường trongmooj
+
+
+distpatch()
+chọn quái tỏng mộ 
+Tạo callback chain
++triệu hồi quái đc chọn
+
+ })
+
+
+If this card in your possession is destroyed by an opponent's card effect and sent to your Graveyard: 
+You can target 1 "Red-Eyes" monster in your Graveyard, except "Red-Eyes B. Chick"; Special Summon it. You can only use each effect of "Return of the Red-Eyes" once per turn.
+
+register_operation("Return of the Red-Eyes", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+lá này cảu mình bị phá huỷ và gừi vào mộ t
+if có lá red-eyes ton mộ 
+
+
+
+distpatch()
+chọn quái tỏng mộ 
+Tạo callback chain
++triệu hồi quái đc chọn
+
+ })
+
+
+
+Target 1 "Red-Eyes" monster in your GY; Special Summon it.
+
+register_operation("Red-Eyes Spirit", [this](GameEvent* e, Card* card, GameController* controller, GameLogic* gamelogic){
+if chua bị neatea or có thể kích hoạt lá  ở trên sân 
+lá này cảu mình bị phá huỷ và gừi vào mộ t
+if có lá red-eyes ton mộ 
+
+
+
+distpatch()
+chọn quái tỏng mộ 
+Tạo callback chain
++triệu hồi quái đc chọn
+
+ })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

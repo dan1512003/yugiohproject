@@ -1,0 +1,17 @@
+[gd_resource type="MonsterCard" load_steps=3 format=3 uid="uid://7nca000syhtb"]
+
+[ext_resource type="Texture2D" uid="uid://b1x1wstcm1wwf" path="res://cardyugioh/85651167.jpg" id="1_lbt7t"]
+[ext_resource type="Summon" uid="uid://bp4ke167pxy22" path="res://resource/normalsummon.tres" id="2_tnhuh"]
+
+[resource]
+race = 13
+attribute = 6
+attack = 1800
+defense = 1600
+level = 4
+summons = [ExtResource("2_tnhuh")]
+id = 85651167
+card_name = "Gearfried the Red-Eyes Iron Knight"
+description = "Once per turn, if either player equips an Equip Card(s) to this card: You can destroy those Equip Cards, then you can destroy 1 Spell/Trap your opponent controls. Once per turn: You can send 1 Equip Card you control that is equipped to this card to the GY, then target 1 Level 7 or lower \"Red-Eyes\" monster in your GY; Special Summon it."
+img = ExtResource("1_lbt7t")
+archetypes = PackedStringArray(" Red-Eyes")

@@ -1,0 +1,31 @@
+dispath khi sựkienj phát ra
++Recalculate
++check Trigger và sắp xếp theo thứ game
++response 
++build chain
++resolve
+ trong resolve 
+hain Link 2 resolve
+   ↓
+Recalculate (Continuous Effect apply)
+   ↓
+Ghi nhận Event (đưa vào queue tạm)
+   ↓
+-------------------------
+Chain Link 1 resolve
+   ↓
+Recalculate tiếp
+   ↓
+Ghi nhận Event tiếp
+-------------------------
+Chain kết thúc
+   ↓
+Gom toàn bộ Event
+
+
++Check trigeg
+Lặp lại
+
+
+tạo for effect trong    std::unordered_map<Card*, std::vector<Effect*>> listeners; 
+nếu là trigger và đủ đk 
